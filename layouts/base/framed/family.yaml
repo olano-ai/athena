@@ -1,0 +1,13 @@
+name: framed
+version: "2.0"
+label: Print on a wall
+description: The photo sits as a large print with even margins on the brand's background colour, the logo above it and the headline as a caption beneath, like a gallery label. Tidy and premium; use it for products, menus and carousels.
+keep_clear: ""
+plate_hint: "The whole photo shows, as a print with margins, with the headline written beneath it."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+slots:
+  headline: { bg: background, fg: primary, large: true }
+  subline: { bg: background }
+  cta: { bg: background }
+  badge: { bg: background }
+  legal: { bg: background }

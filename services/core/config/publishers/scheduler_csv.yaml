@@ -1,0 +1,57 @@
+# Import files for third-party schedulers (ADR-0043 scheduler_csv). Vendor facts: they go stale.
+# Checked 2026-11-07 against each vendor's help centre.
+#
+# Meta Business Suite has no CSV bulk upload (it schedules one post at a time), so it has no format
+# here: use the per-post folders in the export ZIP, or meta_graph once Meta approves the app.
+formats:
+  buffer:
+    label: Buffer
+    checked: "2026-11-07"
+    source: support.buffer.com, "How to upload posts in bulk to Buffer"
+    # Headers are case-sensitive. One file per channel. Text and single-image posts only:
+    # a carousel goes out with its first frame. Instagram needs an image URL.
+    columns: [Text, Image URL, Tags, Posting Time]
+    time_format: "%Y-%m-%d %H:%M"
+    max_images: 1
+    # Buffer's bulk file has no video column, and a link in the text would end up in the published
+    # caption. So a video post is left out of the Buffer file and listed in
+    # scheduler/video-posts-not-in-buffer.txt, to go out through Metricool or by hand.
+    # UNCONFIRMED: check against Buffer's bulk-upload help before changing this.
+    video_checked: "2026-11-09"
+  metricool:
+    label: Metricool
+    checked: "2026-11-07"
+    source: help.metricool.com, "How to schedule posts in batch with a CSV file in Metricool"
+    # Field names from the template's field list. If an import reports a column problem, paste
+    # these rows into the template downloaded from Metricool (Calendar, Import CSV).
+    columns:
+      - Text
+      - Date
+      - Time
+      - Draft
+      - Facebook
+      - Instagram
+      - LinkedIn
+      - Picture Url 1
+      - Picture Url 2
+      - Picture Url 3
+      - Picture Url 4
+      - Picture Url 5
+      - Picture Url 6
+      - Picture Url 7
+      - Picture Url 8
+      - Picture Url 9
+      - Picture Url 10
+      - Alt text picture 1
+      - Instagram Post Type
+      - Facebook Post Type
+      - First Comment Text
+      - Brand name (Optional)
+    date_format: "%Y-%m-%d"
+    time_format: "%H:%M:%S"
+    max_images: 10
+    # Metricool's field list has no video column either. A video post puts the signed video link in
+    # Picture Url 1 (no thumbnail: there is no field for one).
+    # UNCONFIRMED: check against Metricool's CSV import docs and the downloaded template.
+    video_column: "Picture Url 1"
+    video_checked: "2026-11-09"

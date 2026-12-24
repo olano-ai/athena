@@ -1,0 +1,123 @@
+{
+  "_note": "Shape from docs.dataforseo.com/v3/keywords_data/google_trends/explore/live (checked 2026-11-13); values made up, not a live recording.",
+  "version": "0.1.20261101",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "cost": 0.009,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "t1",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "cost": 0.009,
+      "result_count": 1,
+      "result": [
+        {
+          "keywords": [
+            "pineapple tarts",
+            "pineapple tarts singapore"
+          ],
+          "type": "web",
+          "location_code": 2702,
+          "items_count": 1,
+          "items": [
+            {
+              "position": 1,
+              "type": "google_trends_graph",
+              "title": "Interest over time",
+              "keywords": [
+                "pineapple tarts",
+                "pineapple tarts singapore"
+              ],
+              "data": [
+                {
+                  "date_from": "2025-11-09",
+                  "date_to": "2025-11-09",
+                  "missing_data": false,
+                  "values": [
+                    40,
+                    20
+                  ]
+                },
+                {
+                  "date_from": "2025-12-14",
+                  "date_to": "2025-12-14",
+                  "missing_data": false,
+                  "values": [
+                    55,
+                    25
+                  ]
+                },
+                {
+                  "date_from": "2026-01-11",
+                  "date_to": "2026-01-11",
+                  "missing_data": false,
+                  "values": [
+                    100,
+                    30
+                  ]
+                },
+                {
+                  "date_from": "2026-02-08",
+                  "date_to": "2026-02-08",
+                  "missing_data": false,
+                  "values": [
+                    62,
+                    28
+                  ]
+                },
+                {
+                  "date_from": "2026-08-02",
+                  "date_to": "2026-08-02",
+                  "missing_data": false,
+                  "values": [
+                    45,
+                    60
+                  ]
+                },
+                {
+                  "date_from": "2026-08-30",
+                  "date_to": "2026-08-30",
+                  "missing_data": false,
+                  "values": [
+                    50,
+                    66
+                  ]
+                },
+                {
+                  "date_from": "2026-09-27",
+                  "date_to": "2026-09-27",
+                  "missing_data": false,
+                  "values": [
+                    52,
+                    70
+                  ]
+                },
+                {
+                  "date_from": "2026-10-25",
+                  "date_to": "2026-10-25",
+                  "missing_data": false,
+                  "values": [
+                    48,
+                    74
+                  ]
+                },
+                {
+                  "date_from": "2026-11-01",
+                  "date_to": "2026-11-07",
+                  "missing_data": true,
+                  "values": [
+                    null,
+                    null
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

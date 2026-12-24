@@ -1,0 +1,37 @@
+# Change propagation (ADR-0031): what a brand library change makes out of date.
+#
+# Each rule compares a value in the PromptSpec a picture was made from with the same value computed
+# from the current brand library. A different value marks the picture.
+#   applies_to: all        every picture (template colours, fonts and logo are composited, ADR-0013)
+#               generated  only pictures whose plate came from an image model
+#   action:     relayout   free; applied automatically as a new version when the library is saved
+#               regenerate costs generation; only marked, regenerated after a person confirms the cost
+version: 1
+rules:
+  - key: brand_look
+    label: Logo, fonts or template colours changed
+    applies_to: all
+    action: relayout
+    compare:
+      - brand.primary
+      - brand.secondary
+      - brand.accent
+      - brand.background
+      - brand.text
+      - brand.heading_font
+      - brand.body_font
+      - brand.logo_sha256
+  - key: palette
+    label: Brand colours changed
+    applies_to: generated
+    action: regenerate
+    compare:
+      - constraints.palette
+  - key: visual_style
+    label: Visual style or do's and don'ts changed
+    applies_to: generated
+    action: regenerate
+    compare:
+      - constraints.visual_style
+      - constraints.dos
+      - constraints.donts

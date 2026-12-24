@@ -1,0 +1,10 @@
+id: crossroads-family-clinic
+inputs:
+  url: https://crossroadsfamilyclinic.com.sg/
+  client: Crossroads Family Clinic
+labels:
+  primary: '#00aab5'
+  secondary: '#bde5ea'
+  logo: crossroadsfc-mainlogo.png
+  heading_font: Frank Ruhl Libre
+  body_font: Karla

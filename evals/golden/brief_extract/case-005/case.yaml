@@ -1,0 +1,11 @@
+# A forwarded email saved as a file (fictional bookshop), with no languages beyond English.
+id: case-005
+inputs:
+  client: BookLeaf
+  today: "2026-05-01"
+  text: ""
+  files: ["Fwd School holidays.eml"]
+expected:
+  fields: [offer, audience, dates, channels, key_messages]
+  absent: [budget]
+  question_mentions: [budget]

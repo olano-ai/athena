@@ -1,0 +1,30 @@
+# Made by make_reels.py: a synthetic, silent reel with known scenes and on-screen text.
+id: skincare-routine
+inputs:
+  client: Anake Skin
+  competitor: Glow Theory
+  offer: Hydrating serum, 30 ml, $42
+  caption: Humid weather routine 💧
+  counts:
+    likes: 3120
+    comments: 130
+    views: 97000
+  video: reel.mp4
+  cover: cover.jpg
+truth:
+  seconds: 12.5
+  scene_starts:
+  - 0.0
+  - 2.5
+  - 5.0
+  - 7.5
+  - 10.0
+  on_screen_text:
+  - Singapore humidity routine
+  - 'Step 1: gel cleanser'
+  - 'Step 2: light serum'
+  - 'Step 3: SPF 50'
+  - Shop the set
+  - 20% off this week
+  hook_text: Singapore humidity routine
+  voiceover: false

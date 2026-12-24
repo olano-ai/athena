@@ -1,0 +1,130 @@
+# Providers whose credentials Athena holds (ADR-0053). Endpoint names live here, not in code
+# (CLAUDE.md rule 10). "verify" is the call that proves a key works, checked 2026-11-07: free
+# where the provider has a free call; otherwise the cheapest real call, with its cost in "cost".
+# "ok" lists the statuses that mean "this key is accepted" (default: any 2xx).
+providers:
+  anthropic:
+    label: Anthropic
+    used_for: Claude models for planning, writing and checking images
+    env: ATHENA_ANTHROPIC_API_KEY
+    verify: { url: "https://api.anthropic.com/v1/models", header: x-api-key, extra: { anthropic-version: "2023-06-01" } }
+    # Commercial Terms: "Anthropic may not train models on Customer Content" (read 2026-11-08).
+    terms_checked: "2026-11-08"
+  openai:
+    label: OpenAI API
+    used_for: GPT models and image generation, billed to the OpenAI Platform account
+    env: ATHENA_OPENAI_API_KEY
+    verify: { url: "https://api.openai.com/v1/models", header: Authorization, prefix: "Bearer " }
+    # API Platform data is not used for training unless the organisation opts in (read 2026-11-08).
+    terms_checked: "2026-11-08"
+  openai_codex:
+    label: ChatGPT plan (your OpenAI membership)
+    used_for: Text and image checking on the agency's ChatGPT Plus or Pro plan, at no extra cost
+    kind: oauth
+    # Individual plans may be used for training unless "Improve the model for everyone" is off in the
+    # account's data controls (read 2026-11-08). Athena cannot see that setting.
+    terms_checked: "2026-11-08"
+  google_ai:
+    label: Google AI Studio
+    used_for: Gemini models and Nano Banana Pro images
+    env: ATHENA_GOOGLE_AI_API_KEY
+    verify: { url: "https://generativelanguage.googleapis.com/v1beta/models", header: x-goog-api-key }
+  google_ai_free:
+    label: Google AI Studio, free tier
+    used_for: Gemini on the free quota, first for analysis work (ADR-0059); falls through to paid models when it runs out
+    env: ATHENA_GOOGLE_AI_FREE_API_KEY
+    verify: { url: "https://generativelanguage.googleapis.com/v1beta/models", header: x-goog-api-key }
+    # A key from a Google Cloud project with no billing account. Google uses what the free quota
+    # receives to improve its products, and people may review it (Gemini API Additional Terms,
+    # "Unpaid Services", checked 2026-11-08). Paid keys are not used that way.
+    free_tier: true
+    terms_checked: "2026-11-08"
+  firecrawl:
+    label: Firecrawl
+    used_for: Crawling client websites for the brand library
+    env: ATHENA_FIRECRAWL_API_KEY
+    # Free: the team's remaining credits (docs.firecrawl.dev, Credit Usage).
+    verify: { url: "https://api.firecrawl.dev/v2/team/credit-usage", header: Authorization, prefix: "Bearer " }
+    # No clause on training in its privacy policy (rev. 2024-12-26, read 2026-11-08); zero data
+    # retention is enterprise-only and data is stored in the US. Athena sends it public pages only.
+    terms_checked: "2026-11-08"
+    # 1 credit per page scraped (markdown, links, branding, product) or per map call. Priced at the
+    # Hobby plan's pay-as-you-go rate, 1,000 credits per $5 (firecrawl.dev/pricing, checked 2026-11-07).
+    price: { unit: credit, usd: 0.005, checked: "2026-11-07" }
+  resend:
+    label: Resend
+    used_for: Reminder emails from Athena (from the ATHENA_EMAIL_FROM sender) when a gate has waited 2 and 7 days
+    env: ATHENA_RESEND_API_KEY
+    # Free: list the account's sending domains (resend.com/docs, API reference, checked 2026-11-08).
+    verify: { url: "https://api.resend.com/domains", header: Authorization, prefix: "Bearer " }
+    # The free plan sends 3,000 a month (100 a day) at no cost; metered at the Pro plan's overage
+    # rate, $0.90 per 1,000, so spend is never hidden (resend.com/pricing, checked 2026-11-08).
+    price: { unit: email, usd: 0.0009, checked: "2026-11-08" }
+  parallel:
+    label: Parallel
+    used_for: Web search and page text for research
+    env: ATHENA_PARALLEL_API_KEY
+    # Without a key, Athena uses Parallel's free keyless MCP server (web_search, web_fetch), which
+    # has lower rate limits; a key switches to the API (docs.parallel.ai, MCP quickstart, 2026-11-07).
+    keyless: "https://mcp.parallel.ai/mcp"
+    # Customer Terms (effective 2026-10-17, read 2026-11-08): Parallel may use customer content to train
+    # its models, not linked to any individual, except on enterprise or zero-retention plans.
+    terms_checked: "2026-11-08"
+    # No free call takes an API key, so the check is one real one-result search.
+    verify:
+      url: "https://api.parallel.ai/v1/search"
+      method: POST
+      header: x-api-key
+      json: { search_queries: ["Singapore"], mode: fast, advanced_settings: { max_results: 1 } }
+      cost: "a one-result search, about US$0.001, covered by Parallel's free monthly credit"
+  dataforseo:
+    label: DataForSEO
+    used_for: Search demand and Google results for research and the athena-seo MCP server (ADR-0017, ADR-0010). Paste the API login and password as LOGIN:PASSWORD
+    env: ATHENA_DATAFORSEO_PASSWORD
+    login_env: ATHENA_DATAFORSEO_LOGIN
+    # Pay as you go from a prepaid balance; each reply states its own cost, which Athena meters.
+    # Prices read from the account's price list on 2026-11-12: Labs keyword suggestions US$0.012 a
+    # request plus US$0.00012 a result; Google organic SERP (live, advanced) US$0.002 a request.
+    endpoints:
+      base: "https://api.dataforseo.com/v3/"
+      keyword_suggestions: "dataforseo_labs/google/keyword_suggestions/live"
+      serp_organic: "serp/google/organic/live/advanced"
+      # Weekly interest over the past 12 months, up to five phrases in one request; reply shape
+      # checked at docs.dataforseo.com on 2026-11-13. Its price is read from each reply's own cost.
+      google_trends: "keywords_data/google_trends/explore/live"
+    # Free: the account's own details (checked 2026-11-12).
+    verify: { url: "https://api.dataforseo.com/v3/appendix/user_data", header: Authorization, prefix: "Basic ", basic: true }
+  meta_research:
+    label: Instagram research account (agency)
+    used_for: Reading any business or creator Instagram account through Business Discovery, for clients' own profiles and competitors, without each client connecting (ADR-0068)
+    env: ATHENA_META_RESEARCH_TOKEN
+    # A long-lived token for the agency's own Instagram professional account (a Page or user token
+    # with instagram_basic, instagram_manage_insights and pages_read_engagement). Athena finds the
+    # Instagram account id from the token. Free: reading the token's own id (checked 2026-11-08).
+    verify: { url: "https://graph.facebook.com/v26.0/me?fields=id", header: Authorization, prefix: "Bearer " }
+  meta_ad_library:
+    label: Meta Ad Library
+    used_for: Searching competitors' ads in Meta's Ad Library API (ADR-0010). Off without a key. Commercial ads are returned only where they ran in the EU or UK, so for Singapore it is often empty
+    env: ATHENA_META_AD_LIBRARY_TOKEN
+    # A token from a Meta developer account that has confirmed its identity (an app token, id|secret, or
+    # a user token). Free: one single-result search for Singapore (Ad Library API, checked 2026-11-08
+    # from ADR-0010's note; not yet tried with a live key).
+    verify: { url: 'https://graph.facebook.com/v26.0/ads_archive?search_terms=bread&ad_reached_countries=["SG"]&fields=id&limit=1', header: Authorization, prefix: "Bearer " }
+  higgsfield:
+    label: Higgsfield
+    used_for: Video and preset image routes. Paste the key ID and secret as KEY_ID:SECRET
+    env: ATHENA_HIGGSFIELD_API_KEY
+    # API Terms 7.2 (read 2026-11-08): Higgsfield may train on submitted content unless the workspace
+    # opts out in its settings (takes up to 10 business days). The agency leaves training on (ADR-0077).
+    terms_checked: "2026-11-08"
+    # Free: the status of a request that does not exist. 401 = bad credentials, 404 = accepted.
+    verify: { url: "https://api.higgsfield.ai/requests/00000000-0000-0000-0000-000000000000/status", header: Authorization, prefix: "Key ", ok: [200, 404] }
+
+# ChatGPT plan through Codex login (ADR-0053). These are the Codex CLI's public OAuth client and
+# endpoints, as used by openai/codex (codex-rs/login/src/device_code_auth.rs) and opencode.
+# Checked 2026-11-07. Calls identify Athena with the "originator" header.
+codex:
+  issuer: https://auth.openai.com
+  client_id: app_EMoamEEZ73f0CkXaXp7hrann
+  responses_url: https://chatgpt.com/backend-api/codex/responses
+  originator: athena

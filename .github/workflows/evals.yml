@@ -1,0 +1,139 @@
+name: evals
+
+# Golden-set evals with real, metered calls (ADR-0011). Manual only: this never runs on a pull request
+# or a push, so CI never spends. Run it from the Actions tab ("evals" → "Run workflow") after a prompt
+# or model change, or to re-measure. It needs the repository secrets ATHENA_OPENAI_API_KEY (or
+# ATHENA_ANTHROPIC_API_KEY) and ATHENA_FIRECRAWL_API_KEY, and for social_reel a Gemini key
+# (ATHENA_GOOGLE_AI_FREE_API_KEY or ATHENA_GOOGLE_AI_API_KEY); the report is kept as a run artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Suite (brand_interpret about US$0.30 a site, social_reel US$0.02 a reel, plan_concepts US$0.15 a batch)"
+        type: choice
+        options: [brand_interpret, brief_extract, social_reel, plan_concepts, smoke]
+        default: brand_interpret
+      case:
+        description: "One case id, for example marha (empty: every case)"
+        required: false
+        default: ""
+      baseline_run:
+        description: "A run id of this workflow to judge against, pairwise (empty: no judge)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read  # the baseline run's report, for the pairwise judge
+
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: athena
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ATHENA_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/athena
+      ATHENA_OPENAI_API_KEY: ${{ secrets.ATHENA_OPENAI_API_KEY }}
+      ATHENA_ANTHROPIC_API_KEY: ${{ secrets.ATHENA_ANTHROPIC_API_KEY }}
+      ATHENA_GOOGLE_AI_API_KEY: ${{ secrets.ATHENA_GOOGLE_AI_API_KEY }}
+      ATHENA_GOOGLE_AI_FREE_API_KEY: ${{ secrets.ATHENA_GOOGLE_AI_FREE_API_KEY }}
+      ATHENA_FIRECRAWL_API_KEY: ${{ secrets.ATHENA_FIRECRAWL_API_KEY }}
+      SUITE: ${{ inputs.suite }}
+      CASE: ${{ inputs.case }}
+    defaults:
+      run:
+        working-directory: services/core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+        id: setup-uv
+        continue-on-error: true # it downloads uv from GitHub's releases, which can answer 504
+        with:
+          version: "0.11.32"
+      - name: uv from PyPI when the release download failed
+        if: steps.setup-uv.outcome == 'failure'
+        run: python -m pip install "uv==0.11.32"
+      - name: Python dependencies
+        run: uv sync --frozen
+      - name: Database
+        run: uv run alembic upgrade head
+      - name: Keys are set
+        if: inputs.suite != 'smoke'
+        run: |
+          if [ -z "$ATHENA_OPENAI_API_KEY$ATHENA_ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the repository secret ATHENA_OPENAI_API_KEY or ATHENA_ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          if [ "$SUITE" = "social_reel" ] && [ -z "$ATHENA_GOOGLE_AI_FREE_API_KEY$ATHENA_GOOGLE_AI_API_KEY" ]; then
+            echo "::error::social_reel runs on Gemini: add the repository secret ATHENA_GOOGLE_AI_FREE_API_KEY (the free tier, US\$0) or ATHENA_GOOGLE_AI_API_KEY (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          if [ "$SUITE" = "brand_interpret" ] && [ -z "$ATHENA_FIRECRAWL_API_KEY" ]; then
+            echo "::warning::No ATHENA_FIRECRAWL_API_KEY: sites are read without JavaScript, which scores lower than in the app."
+          fi
+      - name: Run the suite (real, metered calls)
+        run: |
+          args=("$SUITE" --spend)
+          if [ -n "$CASE" ]; then args+=(--case "$CASE"); fi
+          set -o pipefail
+          uv run python -m athena.evals.run "${args[@]}" | tee eval-output.txt
+      - name: Baseline report
+        if: always() && inputs.baseline_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.baseline_run }}
+          github-token: ${{ github.token }}
+          pattern: eval-report-${{ inputs.suite }}-*
+          path: evals/reports/baseline
+          merge-multiple: true
+      - name: Judge against the baseline (real, metered calls)
+        if: always() && inputs.baseline_run != ''
+        run: |
+          set -o pipefail
+          # Run steps start in services/core; the reports live at the repository root.
+          baseline=$(find ../../evals/reports/baseline -name "$SUITE-2*.json" | head -1)
+          candidate=$(ls -t ../../evals/reports/"$SUITE"-2*.json | head -1)
+          uv run python -m athena.evals.judge compare "$SUITE" "$baseline" "$candidate" --spend | tee -a eval-output.txt
+      - name: Reports in the log
+        if: always()
+        # Each report, gzipped and base64-encoded between markers, so it can be read from the log
+        # where the artifact store cannot be reached.
+        run: |
+          for f in ../../evals/reports/*.json; do
+            [ -e "$f" ] || continue
+            echo "=== REPORT $(basename "$f") ==="
+            gzip -c "$f" | base64 -w0
+            echo
+            echo "=== END ==="
+          done
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Eval: $SUITE ${CASE:+($CASE)}"
+            echo '```'
+            cat eval-output.txt 2>/dev/null || echo "no output"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report-${{ inputs.suite }}-${{ github.run_number }}
+          path: evals/reports/*.json
+          if-no-files-found: ignore
+          retention-days: 90

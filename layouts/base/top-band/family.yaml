@@ -1,0 +1,13 @@
+name: top-band
+version: "2.0"
+label: Headline first, photo below
+description: The headline leads, large and in the brand colour on the brand's background, with the logo above it; the photo bleeds to the edges beneath. Confident and editorial, like a magazine opener; use it for announcements, launches and statements.
+keep_clear: ""
+plate_hint: "The top half of the frame is covered by the headline, so the subject should sit in the lower half of the picture."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+slots:
+  headline: { bg: background, fg: primary, large: true }
+  subline: { bg: background }
+  cta: { bg: background }
+  badge: { bg: background }
+  legal: { bg: background }

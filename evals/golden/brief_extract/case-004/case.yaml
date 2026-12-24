@@ -1,0 +1,11 @@
+# A one-page PDF brief (fictional gym), sent with a short covering note.
+id: case-004
+inputs:
+  client: Iron Tiger Gym
+  today: "2026-11-20"
+  text: "Our January brief is in the PDF."
+  files: ["January brief.pdf"]
+expected:
+  fields: [offer, audience, dates, channels, key_messages, avoid]
+  absent: [budget]
+  question_mentions: [budget]

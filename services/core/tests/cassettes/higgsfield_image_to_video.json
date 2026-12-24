@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "provider": "higgsfield",
+    "source": "Shapes from docs.higgsfield.ai, checked 2026-11-08. Not yet a live recording: replace with `uv run python scripts/record.py higgsfield` (one draft clip, about US$0.50) once a key is set.",
+    "recorded_at": null
+  },
+  "interactions": [
+    {
+      "request": {"method": "POST", "path": "/kling-video/v2.5-turbo/standard/image-to-video", "body": null},
+      "response": {"status": 200, "body": {"json": {"status": "queued", "request_id": "d7e6c0f3-6699-4f6b-bdc8-24a5a4d9a8c1", "status_url": "https://platform.higgsfield.ai/requests/d7e6c0f3-6699-4f6b-bdc8-24a5a4d9a8c1/status", "cancel_url": "https://platform.higgsfield.ai/requests/d7e6c0f3-6699-4f6b-bdc8-24a5a4d9a8c1/cancel"}}}
+    },
+    {
+      "request": {"method": "GET", "path": "/requests/d7e6c0f3-6699-4f6b-bdc8-24a5a4d9a8c1/status", "body": null},
+      "response": {"status": 200, "body": {"json": {"status": "in_progress", "request_id": "d7e6c0f3-6699-4f6b-bdc8-24a5a4d9a8c1"}}}
+    },
+    {
+      "request": {"method": "GET", "path": "/requests/d7e6c0f3-6699-4f6b-bdc8-24a5a4d9a8c1/status", "body": null},
+      "response": {"status": 200, "body": {"json": {"status": "completed", "request_id": "d7e6c0f3-6699-4f6b-bdc8-24a5a4d9a8c1", "video": {"url": "https://cdn.higgsfield.ai/out/d7e6c0f3.mp4"}}}}
+    },
+    {
+      "request": {"method": "GET", "path": "/out/d7e6c0f3.mp4", "body": null},
+      "response": {"status": 200, "body": {"b64": "AAAAGGZ0eXBtcDQyAAAAAG1wNDJpc29t", "size": 2400000, "truncated": true}}
+    }
+  ]
+}

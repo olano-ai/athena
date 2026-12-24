@@ -1,0 +1,10 @@
+id: oppan-bakery
+inputs:
+  url: https://oppanbakery.com/
+  client: Oppan Bakery
+labels:
+  primary: '#b32430'
+  secondary: '#fffdf9'
+  logo: logo-160.png
+  heading_font: Playfair Display
+  body_font: Karla

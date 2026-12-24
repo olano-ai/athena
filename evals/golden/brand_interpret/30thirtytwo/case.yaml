@@ -1,0 +1,10 @@
+id: 30thirtytwo
+inputs:
+  url: https://30thirtytwo.sg/
+  client: 30THIRTYTWO
+labels:
+  primary: '#6b2329'
+  secondary: '#f3eee7'
+  logo: 3032-logo-mark-transparent.png
+  heading_font: PT Serif
+  body_font: Quicksand

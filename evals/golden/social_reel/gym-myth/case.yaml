@@ -1,0 +1,28 @@
+# Made by make_reels.py: a synthetic, silent reel with known scenes and on-screen text.
+id: gym-myth
+inputs:
+  client: Body Society
+  competitor: Iron Lab SG
+  offer: First personal training session free
+  caption: Stop believing this one 🙅
+  counts:
+    likes: 960
+    comments: 88
+    views: 30500
+  video: reel.mp4
+  cover: cover.jpg
+truth:
+  seconds: 11.5
+  scene_starts:
+  - 0.0
+  - 3.0
+  - 6.0
+  - 9.0
+  on_screen_text:
+  - 'Myth: cardio burns more fat'
+  - 'Truth: strength keeps it off'
+  - Train 3x a week
+  - Free trial session
+  - Book now
+  hook_text: 'Myth: cardio burns more fat'
+  voiceover: false

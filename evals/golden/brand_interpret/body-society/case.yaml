@@ -1,0 +1,10 @@
+id: body-society
+inputs:
+  url: https://bodysociety.sg/
+  client: Body Society
+labels:
+  primary: '#4fb8a8'
+  secondary: '#0b7cac'
+  logo: BS-Logo-Final-01-3
+  heading_font: Poppins
+  body_font: Montserrat

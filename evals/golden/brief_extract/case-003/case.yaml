@@ -1,0 +1,11 @@
+# A PowerPoint deck (fictional clinic): one point per slide, regulated claims to avoid.
+id: case-003
+inputs:
+  client: Glow Lab Clinic
+  today: "2026-11-07"
+  text: ""
+  files: ["Year-end deck.pptx"]
+expected:
+  fields: [offer, audience, dates, channels, avoid]
+  absent: [budget]
+  question_mentions: [budget]

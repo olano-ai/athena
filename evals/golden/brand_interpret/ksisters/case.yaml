@@ -1,0 +1,10 @@
+id: ksisters
+inputs:
+  url: https://ksisters.co/
+  client: Ksisters
+labels:
+  primary: '#363636'
+  secondary: '#ffffff'
+  logo: Ksisters_Secondary_Brand_Logo
+  heading_font: Figtree
+  body_font: Figtree

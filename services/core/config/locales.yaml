@@ -1,0 +1,25 @@
+# Locales (ADR-0041). English is the source; the others are adapted from it, never translated word
+# for word. A locale whose lint pack and glossary a native speaker has not reviewed is marked
+# reviewed: false: Athena still adapts and back-checks it, and the screens ask for a native check.
+locales:
+  en:
+    tag: en-SG
+    label: English
+    fonts: []
+    reviewed: true
+  zh:
+    tag: zh-SG
+    label: Chinese (Simplified)
+    # Paired open-licence fonts for scripts a brand font usually lacks (substitute_for in ADR-0041).
+    fonts: [Noto Sans SC]
+    reviewed: false
+  ms:
+    tag: ms-SG
+    label: Malay
+    fonts: []
+    reviewed: false
+  ta:
+    tag: ta-SG
+    label: Tamil
+    fonts: [Noto Sans Tamil]
+    reviewed: false

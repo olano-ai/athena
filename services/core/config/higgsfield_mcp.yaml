@@ -1,0 +1,31 @@
+# Higgsfield MCP for each user's own Higgsfield account (ADR-0074). Vendor facts, checked 2026-11-08:
+# - the server is https://mcp.higgsfield.ai/mcp (Streamable HTTP); without a token it answers 401 with
+#   a WWW-Authenticate header naming /.well-known/oauth-protected-resource/mcp;
+# - that metadata names the authorization server (https://clerk.higgsfield.ai), whose
+#   /.well-known/oauth-authorization-server lists authorize, token and registration endpoints, S256
+#   PKCE, public clients ("none") and the scopes below; offline_access gives a refresh token;
+# - every generation through MCP spends the user's plan credits at standard rates; results land in the
+#   user's Assets at higgsfield.ai (help centre, "What is Higgsfield MCP").
+# Endpoints are discovered at connect time, so only the server address lives here.
+server_url: https://mcp.higgsfield.ai/mcp
+protocol_version: "2025-06-18"
+scopes: "openid email offline_access"
+client_name: Athena
+checked: "2026-11-08"
+
+# Campaign production on a person's own Higgsfield plan (ADR-0047, ADR-0074, ADR-0028). Plan credits
+# are Higgsfield's unit, not USD, so a run is capped by its number of calls. SWITCHED OFF until the
+# owner turns it on. Tool names and arguments read from a connected account's tool list on
+# 2026-11-13: generate_image takes {params: {model, prompt, aspect_ratio, medias}}, where medias are
+# [{value: <media id>, role: image_references}] from media_import_url (an https URL in, a media_id out);
+# jobs_wait returns a job's result URLs. A price check (get_cost) said 0.25 credits a picture.
+plan_generation:
+  enabled: false
+  image_tool: generate_image
+  wrap: params
+  fixed: { model: gpt_image_2_6 }
+  arguments: { prompt: prompt, ratio: aspect_ratio, images: medias }
+  import_tool: media_import_url
+  image_role: image_references
+  wait_tool: jobs_wait
+  max_calls_per_run: 40

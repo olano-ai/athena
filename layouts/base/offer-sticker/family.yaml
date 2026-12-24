@@ -1,0 +1,14 @@
+name: offer-sticker
+version: "2.0"
+label: Price sticker on a full photo
+description: The photo fills the frame; a round sticker in the brand's accent colour carries the price or the tag at the top, and the headline sits low over a soft fade. Made for promotions, prices and limited runs; the badge is the point.
+keep_clear: "the lower third of the frame and the upper right corner"
+plate_hint: "A round sticker sits in the upper right and the headline over the lower third; keep both plain."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+scrim: { colour: "#000000", alpha: 0.68 }
+slots:
+  headline: { bg: scrim, large: true }
+  subline: { bg: scrim }
+  cta: { bg: scrim }
+  badge: { bg: accent, large: true }
+  legal: { bg: scrim }

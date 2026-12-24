@@ -1,0 +1,69 @@
+# Model catalogue and default routing (ADR-0006, ADR-0053).
+# Staff choose, per task type, among the models listed here (Settings → Models); their choices are
+# stored as versions in the database. Adding a model, or changing a price, is a pull request here.
+# Reasoning: the levels a model accepts (OpenAI reasoning.effort, Anthropic output_config.effort, Gemini
+# thinkingLevel). Checked 2026-11-07: the Claude API docs list low to max for the 5.5 models; for GPT-6.1
+# Sol and GPT-6 Luna only third-party guides were found (low to max, medium by default), so confirm on
+# OpenAI's model pages; Firebase AI Logic's thinking page lists low to high for Gemini 4 Argon and 3.8
+# Flash ("minimal" is a 400). Only the three levels all of them share are offered. Image models take none.
+# Prices: USD per million tokens, list price on the provider's pricing page on the date in "checked".
+# Capabilities: text, structured (JSON schema output), vision (reads images), video (reads video with its
+# sound, sent inline; Gemini's video understanding docs, checked 2026-11-10), image_generation.
+# "family" enforces ADR-0006's rule that the image critic is not the image generator's family.
+
+catalogue:
+  # Anthropic: platform.claude.com pricing and models overview, checked 2026-11-07.
+  - { provider: anthropic, model_id: claude-opus-5-5, label: Claude Opus 5.5, family: claude, usd_per_mtok_in: 4.0, usd_per_mtok_out: 20.0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  - { provider: anthropic, model_id: claude-sonnet-5-5, label: Claude Sonnet 5.5, family: claude, usd_per_mtok_in: 2.0, usd_per_mtok_out: 10.0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  # Haiku 5.5: $0.50 / $2.50 for prompts over 100,000 tokens.
+  - { provider: anthropic, model_id: claude-haiku-5-5, label: Claude Haiku 5.5, family: claude, usd_per_mtok_in: 0.10, usd_per_mtok_out: 0.50, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  # OpenAI API: developers.openai.com pricing, short-context rates (up to 272,000 input tokens), checked 2026-11-07.
+  - { provider: openai, model_id: gpt-6-astra, label: GPT-6 Astra, family: gpt, usd_per_mtok_in: 10.0, usd_per_mtok_out: 50.0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  - { provider: openai, model_id: gpt-6.1-sol, label: GPT-6.1 Sol, family: gpt, usd_per_mtok_in: 2.0, usd_per_mtok_out: 10.0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  - { provider: openai, model_id: gpt-6-luna, label: GPT-6 Luna, family: gpt, usd_per_mtok_in: 0.10, usd_per_mtok_out: 0.50, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  # GPT Image 2.5: text input $5, image input $8, image output $30 per million tokens (developers.openai.com
+  # pricing, checked 2026-11-07; GPT Image 1 was retired on 2026-10-23). image_tokens are the output tokens
+  # one image takes per quality, for the estimate before a call: low from the pricing calculator at 1024x1024;
+  # medium and high are estimates from the GPT Image 2 per-image table. The actual charge comes from the
+  # response's usage.
+  - { provider: openai, model_id: gpt-image-2.5-flare, label: GPT Image 2.5 Flare, family: gpt, usd_per_mtok_in: 5.0, usd_per_mtok_image_in: 8.0, usd_per_mtok_out: 30.0, image_tokens: { low: 823, medium: 1800, high: 7000 }, capabilities: [image_generation], checked: 2026-11-07 }
+  # ChatGPT plan through Codex login: the Codex models page lists these for Plus and Pro, checked
+  # 2026-11-07. No extra cost; tokens are still metered (ADR-0053).
+  - { provider: openai_codex, model_id: gpt-6-astra, label: GPT-6 Astra (ChatGPT plan), family: gpt, usd_per_mtok_in: 0, usd_per_mtok_out: 0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  - { provider: openai_codex, model_id: gpt-6.1-sol, label: GPT-6.1 Sol (ChatGPT plan), family: gpt, usd_per_mtok_in: 0, usd_per_mtok_out: 0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  - { provider: openai_codex, model_id: gpt-6.1-terra, label: GPT-6.1 Terra (ChatGPT plan), family: gpt, usd_per_mtok_in: 0, usd_per_mtok_out: 0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  - { provider: openai_codex, model_id: gpt-6-luna, label: GPT-6 Luna (ChatGPT plan), family: gpt, usd_per_mtok_in: 0, usd_per_mtok_out: 0, capabilities: [text, structured, vision], reasoning: [low, medium, high], checked: 2026-11-07 }
+  # Google Gemini API: ai.google.dev pricing, checked 2026-11-07 (Flash is an introductory price).
+  - { provider: google_ai, model_id: gemini-4-argon, label: Gemini 4 Argon, family: gemini, usd_per_mtok_in: 2.0, usd_per_mtok_out: 10.0, capabilities: [text, structured, vision, video], reasoning: [low, medium, high], checked: 2026-11-07 }
+  # The free quota (ADR-0059): the same model on a key from a project without billing, metered at US$0.
+  # Rate-limited; a 429 or quota error falls through to the route's next model.
+  - { provider: google_ai_free, model_id: gemini-3.8-flash, label: Gemini 3.8 Flash (free tier), family: gemini, usd_per_mtok_in: 0, usd_per_mtok_out: 0, capabilities: [text, structured, vision, video], reasoning: [low, medium, high], checked: 2026-11-08 }
+  - { provider: google_ai, model_id: gemini-3.8-flash, label: Gemini 3.8 Flash, family: gemini, usd_per_mtok_in: 0.75, usd_per_mtok_out: 3.75, capabilities: [text, structured, vision, video], reasoning: [low, medium, high], checked: 2026-11-07 }
+  # Nano Banana image models: usd_per_mtok_out is the image-output rate (ai.google.dev pricing, checked
+  # 2026-11-07): Pro $120 per million (1,120 tokens for 1K and 2K, 2,000 for 4K, so $0.134 and $0.24 an
+  # image), Nano Banana 2 $60 per million (1,120 tokens at 1K, 1,680 at 2K). Image input is 560 tokens.
+  - { provider: google_ai, model_id: gemini-3-pro-image, label: Nano Banana Pro, family: gemini, usd_per_mtok_in: 2.0, usd_per_mtok_out: 120.0, image_tokens: { 1K: 1120, 2K: 1120, 4K: 2000 }, capabilities: [image_generation], checked: 2026-11-07 }
+  - { provider: google_ai, model_id: gemini-3.1-flash-image, label: Nano Banana 2, family: gemini, usd_per_mtok_in: 0.5, usd_per_mtok_out: 60.0, image_tokens: { 1K: 1120, 2K: 1680 }, capabilities: [image_generation], checked: 2026-11-07 }
+
+# Models the provider renamed: saved choices that name the old ref are read as the new one, so a rename
+# here never strands what staff chose in Settings. Keep an entry while any saved version may name it.
+renamed:
+  google_ai/gemini-3-pro-image-preview: google_ai/gemini-3-pro-image
+
+# Used until staff save a choice. Refs are provider/model_id. ADR-0006's initial assignment.
+defaults:
+  T1: { primary: anthropic/claude-opus-5-5, fallbacks: [openai/gpt-6.1-sol] }
+  T2: { primary: anthropic/claude-sonnet-5-5, fallbacks: [openai/gpt-6.1-sol] }
+  # ADR-0059: the free quota first; without its key, or once it runs out, the paid models take over.
+  T3: { primary: google_ai_free/gemini-3.8-flash, fallbacks: [google_ai/gemini-3.8-flash, anthropic/claude-haiku-5-5] }
+  # The assistant's switch (ADR-0055): Fast for quick questions, Thorough for harder ones and changes.
+  CHAT: { primary: openai/gpt-6.1-sol, fallbacks: [anthropic/claude-sonnet-5-5], reasoning: high }
+  CHAT_FAST: { primary: openai/gpt-6-luna, fallbacks: [anthropic/claude-haiku-5-5], reasoning: low }
+  # The critic stays outside the image generator's family (ADR-0006), so the Gemini free tier is not
+  # first here while images are made with Gemini; ADR-0059's free-first default lands on T3 instead.
+  V: { primary: anthropic/claude-sonnet-5-5, fallbacks: [] }
+  # Finals try Nano Banana Pro first (ADR-0047's reference-heavy and lifestyle rows); drafts fall through
+  # to the first model under the draft ceiling in config/image_generation.yaml.
+  # ADR-0061: competitors' reels watched with their sound; the free quota first (ADR-0059).
+  VIDEO: { primary: google_ai_free/gemini-3.8-flash, fallbacks: [google_ai/gemini-3.8-flash] }
+  IMAGE: { primary: google_ai/gemini-3-pro-image, fallbacks: [openai/gpt-image-2.5-flare, google_ai/gemini-3.1-flash-image] }

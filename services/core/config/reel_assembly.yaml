@@ -1,0 +1,18 @@
+# How a multi-shot reel is put together from its shots (ADR-0038, ADR-0013). Settings, not vendor facts.
+# Shots are clips Higgsfield made from the post's finished frames (ADR-0008); Athena joins them with
+# ffmpeg in the backend, so assembling costs nothing. Reels are silent: audio is a separate decision.
+transition: fade           # fade | cut: the default; a person can choose per reel
+transition_seconds: 0.4    # length of a fade; shots overlap by this much
+fps: 30
+long_edge: 1280            # pixels on the longer side of the finished reel
+max_shots: 10              # ADR-0038: at most ten frames in a set
+max_total_seconds: 60      # a reel longer than this is flagged (slot checks, ADR-0038)
+# Shot-to-shot check: mean brightness change across a cut, 0 to 1. Frames of one post differ by
+# design, so only a violent jump is mentioned, and only as advice.
+cut_jump_threshold: 0.45
+# A campaign post is suggested for a reel (advice only, nothing starts) when it has at least this many
+# frames and one of its placements is a video placement (scheduling.yaml) or video channel (planning.yaml).
+suggest_min_frames: 2
+# An end card, when a person asks for one: the last shot's finished frame, held still, so its words,
+# button and logo end the reel sharp (composited by the layout kit, never generated; ADR-0013).
+end_card_seconds: 2.5

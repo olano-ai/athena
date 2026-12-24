@@ -1,0 +1,10 @@
+id: butterbread
+inputs:
+  url: https://butterbreadsg.com/
+  client: ButterBread
+labels:
+  primary: '#121212'
+  secondary: '#ffffff'
+  logo: BUTTER_BREAD_1.png
+  heading_font: Assistant
+  body_font: Assistant

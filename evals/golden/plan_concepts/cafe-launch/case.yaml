@@ -1,0 +1,62 @@
+# Made by make_cases.py: a frozen plan.concepts batch for a fictional client.
+id: cafe-launch
+inputs:
+  client: Marha Coffee
+  strategy:
+    audience: Commuters and remote workers around Tanjong Pagar
+    proposition: Kopi roasted on site every morning
+    big_idea: Fresh beans, first pour at 7 am
+    tone: warm and plain-spoken
+    visual_direction: bright natural light, real people and real products
+    channels: []
+    pillars:
+    - product
+    - place
+    - offer
+    mandatory: []
+    avoid: []
+    offer: Kopi and kaya toast set, $6.50, before 10 am
+  slots:
+  - id: s1
+    date: '2027-02-01'
+    channel: instagram_feed
+    ratios:
+    - '4:5'
+    theme: the breakfast set
+    pillar: offer
+  - id: s2
+    date: '2027-02-03'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: from green bean to cup, the roast in four steps
+    pillar: product
+  - id: s3
+    date: '2027-02-05'
+    channel: facebook_feed
+    ratios:
+    - '4:5'
+    theme: our corner of Tanjong Pagar
+    pillar: place
+  - id: s4
+    date: '2027-02-08'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: opening hours
+    pillar: place
+  media:
+  - id: p-set
+    shows: kopi and kaya toast on a marble table
+    for_this_campaign: 'yes'
+  - id: p-roaster
+    shows: the roaster drum turning
+    for_this_campaign: 'yes'
+expected:
+  reel_slots:
+  - s2
+  no_reel_slots:
+  - s1
+  - s3
+  - s4
+  film_slots: []

@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in Athena does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security problems go to the Security tab ("Report a vulnerability"), not here.**
+        Leave out API keys, passwords, invite links and any client's data or photos.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Paste the error message if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Press …
+        3. See …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sign-in and accounts
+        - Clients and brand library
+        - Campaigns, planning and gates
+        - Generation (images, video, copy)
+        - Assistant
+        - Settings, keys and spend
+        - Installation and deployment
+        - Docs
+        - Other
+  - type: input
+    id: version
+    attributes:
+      label: Commit or date of the code you ran
+      placeholder: e.g. main at 49f784a
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Docker or not, operating system, browser and device (for example iPhone Safari), hosting.

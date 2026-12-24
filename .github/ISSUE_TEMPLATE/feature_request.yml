@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an idea or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you suggest
+      description: How it could work. Screens, examples or links help.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: adr
+    attributes:
+      label: Decisions
+      description: Big changes (a new provider, a new pipeline step, how money or data work) need an ADR; see CONTRIBUTING.md.
+      options:
+        - label: I checked the ADR index (docs/adr/README.md) for a decision that already covers this

@@ -1,0 +1,29 @@
+{
+  "name": "athena",
+  "private": true,
+  "license": "MIT",
+  "description": "Athena monorepo: repository checks, the web app and shared TypeScript packages (pnpm workspace).",
+  "scripts": {
+    "check:docs": "python3 scripts/check_docs.py",
+    "check:mermaid": "node scripts/check_mermaid.cjs",
+    "check:prototype": "node scripts/prototype_smoke.cjs",
+    "check": "pnpm run check:docs && pnpm run check:mermaid && pnpm run check:prototype && pnpm run check:web",
+    "gen:schemas": "pnpm --filter @athena/schemas-ts generate",
+    "check:web": "pnpm --filter @athena/web lint && pnpm -r --if-present typecheck && pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "mermaid": "11.17.2",
+    "playwright": "1.63.0"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.1": "^7.1.2",
+      "minimatch@>=7.0.0 <11.0.8": "^11.0.8",
+      "dompurify@<3.5.0": "^3.5.0",
+      "lodash-es@<4.18.0": "^4.18.0",
+      "uuid@<11.1.1": "^11.1.1",
+      "katex@<0.18.2": "^0.18.2"
+    }
+  }
+}

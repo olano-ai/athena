@@ -1,0 +1,38 @@
+<div class="bg"></div>
+<div class="wrap" data-fit-box>
+  <div class="head row"><span data-logo-on="background">$logo</span><span data-slot="badge" class="$badge_class">$badge</span></div>
+  <div class="shot" style="background-image:url('$plate')"></div>
+  <div class="caption">
+    <div class="stack">
+      <h1 data-slot="headline" data-fit data-max="72" data-min="32" class="$headline_class">$headline</h1>
+      <p data-slot="subline" data-fit data-max="26" data-min="20" class="$subline_class">$subline</p>
+    </div>
+    <span data-slot="cta" data-fit data-max="24" data-min="20" class="$cta_class">$cta</span>
+  </div>
+  <p data-slot="legal" class="$legal_class">$legal</p>
+</div>
+<style>
+.bg { position: absolute; inset: 0; background: var(--background); }
+.wrap { position: absolute; inset: var(--m); display: flex; flex-direction: column; gap: 32px; color: var(--on-background); }
+.head { min-height: 60px; }
+.head:has(.empty):not(:has(.logo-chip)) { display: none; }
+.shot { flex: 1; min-height: 42%; background-size: cover; background-position: center; border-radius: 4px; }
+.caption { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.caption > * { min-width: 0; max-width: 100%; }
+.caption .stack { gap: 12px; flex: 1; }
+[data-slot="headline"] { color: var(--fg-headline); max-height: 200px; }
+[data-slot="subline"] { max-height: 76px; }
+.r-9x16 .wrap { top: calc(var(--safe-top) + 24px); }
+.r-9x16 .head { order: -3; }
+.r-9x16 .caption { order: -2; align-items: flex-start; flex-direction: column; gap: 24px; }
+.r-9x16 [data-slot="legal"] { order: -1; }
+.r-9x16 [data-slot="headline"] { max-height: 260px; }
+/* Landscape: the logo, the words and the button form one group, centred beside the print. */
+.r-16x9 .wrap { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 64px; row-gap: 28px; }
+.r-16x9 .wrap > * { min-width: 0; }
+.r-16x9 .head { grid-column: 1; grid-row: 2; margin-bottom: 12px; }
+.r-16x9 .shot { grid-column: 2; grid-row: 1 / 6; min-height: 0; }
+.r-16x9 .caption { grid-column: 1; grid-row: 3; flex-direction: column; align-items: flex-start; gap: 28px; }
+.r-16x9 [data-slot="headline"] { max-height: 330px; }
+.r-16x9 [data-slot="legal"] { grid-column: 1; grid-row: 4; }
+</style>

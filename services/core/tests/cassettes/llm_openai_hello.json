@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "provider": "openai",
+    "recorded_at": "2026-11-13T06:19:37.313073+00:00"
+  },
+  "entries": [
+    {
+      "request_sha256": "6cbf159fa4514a383666d2f8f845edfb489b1bf30fd2462ad668e414c53d43a9",
+      "model_id": "gpt-6-luna",
+      "completion": {
+        "text": "{\"word\":\"Hello\"}",
+        "input_tokens": 47,
+        "output_tokens": 12
+      }
+    }
+  ]
+}

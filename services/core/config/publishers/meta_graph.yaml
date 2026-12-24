@@ -1,0 +1,55 @@
+# Meta Graph API publishing (ADR-0043). Vendor facts live here, not in code (CLAUDE.md rule 10).
+# Checked 2026-11-08 against developers.facebook.com, Instagram Platform "Content Publishing"
+# (updated 2026-10-20): containers on /<IG_ID>/media (image_url, caption, is_carousel_item,
+# media_type CAROUSEL or STORIES, children up to 10, is_ai_generated on the top container), status on
+# /<container>?fields=status_code until FINISHED, then /<IG_ID>/media_publish with creation_id.
+# Meta suggests polling about once a minute for at most 5 minutes. Facebook Pages: /<PAGE_ID>/photos
+# (url, caption, published) and, for several pictures, unpublished photos attached to /<PAGE_ID>/feed.
+base_url: https://graph.facebook.com
+version: v26.0
+checked: "2026-11-08"
+poll_seconds: 15
+poll_max_seconds: 300
+max_carousel: 10
+# Video containers take longer to process than pictures; Meta suggests polling a Reel's container the
+# same way (status_code until FINISHED), so allow ten minutes before giving up.
+poll_max_seconds_video: 600
+
+# Video posts (ADR-0043). Instagram Reels: container media_type REELS with video_url, caption and optional
+# share_to_feed. Instagram video stories: media_type STORIES with video_url. Facebook Page video:
+# POST /<PAGE_ID>/videos with file_url and description. The limits below are what Athena checks before
+# sending, so staff get a plain-words fix instead of a refusal from Meta.
+# NOTE: these figures are from Meta's Instagram "Content Publishing" and Page video documentation as
+# last understood by the team on this date; they were not re-read live when this was added (the build
+# session had no way to reach Meta's documentation). Confirm against developers.facebook.com before the
+# first pilot post and update both the figures and the date.
+video:
+  checked: "2026-11-09 (to confirm against the live pages)"
+  share_reel_to_feed: true
+  instagram_reel:
+    ratios: ["9:16"]
+    min_seconds: 3
+    max_seconds: 900
+  instagram_story:
+    ratios: ["9:16"]
+    min_seconds: 3
+    max_seconds: 60
+  facebook_video:
+    ratios: []
+    min_seconds: 1
+    max_seconds: 14400
+
+# Reading profiles, photos and competitors (ADR-0068). Checked 2026-11-08 against developers.facebook.com:
+# IG User fields (username, name, biography, followers_count, follows_count, media_count, the media edge),
+# IG Media public fields (caption, media_type, media_url, thumbnail_url, permalink, timestamp,
+# like_count, comments_count; media_url can be missing for videos with licensed audio), IG User
+# business_discovery.username(<name>){...} (business and creator accounts; needs instagram_basic,
+# instagram_manage_insights and pages_read_engagement), Page fields (name, username, about,
+# followers_count, fan_count) and /<PAGE_ID>/photos?type=uploaded (images, largest first; name is the
+# caption; needs pages_read_engagement and pages_show_list).
+read:
+  posts: 12
+  ig_profile_fields: "username,name,biography,followers_count,follows_count,media_count"
+  ig_media_fields: "caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count"
+  page_fields: "name,username,about,followers_count,fan_count,link"
+  page_photo_fields: "images,name,link,created_time,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)"

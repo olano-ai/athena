@@ -1,0 +1,10 @@
+id: ease-communications
+inputs:
+  url: https://ease.com.sg/ease.html
+  client: Ease Communications
+labels:
+  primary: '#006a94'
+  secondary: '#111111'
+  logo: EC-logo
+  heading_font: Source Sans 3
+  body_font: Source Sans 3

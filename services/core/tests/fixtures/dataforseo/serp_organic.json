@@ -1,0 +1,195 @@
+{
+ "status_code": 20000,
+ "cost": 0.002,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0.002,
+   "result": [
+    {
+     "items": [
+      {
+       "type": "local_pack",
+       "rank_group": 1,
+       "title": "Pineapple Tart Singapore",
+       "url": "http://pineappletarts.sg/",
+       "domain": "pineappletarts.sg",
+       "description": "22 New Industrial Rd, Primax 03-15 \nClosed \u00b7 Opens 10\u202fam \n\"Melt in your mouth pineapple tarts and good service\" \n",
+       "breadcrumb": null,
+       "website_name": null,
+       "price": null,
+       "rating": {
+        "rating_type": "Max5",
+        "value": 4.8,
+        "votes_count": 2400,
+        "rating_max": 5
+       }
+      },
+      {
+       "type": "local_pack",
+       "rank_group": 2,
+       "title": "Signature Pineapple Tart \u2022 Bread",
+       "url": null,
+       "domain": null,
+       "description": "527 Ang Mo Kio Ave 10, #01-120 Cheng San Market & Cooked Food Centre \nTakeaway \n",
+       "breadcrumb": null,
+       "website_name": null,
+       "price": null,
+       "rating": {
+        "rating_type": "Max5",
+        "value": 4,
+        "votes_count": 1,
+        "rating_max": 5
+       }
+      },
+      {
+       "type": "local_pack",
+       "rank_group": 3,
+       "title": "Singapore Pineapple Tarts",
+       "url": null,
+       "domain": null,
+       "description": "No reviews \u00b7 Lottery retailer \n04-25 Bedok North Street 5 \n",
+       "breadcrumb": null,
+       "website_name": null,
+       "price": null,
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 1,
+       "title": "Grandma's Melt in Your Mouth Pineapple Tarts",
+       "url": "https://google.com/goto?url=CAESxAEBxCJF19Sa_tegwnwJEKoQPYcoXozayQarOokQHRSyhNkGV6DBH_utvfJXrqzTsUg_OAHxo5-pAIwI5ExFlLI42GV9T8_agCEOnzZv3qVRheObrAhqJZThUxZiEFUOn_y0FW3D62BGyeqP8wXXY3oe8UojfnGlBzQosjZ2s_CmZUexH0fBLJFz4rQAVTCPPvaDBGjQzN5rQp1Ww_LSeYlkWglHVfRxbdhLbv2c8XnDxtUMmU9zvxcTPqZtfy9rQ-fi44t3&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "Current price is: $17.90. Our tangy sweet pineapple paste is encapsulated flakey soft crust, The absolute BEST pineapple tarts in Singapore! Buyer $18.90.",
+       "breadcrumb": "https://cnygoodies.com.sg \u203a Pre-Orders \u203a Pineapple Tarts",
+       "website_name": "CNY Goodies Singapore",
+       "price": {
+        "current": 17.9,
+        "regular": null,
+        "max_value": null,
+        "currency": "SGD",
+        "is_price_range": false,
+        "displayed_price": "$17.90"
+       },
+       "rating": {
+        "rating_type": "Max5",
+        "value": 5,
+        "votes_count": 35,
+        "rating_max": 5
+       }
+      },
+      {
+       "type": "organic",
+       "rank_group": 2,
+       "title": "On a quest for Singapore's best pineapple tarts ...",
+       "url": "https://google.com/goto?url=CAESqwEBxCJF19Hbdrn_Ynnj6yRQHCx0X2ktw1nkAkMsT7rZNVLLxTsqCD4mGlssaPdjJpxWroGPilB6co6mRpORnfVPsixbGto-rk6W_rvI2PeBioTuELHnZkQ1pk1ZC2tPjkp2wxaBtkkfdttNSzoO0tv_ARwjzx1_efs_SXMk5eph-fSxoFaZDDDVkHr6_qWjwBvcRBjGNqEDexPq0kS6eyMyLumvvL9rVNXpTCE&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "28 Jan 2026 \u2014 On a quest for Singapore's best pineapple tarts for Chinese New Year 2026 \u00b7 1. BENGAWAN SOLO PREMIUM PINEAPPLE TARTS, S$58.80 FOR 680g TUB \u00b7 2. Read more",
+       "breadcrumb": "https://cnalifestyle.channelnewsasia.com \u203a dining \u203a 8da...",
+       "website_name": "CNA Lifestyle",
+       "price": null,
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 3,
+       "title": "Pineapple Tarts - lecafe.com.sg",
+       "url": "https://google.com/goto?url=CAESZgHEIkXXEaOxVArMqmnT2lwsYJTAgVyfOewJ_XbTEmsvyvNIUcupwOZtslsRVzkZP8649vfzGQyvsqbYxG0t6ioDEN2XbqBUTm1jZjESUnjz4Ll1SsG6YNZ6TQ6Vv9hJtDhixPao5Q&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "Singapore's 1st Round Pineap\ufeff\ufeffple Tart\ufeff\ufeffs (aka \"Golf Ball\" Tarts) The moist pineapple filling is encased in our buttery, crumbly pastry. 20pcs Bottle 2. 10pcs\u00a0...",
+       "breadcrumb": "https://www.lecafe.com.sg \u203a pineapple-tarts",
+       "website_name": "lecafe.com.sg",
+       "price": null,
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 4,
+       "title": "Pineapple Tart and CNY Cookies Recommendation Please",
+       "url": "https://google.com/goto?url=CAESogEBxCJF1_C1UnMGb7hBie2q7E1taWg1ZnFZcqd9Of-OsZCT8aPF7FsYUmeaweSQ97F3gCuWY-tBlQgcXo8VkixkD44cAZ4VW379BgkWO1maPDfisKgCsGHKytC1RIuMem0I6ntOQe9n4jpAyVYZUtB8Cic8nOISKOc2EMEmCQ3rYJRKv3Tb4UJASEMH03kFELvn4X3p8BBppEZwzcFAdDW9h_o&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "It\u2019s CNY season again, and there are tons of ads on social media asking for my money for pineapple tarts (no thanks to me clicking one and opening the ...",
+       "breadcrumb": "70+ comments  \u00b7  10 months ago",
+       "website_name": "Reddit\u00a0\u00b7\u00a0r/askSingapore",
+       "price": null,
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 5,
+       "title": "Pineapple Tarts Singapore - Ding Bakery",
+       "url": "https://google.com/goto?url=CAEShAEBxCJF114ab3ghpcBSxXYOB7cuCzFddTUO8ccxTsGz__X7AfI9CHJ3L7lMt4FfVKif0qtCPEkk1gTFU_is8ZjsFWtoytwABRV4fRuaLtyOm7JmoHaB3qiqIIQRjY7G1-qWrfpYKO90w8FykjmVYN0NLyZAg-EFp5tbW90nW7vm4JyhVBM&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "Shop pineapple tarts in Singapore from Ding Bakery : buttery pineapple balls, open-faced Nyonya tarts and flavoured favourites. Price: $10 \u2014 $30 Award\u00a0...",
+       "breadcrumb": "https://www.cnygoodies.sg \u203a All CNY Goodies",
+       "website_name": "cnygoodies.sg",
+       "price": null,
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 6,
+       "title": "Buy Tarts & Pastries Tax-Free in Singapore",
+       "url": "https://google.com/goto?url=CAESogEBxCJF1xoPN23Gecx8G5tjZdywaPODCESrZ1iQQUJU_FLZ80ZkL1GDk0tAvZQyNp_pdz58IoiUDsH9iprnuMsi_VL4XIdq5h31OTeoI4Hn-ZRDwHlzUdANmy_zllNh5b15j2TiZYn5LR6dgb_WrwF8BWFhpt9y1Ru6gU3aZwJUeu1cTv5e6iYfe1wFtl4y6YrZlEZiD4NbvWzmW-ZCE3cRT-4&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "Shop pineapple tarts & pastries on iShopChangi. Enjoy tax-free & tax-absorbed prices for travellers and non-travellers in Singapore.",
+       "breadcrumb": "https://www.ishopchangi.com \u203a ... \u203a Souvenir Food",
+       "website_name": "iShopChangi",
+       "price": {
+        "current": 75,
+        "regular": null,
+        "max_value": null,
+        "currency": "SGD",
+        "is_price_range": false,
+        "displayed_price": "Free delivery over $75"
+       },
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 7,
+       "title": "15 Pineapple Tarts Brands, Ranked From Worst To Best",
+       "url": "https://google.com/goto?url=CAESnwEBxCJF15ToMGRhYstfGXxE1jCg39CuIt_WCQtofOc5uYhgoqx65-Z5AB1S5t1C9U0ZTk1HYycLtZG4WD2mGg3yBeMObAPqpuYOBjpAZrYsfrdW5AbRG7S-_enY-enX0G7RKeJu423KJnk6ruQi2R1AKuARayNkyeTsxaesjHvObC6p6ey4bk-9MiDjKKi44vMkNTKTIJXUVGq88d3HKz8&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "9 Jan 2020 \u2014 PINEAPPLE TARTS SINGAPORE (RANKED #13). Melt In Your Mouth Pineapple Tarts, $25.90 for 20 pcs. Backstory: Pineapple Tarts Singapore sells CNY\u00a0... Read more",
+       "breadcrumb": "https://www.8days.sg \u203a Eat & Drink \u203a News & Reviews",
+       "website_name": "8days.sg",
+       "price": null,
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 8,
+       "title": "Best Pineapple Tarts In Singapore For CNY 2026",
+       "url": "https://google.com/goto?url=CAEShQEBxCJF18HNI76arL3MAHpe6PKYBtpurK-X8cqQnpHp4WFZaiK6Pmvc8OKkeTerSRa-pgZXk_bf6W_aeKwXNxLgk2CeBB7JDLjWrreKtEAzhYVrYzDqYn7hmD24WolbuGF2SqkUEYYXRNi5UYnFf6KkxA_L6GxyarBw2wLNO2NJV-txl7Qt&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "26 Jan 2026 \u2014 Best pineapple tarts in Singapore for CNY 2026 \u00b7 1. Ding Bakery \u00b7 2. Pineapple Tarts Singapore \u00b7 3. Wang Lai Bakery \u00b7 4. Sunny Hills \u00b7 5. Aunty\u00a0... Read more",
+       "breadcrumb": "https://thehoneycombers.com \u203a singapore \u203a best-pineap...",
+       "website_name": "Honeycombers",
+       "price": null,
+       "rating": null
+      },
+      {
+       "type": "organic",
+       "rank_group": 9,
+       "title": "Open-Faced Pineapple Tarts (Singapore & Malaysian Style)",
+       "url": "https://google.com/goto?url=CAESeAHEIkXXuzcg6oPPmjQMhpOIoQsv_MtkH4Mq3kWBP4y_sL1nL92xuJZjxxvY70YcReuWlbubqlOF_x0KnZuPFAaOiGimO89UmOD5Ap-Ygee0Xg4LP_wQUHjR1yhpn6rwcxYve848ZuZua0ctYOCU294uTrFzvNNz5A&gsessionid=rXCwzUDPXQKr1ZQ7uJ_yQmGlZ9bw9M4b3bMYuxZ65fJtadRBGuFGPQ",
+       "domain": "google.com",
+       "description": "12 Jan 2026 \u2014 Buttery open-faced pineapple tarts in the classic Singapore and Malaysian style. Includes egg, eggless, and vegan tart dough options,\u00a0...",
+       "breadcrumb": "https://whattocooktoday.com \u203a open-faced-pineapple-ta...",
+       "website_name": "What To Cook Today",
+       "price": null,
+       "rating": {
+        "rating_type": "Max5",
+        "value": 5,
+        "votes_count": 8,
+        "rating_max": 5
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

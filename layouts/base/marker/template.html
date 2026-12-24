@@ -1,0 +1,25 @@
+<div class="plate" style="background-image:url('$plate')"></div>
+<div class="top" data-logo-on="photo">$logo</div>
+<div class="bottom stack" data-fit-box>
+  <span data-slot="badge" class="$badge_class">$badge</span>
+  <h1 data-slot="headline" data-fit data-max="78" data-min="36" class="$headline_class"><span class="mark">$headline</span></h1>
+  <p data-slot="subline" data-fit data-max="26" data-min="20" class="$subline_class"><span class="mark sub">$subline</span></p>
+  <div class="row"><span data-slot="cta" data-fit data-max="24" data-min="20" class="$cta_class">$cta</span></div>
+  <p data-slot="legal" class="$legal_class"><span class="mark sub">$legal</span></p>
+</div>
+<style>
+.top { position: absolute; top: calc(var(--m) + var(--safe-top)); left: var(--m); }
+.bottom { position: absolute; left: var(--m); right: var(--m); bottom: calc(var(--m) + var(--safe-bottom)); max-height: 52%;
+  gap: 14px; align-items: flex-start; }
+.mark { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-slot="headline"] { line-height: 1.34; max-height: 420px; max-width: 96%; }
+[data-slot="headline"] .mark { background: var(--primary); color: var(--on-primary); padding: 0.1em 0.34em; }
+[data-slot="subline"] { line-height: 1.62; max-height: 170px; max-width: 86%; opacity: 1; }
+.mark.sub { background: var(--background); color: var(--on-background); padding: 0.18em 0.5em; }
+[data-slot="legal"] { line-height: 1.7; }
+[data-slot="badge"], [data-slot="cta"] { background: var(--background); color: var(--on-background); border-color: transparent; }
+[data-slot="badge"] { padding: 0.55em 0.9em; border-radius: 6px; }
+.r-9x16 .bottom { max-height: 46%; }
+.r-16x9 .bottom { right: auto; width: 60%; max-height: 70%; }
+.r-16x9 [data-slot="subline"] { max-width: 72%; }
+</style>

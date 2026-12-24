@@ -1,0 +1,60 @@
+# Local checks that run when you commit and push.
+# Set up once per clone:
+#   pip install pre-commit==4.3.0
+#   pre-commit install
+# CI runs the same commit-stage checks, so skipping them locally only delays the failure.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.29.1
+    hooks:
+      - id: gitleaks
+        name: secrets (gitleaks)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: [--maxkb=1500]
+      - id: end-of-file-fixer
+        exclude: ^design/prototype/index\.html$
+      - id: trailing-whitespace
+        exclude: ^design/prototype/index\.html$
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff lint (services/core)
+        entry: uv run --directory services/core ruff check --fix .
+        language: system
+        pass_filenames: false
+        files: ^services/core/.*\.py$
+      - id: ruff-format
+        name: ruff format (services/core)
+        entry: uv run --directory services/core ruff format .
+        language: system
+        pass_filenames: false
+        files: ^services/core/.*\.py$
+      - id: docs
+        name: docs links, ADR references and sections
+        entry: python3 scripts/check_docs.py
+        language: system
+        pass_filenames: false
+        files: \.md$
+      - id: mermaid
+        name: Mermaid diagrams parse
+        entry: pnpm run --silent check:mermaid
+        language: system
+        pass_filenames: false
+        files: \.md$
+        stages: [pre-push]
+      - id: prototype
+        name: prototype smoke test
+        entry: pnpm run --silent check:prototype
+        language: system
+        pass_filenames: false
+        files: ^design/prototype/
+        stages: [pre-push]

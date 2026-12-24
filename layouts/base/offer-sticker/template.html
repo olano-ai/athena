@@ -1,0 +1,27 @@
+<div class="plate" style="background-image:url('$plate')"></div>
+<div class="fade-bottom"></div>
+<div class="top" data-logo-on="photo">$logo</div>
+<div class="sticker $badge_class"><span data-slot="badge" data-fit data-max="64" data-min="30" class="$badge_class">$badge</span></div>
+<div class="bottom stack" data-fit-box>
+  <h1 data-slot="headline" data-fit data-max="84" data-min="40" class="$headline_class">$headline</h1>
+  <p data-slot="subline" data-fit data-max="30" data-min="22" class="$subline_class">$subline</p>
+  <div class="row"><span data-slot="cta" data-fit data-max="26" data-min="20" class="$cta_class">$cta</span></div>
+  <p data-slot="legal" class="$legal_class">$legal</p>
+</div>
+<style>
+.top { position: absolute; top: calc(var(--m) + var(--safe-top)); left: var(--m); }
+.sticker { position: absolute; right: var(--m); top: calc(var(--m) + var(--safe-top) - 8px); width: 300px; height: 300px;
+  border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center;
+  text-align: center; transform: rotate(-6deg); box-shadow: 0 18px 44px rgba(0,0,0,0.22); }
+.sticker [data-slot="badge"] { display: block; font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-weight: 700; letter-spacing: -0.02em; text-transform: none; white-space: normal; line-height: 1.02; padding: 0 30px;
+  max-height: 240px; overflow-wrap: normal; }
+.sticker [data-slot="badge"]::before { display: none; }
+.bottom { position: absolute; left: var(--m); right: var(--m); bottom: calc(var(--m) + var(--safe-bottom));
+  max-height: 42%; color: #ffffff; }
+[data-slot="headline"] { max-height: 260px; max-width: 94%; }
+[data-slot="subline"] { max-height: 100px; max-width: 86%; }
+.r-9x16 .bottom { max-height: 36%; }
+.r-16x9 .bottom { right: auto; width: 54%; max-height: 60%; }
+.r-16x9 .sticker { width: 320px; height: 320px; }
+</style>

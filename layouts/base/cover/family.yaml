@@ -1,0 +1,14 @@
+name: cover
+version: "1.0"
+label: Magazine cover
+description: The photo fills the frame; the logo sits centred at the top like a masthead and the headline is set centred and large at the bottom, both over soft fades. Cinematic and premium; use it for hero moments, campaign openers, events and brands with a strong wordmark or a serif typeface.
+keep_clear: "the lower third and the top of the frame"
+plate_hint: "The photo fills the frame; the logo sits at the top and the text over the lower third, both centred, so the subject should sit in the middle."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+scrim: { colour: "#000000", alpha: 0.66 }
+slots:
+  headline: { bg: scrim, large: true }
+  subline: { bg: scrim }
+  cta: { bg: scrim }
+  badge: { bg: scrim }
+  legal: { bg: scrim }

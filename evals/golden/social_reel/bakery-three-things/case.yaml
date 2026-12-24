@@ -1,0 +1,30 @@
+# Made by make_reels.py: a synthetic, silent reel with known scenes and on-screen text.
+id: bakery-three-things
+inputs:
+  client: Kampong Crumb
+  competitor: Butter Lane Bakes
+  offer: Pineapple tart hamper, $58, handmade in Tiong Bahru
+  caption: 'The three things we never skip ✨ #cny #pineappletarts'
+  counts:
+    likes: 1840
+    comments: 52
+    views: 41200
+  video: reel.mp4
+  cover: cover.jpg
+truth:
+  seconds: 13.0
+  scene_starts:
+  - 0.0
+  - 3.0
+  - 5.5
+  - 8.0
+  - 10.5
+  on_screen_text:
+  - 3 things we never skip
+  - 1. Real butter
+  - 2. Fresh pineapple jam
+  - 3. Rolled by hand
+  - Order by 20 Jan
+  - Link in bio
+  hook_text: 3 things we never skip
+  voiceover: false

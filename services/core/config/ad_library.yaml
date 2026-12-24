@@ -1,0 +1,23 @@
+# Ad libraries behind one interface (ADR-0010). Vendor facts live here, not in code (CLAUDE.md rule 10).
+#
+# meta_official: Meta's Ad Library API, the ads_archive edge of the Graph API. Checked against ADR-0010's
+# own note on 2026-11-05 and not tried with a live key: it returns ads about social issues, elections or
+# politics everywhere, and commercial ads only where they were delivered in the EU or UK, so for
+# Singapore competitors it will usually return nothing. Athena says so rather than inventing patterns.
+# It needs a token from a Meta developer account that has confirmed its identity. Off without a key.
+#
+# manual: ads staff paste for a competitor (a link, a headline, the words). Always on.
+#
+# ad_intel_provider (a third-party provider of public Ad Library listings) and Google Ads Transparency
+# are NOT built: ADR-0010 makes both wait for the Phase 4 spike and a legal review of the terms.
+checked: "2026-11-08"
+meta_official:
+  base_url: https://graph.facebook.com
+  version: v26.0
+  countries: ["SG"]
+  active_status: ALL
+  ad_type: ALL
+  limit: 10          # ads per competitor
+  fields: "id,page_name,ad_creative_bodies,ad_creative_link_titles,ad_creative_link_descriptions,ad_delivery_start_time,ad_delivery_stop_time,publisher_platforms"
+  library_link: "https://www.facebook.com/ads/library/?id={id}"
+  coverage_note: "Meta's API returns commercial ads only where they were delivered in the EU or UK, so a Singapore competitor's ads are usually not in it. Check Meta's Ad Library website and paste what you find."

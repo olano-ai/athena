@@ -1,0 +1,28 @@
+# Made by make_reels.py: a synthetic, silent reel with known scenes and on-screen text.
+id: tuition-question
+inputs:
+  client: K Sisters Learning
+  competitor: Bright Minds Tuition
+  offer: PSLE Maths small-group classes, 4 students per class
+  caption: Can your child answer this? 🤔
+  counts:
+    likes: 640
+    comments: 210
+    views: 18300
+  video: reel.mp4
+  cover: cover.jpg
+truth:
+  seconds: 12.0
+  scene_starts:
+  - 0.0
+  - 3.0
+  - 6.5
+  - 9.5
+  on_screen_text:
+  - Can you solve this?
+  - 1/2 of 3/4 = ?
+  - 'Answer: 3/8'
+  - Free trial class
+  - DM us
+  hook_text: Can you solve this?
+  voiceover: false

@@ -1,0 +1,51 @@
+# Campaign planning (ADR-0029). Defaults staff can change when they plan a campaign.
+
+# Creative lenses for strategy.directions: one independent T1 call per lens, then one T1 call keeps
+# the three most distinct. Fewer lenses cost less; five give enough spread.
+lenses:
+  emotional: How the product makes people feel; a human moment the audience recognises.
+  proof: "Reasons to believe: craft, ingredients, numbers the client can back up, reviews."
+  moment: A cultural or seasonal moment in Singapore the campaign can ride, from the calendar.
+  product_hero: "The product itself as the star: close, sensory, the detail only it has."
+  community: The neighbourhood, the regulars, the people behind the counter.
+
+# Posts per week by channel when the brief does not say. Video placements wait for Phase 5.
+cadence:
+  instagram_feed: 3
+  instagram_story: 2
+  facebook_feed: 2
+  linkedin: 1
+  xiaohongshu: 2
+video_channels: [instagram_reel, tiktok, facebook_story]
+
+# Which ratios each placement gets when its posts are made.
+placement_ratios:
+  instagram_feed: ["4:5"]
+  instagram_story: ["9:16"]
+  facebook_feed: ["4:5"]
+  linkedin: ["1:1"]
+  xiaohongshu: ["4:5"]
+
+# Preferred weekdays (0 = Monday) for n posts a week.
+weekdays:
+  1: [3]
+  2: [1, 4]
+  3: [1, 3, 5]
+  4: [0, 2, 4, 5]
+  5: [0, 1, 3, 4, 5]
+  6: [0, 1, 2, 3, 4, 5]
+  7: [0, 1, 2, 3, 4, 5, 6]
+
+max_slots: 24 # a calendar longer than this is trimmed; staff plan another run for the rest
+default_weeks: 4 # when the brief gives no dates
+concept_batch: 8 # slots per plan.concepts call
+max_frames: 5 # carousel frames the planner may propose
+estimate_usd: 1.5 # the budget check before planning: directions, strategy, calendar, concepts and copy
+# Regenerating a step runs it and the steps after it up to the next stop (ADR-0063). What that may cost:
+rerun_usd:
+  research: 0.75 # research, then the directions
+  directions: 0.45 # stops at the strategy pick
+  strategy: 1.0 # strategy, calendar, posts and captions, up to Gate 1
+  calendar: 0.9
+  posts: 0.8
+  captions: 0.4

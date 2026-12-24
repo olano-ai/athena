@@ -1,0 +1,28 @@
+# Made by make_reels.py: a synthetic, silent reel with known scenes and on-screen text.
+id: cafe-before-after
+inputs:
+  client: Marha Coffee
+  competitor: Dawn Roasters
+  offer: Kopi and kaya toast set, $6.50
+  caption: Our morning in 10 seconds
+  counts:
+    likes: 2310
+    comments: 41
+    views: 58800
+  video: reel.mp4
+  cover: cover.jpg
+truth:
+  seconds: 10.0
+  scene_starts:
+  - 0.0
+  - 2.0
+  - 4.5
+  - 7.0
+  on_screen_text:
+  - 6:30 am
+  - Beans roasted fresh
+  - First pour of the day
+  - Open daily from 7 am
+  - Tanjong Pagar
+  hook_text: 6:30 am
+  voiceover: false

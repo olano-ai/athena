@@ -1,0 +1,71 @@
+# Made by make_cases.py: a frozen plan.concepts batch for a fictional client.
+id: skincare-routine
+inputs:
+  client: Anake Skin
+  strategy:
+    audience: Women in their twenties and thirties dealing with humidity and oily
+      skin
+    proposition: Light skincare made for Singapore weather
+    big_idea: Three steps, nothing heavy
+    tone: warm and plain-spoken
+    visual_direction: bright natural light, real people and real products
+    channels: []
+    pillars:
+    - routine
+    - product
+    - offer
+    mandatory: []
+    avoid: []
+    offer: Hydrating serum, 30 ml, $42; 20% off the set this week
+  slots:
+  - id: s1
+    date: '2027-03-01'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: the morning routine in three steps
+    pillar: routine
+  - id: s2
+    date: '2027-03-03'
+    channel: instagram_feed
+    ratios:
+    - '4:5'
+    theme: the serum close up
+    pillar: product
+  - id: s3
+    date: '2027-03-05'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: this week's set discount
+    pillar: offer
+  - id: s4
+    date: '2027-03-08'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: before and after a humid day, hour by hour
+    pillar: routine
+  - id: s5
+    date: '2027-03-10'
+    channel: facebook_feed
+    ratios:
+    - '4:5'
+    theme: what our customers say
+    pillar: product
+  media:
+  - id: p-serum
+    shows: serum bottle on wet stone
+    for_this_campaign: 'yes'
+  - id: p-set
+    shows: three products in a row
+    for_this_campaign: 'yes'
+expected:
+  reel_slots:
+  - s1
+  - s4
+  no_reel_slots:
+  - s2
+  - s3
+  - s5
+  film_slots: []

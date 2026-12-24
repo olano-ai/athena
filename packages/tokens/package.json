@@ -1,0 +1,10 @@
+{
+  "name": "@athena/tokens",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Athena's own interface tokens (design/README.md). Never client brand tokens; those live in layout kits (ADR-0040).",
+  "exports": {
+    "./tokens.css": "./tokens.css"
+  }
+}

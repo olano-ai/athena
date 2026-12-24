@@ -1,0 +1,75 @@
+# Made by make_cases.py: a frozen plan.concepts batch for a fictional client.
+id: bakery-cny
+inputs:
+  client: Kampong Crumb
+  strategy:
+    audience: Families and office teams buying Chinese New Year gifts in Singapore
+    proposition: Pineapple tarts rolled by hand in Tiong Bahru, the way grandma made
+      them
+    big_idea: Every tart is folded by a person, not a machine
+    tone: warm and plain-spoken
+    visual_direction: bright natural light, real people and real products
+    channels: []
+    pillars:
+    - craft
+    - gifting
+    - offer
+    mandatory:
+    - Handmade in Tiong Bahru
+    avoid: []
+    offer: Pineapple tart hamper, $58, free delivery above $100, order by 20 January
+  slots:
+  - id: s1
+    date: '2027-01-06'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: how a tart is folded, step by step
+    pillar: craft
+  - id: s2
+    date: '2027-01-08'
+    channel: instagram_feed
+    ratios:
+    - '4:5'
+    theme: the hamper and what is inside
+    pillar: gifting
+  - id: s3
+    date: '2027-01-11'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: price and order deadline reminder
+    pillar: offer
+  - id: s4
+    date: '2027-01-13'
+    channel: facebook_feed
+    ratios:
+    - '4:5'
+    theme: office gifting made easy
+    pillar: gifting
+  - id: s5
+    date: '2027-01-15'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: 'behind the scenes: a morning in the kitchen'
+    pillar: craft
+  media:
+  - id: p-tarts
+    shows: tray of pineapple tarts on a wooden table
+    for_this_campaign: 'yes'
+  - id: p-hamper
+    shows: red hamper box with three jars
+    for_this_campaign: 'yes'
+  - id: p-hands
+    shows: hands folding pastry around jam
+    for_this_campaign: 'yes'
+expected:
+  reel_slots:
+  - s1
+  - s5
+  no_reel_slots:
+  - s2
+  - s3
+  - s4
+  film_slots: []

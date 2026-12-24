@@ -1,0 +1,8 @@
+# Copy lint pack, ms (ADR-0041). Not reviewed by a native speaker yet (config/locales.yaml):
+# only the mechanical checks run (must-have handles and tags, exclamations, hashtag count); the
+# banned-phrase list waits for that review.
+banned_phrases: []
+replace:
+  "—": ", "
+max_exclamations: 1
+max_hashtags: 12

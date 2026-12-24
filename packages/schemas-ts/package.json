@@ -1,0 +1,23 @@
+{
+  "name": "@athena/schemas-ts",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Generated from the core API's Pydantic models. Never edit by hand: run `pnpm gen:schemas`.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "uv run --directory ../../services/core python scripts/export_openapi.py > openapi.json && openapi-typescript openapi.json -o src/openapi.ts && node gen-zod.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "json-schema-to-zod": "2.8.1",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

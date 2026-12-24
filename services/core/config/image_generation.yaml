@@ -1,0 +1,33 @@
+# Image generation (ADR-0007 as amended by ADR-0047, ADR-0012, ADR-0014). Vendor facts live here,
+# not in code (CLAUDE.md rule 10). Model ids and token prices are in config/models.yaml; the
+# IMAGE route there (Settings → Models) decides which model is tried first.
+
+# Cost ceilings per image, in USD (ADR-0007, initial values, review monthly). The router passes over
+# any model whose estimate for the requested purpose is above the ceiling, and says so. The draft
+# ceiling was set to 0.07 (ADR-0007 said 0.06) so that Nano Banana 2 at 1K, US$0.067 on
+# 2026-11-07, can make drafts when the agency has only a Google key.
+ceilings:
+  draft_usd: 0.07
+  final_usd: 0.30
+  concept_usd: 2.50 # per concept, including retries and ratio variants; enforced in Phase 3's planner
+
+# What each purpose asks of each provider. Quality names are the providers' own.
+quality:
+  openai: { draft: low, final: high }
+  google_ai: { draft: 1K, final: 2K }
+
+# Fix loop (ADR-0014, ADR-0003): at most two retries; the second may switch provider.
+fix_loop:
+  max_attempts: 2
+  switch_provider_on_attempt: 2
+
+# QA thresholds for generated plates (ADR-0014). Palette distance is CIEDE2000 between the plate's
+# dominant colours (area weighted, near-neutrals ignored) and the nearest brand colour.
+qa:
+  palette_delta_e_soft: 12 # above this: a minor off_palette defect, shown, no retry
+  palette_delta_e_major: 24 # above this: a major defect, the fix loop runs
+  safe_zone_edge_ratio: 1.6 # edge density in the text zone over the whole plate: above = cluttered
+  safe_zone_edge_min: 18 # ...and only when the zone's absolute edge level is at least this (0-255)
+  # Vision rubric (check 6): each criterion at least this, and the mean at least critic_mean.
+  critic_min: 3
+  critic_mean: 3.6

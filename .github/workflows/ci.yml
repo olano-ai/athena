@@ -1,0 +1,294 @@
+name: ci
+
+# One required check, "ci", summarises the jobs below. Jobs a pull request cannot affect are
+# skipped: a docs-only change runs the repo checks, a web change skips the backend, and so on.
+# Anything the filter does not recognise, and any change to CI, scripts or lockfiles, runs it all.
+# A merge into main is not re-tested: branch protection already requires an up-to-date, green
+# pull request. Run it by hand on any branch with "Run workflow".
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: "8.29.1"
+  GITLEAKS_SHA256: "e4eb209d04e20339d77122a3bdf9cd41351255cfb27ebcb75e85325e04f88924"
+  # The same version's official image, by digest (ghcr.io/gitleaks/gitleaks:v8.29.1, checked 2026-11-08):
+  # used only when GitHub's release download fails, which it did repeatedly with 504s.
+  GITLEAKS_IMAGE_DIGEST: "sha256:aa036a2f4bdfe3cc3c55fa4326308efabb4a6be498c883c864fd1d0d5585438a"
+  UV_VERSION: "0.11.32"
+  PNPM_VERSION: "10.28.0"
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      web: ${{ steps.filter.outputs.web }}
+      schemas: ${{ steps.filter.outputs.schemas }}
+      prototype: ${{ steps.filter.outputs.prototype }}
+      diagrams: ${{ steps.filter.outputs.diagrams }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Which parts this change touches
+        id: filter
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          backend=false web=false schemas=false prototype=false diagrams=false all=false
+          if [ -z "$BASE" ]; then
+            all=true  # run by hand: everything
+          else
+            while IFS= read -r f; do
+              case "$f" in
+                services/*|prompts/*|layouts/*|evals/*|infra/*) backend=true ;;
+                packages/schemas-ts/*) web=true; schemas=true ;;
+                apps/*|packages/*) web=true ;;
+                design/*) prototype=true; diagrams=true ;;
+                docs/*) diagrams=true ;;
+                */*) all=true; echo "runs everything because of: $f" ;;
+                *.md) diagrams=true ;;  # README, CLAUDE.md, CONTRIBUTING.md at the top level
+                LICENSE|.gitignore|.gitattributes|.editorconfig) ;;
+                *) all=true; echo "runs everything because of: $f" ;;
+              esac
+            done < <(git diff --name-only "$BASE"...HEAD)
+            if [ -z "$(git diff --name-only "$BASE"...HEAD)" ]; then all=true; fi  # unknown: everything
+          fi
+          if [ "$all" = true ]; then backend=true web=true schemas=true prototype=true diagrams=true; fi
+          { echo "backend=$backend"; echo "web=$web"; echo "schemas=$schemas"; echo "prototype=$prototype"; echo "diagrams=$diagrams"; } | tee -a "$GITHUB_OUTPUT"
+
+  # Always: secrets, file hygiene, docs links and ADR sections; diagrams and the
+  # prototype when they changed.
+  checks:
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Secrets in the full git history (gitleaks)
+        run: |
+          if curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            && echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -; then
+            tar xzf gitleaks.tgz gitleaks
+            ./gitleaks git --redact --no-banner --verbose .
+          else
+            echo "The release download failed; running the same version's official image, pinned by digest."
+            docker run --rm -v "$PWD:/repo" -w /repo \
+              -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
+              "ghcr.io/gitleaks/gitleaks@${GITLEAKS_IMAGE_DIGEST}" git --redact --no-banner --verbose /repo
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: Commit hooks (private keys, file hygiene)
+        # gitleaks ran above over the whole history; ruff runs in the backend job.
+        run: |
+          pip install pre-commit==4.3.0
+          SKIP=docs,gitleaks,ruff,ruff-format pre-commit run --all-files --show-diff-on-failure
+      - name: Docs links, ADR references and sections
+        run: python3 scripts/check_docs.py
+      - uses: pnpm/action-setup@v4
+        if: needs.changes.outputs.diagrams == 'true' || needs.changes.outputs.prototype == 'true'
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        if: needs.changes.outputs.diagrams == 'true' || needs.changes.outputs.prototype == 'true'
+        with:
+          node-version: "22"
+          cache: pnpm
+      - name: Root tools and headless Chromium
+        if: needs.changes.outputs.diagrams == 'true' || needs.changes.outputs.prototype == 'true'
+        run: |
+          pnpm install --frozen-lockfile --filter athena
+          pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Mermaid diagrams parse
+        if: needs.changes.outputs.diagrams == 'true'
+        run: pnpm run check:mermaid
+      - name: Prototype smoke test (desktop and phone)
+        if: needs.changes.outputs.prototype == 'true'
+        run: pnpm run check:prototype
+
+  # Python lint, types, prompt versions and tests against Postgres, the generated TS schemas, then
+  # the image. A hand edit to packages/schemas-ts runs only the schema check.
+  backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.schemas == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: athena_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+        id: setup-uv
+        continue-on-error: true  # it downloads uv from GitHub's releases, which can answer 504
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: services/core/uv.lock
+      - name: uv from PyPI when the release download failed
+        if: steps.setup-uv.outcome == 'failure'
+        run: python -m pip install "uv==${UV_VERSION}"
+      - name: Python dependencies (services/core)
+        run: uv sync --frozen --directory services/core
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generated TypeScript schemas are up to date (packages/schemas-ts)
+        run: |
+          pnpm gen:schemas
+          git diff --exit-code -- packages/schemas-ts || {
+            echo "::error::packages/schemas-ts is stale. Run 'pnpm gen:schemas' and commit the result."; exit 1; }
+      - name: Stop here for a schema-only change
+        id: scope
+        run: echo "backend=${{ needs.changes.outputs.backend }}" >> "$GITHUB_OUTPUT"
+      - name: Python lint, format and types (services/core)
+        if: steps.scope.outputs.backend == 'true'
+        working-directory: services/core
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run pyright
+      - name: Changed prompts bump their version (prompts/)
+        if: steps.scope.outputs.backend == 'true'
+        working-directory: services/core
+        run: uv run python -m athena.prompts.check --base origin/main
+      - uses: actions/cache@v4
+        if: steps.scope.outputs.backend == 'true'
+        id: browsers
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-shell-${{ hashFiles('services/core/uv.lock') }}
+      - name: Headless Chromium for the renderer tests
+        if: steps.scope.outputs.backend == 'true'
+        run: |
+          if [ "${{ steps.browsers.outputs.cache-hit }}" = true ]; then
+            uv run --directory services/core playwright install --only-shell chromium
+          else
+            uv run --directory services/core playwright install --with-deps --only-shell chromium
+          fi
+      - name: Python tests against Postgres (services/core)
+        if: steps.scope.outputs.backend == 'true'
+        working-directory: services/core
+        env:
+          ATHENA_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/athena_test
+          ATHENA_NETWORK_TESTS: "1"
+        run: uv run pytest -q --durations=10
+      - uses: docker/setup-buildx-action@v3
+        if: steps.scope.outputs.backend == 'true'
+      - name: Backend image builds (services/core)
+        if: steps.scope.outputs.backend == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/core/Dockerfile
+          tags: athena-core:ci
+          load: true
+          cache-from: type=gha,scope=core
+          cache-to: type=gha,scope=core,mode=max
+      - name: Backend image runs (migrate job, then API and worker answer the health check)
+        if: steps.scope.outputs.backend == 'true'
+        env:
+          DB: postgresql://postgres:postgres@localhost:5432/athena_test
+        run: |
+          docker run --rm --network host -e ATHENA_DATABASE_URL="$DB" athena-core:ci scripts/migrate.sh
+          docker run -d --name core --network host -e ATHENA_DATABASE_URL="$DB" athena-core:ci
+          ok=0; for i in $(seq 1 30); do curl -fsS localhost:8080/api/health && { ok=1; break; }; sleep 1; done
+          docker logs core 2>&1 | tail -20
+          test "$ok" = 1 && test "$(docker inspect -f '{{.State.Running}}' core)" = true
+      - name: Backend image renders every template family (headless Chromium inside the image)
+        if: steps.scope.outputs.backend == 'true'
+        run: docker run --rm --network host athena-core:ci python -m athena.renderers.smoke
+
+  # TypeScript lint, types and unit tests, the static export, then Playwright with axe.
+  web:
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        id: browsers
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-shell-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Headless Chromium for Playwright
+        run: |
+          if [ "${{ steps.browsers.outputs.cache-hit }}" = true ]; then
+            pnpm exec playwright install --only-shell chromium
+          else
+            pnpm exec playwright install --with-deps --only-shell chromium
+          fi
+      - name: TypeScript lint, types and unit tests
+        run: |
+          pnpm --filter @athena/web lint --max-warnings 0
+          pnpm -r --if-present typecheck
+          pnpm -r --if-present test
+      - uses: actions/cache@v4
+        with:
+          path: apps/web/.next/cache
+          key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/web/src/**', 'packages/*/src/**') }}
+          restore-keys: next-${{ hashFiles('pnpm-lock.yaml') }}-
+      - name: Web app builds as a static export (apps/web)
+        run: pnpm --filter @athena/web build
+      - name: Web app in the browser (desktop and iPhone, accessibility)
+        run: pnpm --filter @athena/web e2e
+
+  # The required check. It passes when every job above passed or was skipped as not affected.
+  ci:
+    if: always()
+    needs: [changes, checks, backend, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every needed job passed or was skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) exit 1 ;; esac
+          done

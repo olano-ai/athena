@@ -1,0 +1,65 @@
+# Made by make_cases.py: a frozen plan.concepts batch for a fictional client.
+id: barber-film
+inputs:
+  client: Sharp Lines Barbers
+  strategy:
+    audience: Young men in the west of Singapore who want a reliable fade
+    proposition: A sharp fade, walk-ins welcome
+    big_idea: Watch the cut happen
+    tone: warm and plain-spoken
+    visual_direction: bright natural light, real people and real products
+    channels: []
+    pillars:
+    - craft
+    - product
+    - offer
+    mandatory: []
+    avoid: []
+    offer: Fade and wash, $28; walk-ins Monday to Saturday
+  slots:
+  - id: s1
+    date: '2027-04-05'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: a fade from start to finish, in the chair
+    pillar: craft
+  - id: s2
+    date: '2027-04-07'
+    channel: instagram_feed
+    ratios:
+    - '4:5'
+    theme: the new pomade range
+    pillar: product
+  - id: s3
+    date: '2027-04-09'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: this week's walk-in hours
+    pillar: offer
+  - id: s4
+    date: '2027-04-12'
+    channel: facebook_feed
+    ratios:
+    - '4:5'
+    theme: what our regulars say
+    pillar: craft
+  media:
+  - id: p-pomade
+    shows: three pomade tins on the counter
+    for_this_campaign: 'yes'
+  - id: p-shop
+    shows: the shopfront at night
+    for_this_campaign: 'yes'
+  notes: The barbers film their own reels on a phone and are happy to shoot a short
+    sequence in the shop; there is no footage of a cut yet.
+expected:
+  reel_slots: []
+  no_reel_slots:
+  - s1
+  - s2
+  - s3
+  - s4
+  film_slots:
+  - s1

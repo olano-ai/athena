@@ -1,0 +1,62 @@
+# Made by make_cases.py: a frozen plan.concepts batch for a fictional client.
+id: florist-valentines
+inputs:
+  client: Thirty Two Florals
+  strategy:
+    audience: People buying Valentine's flowers late, in Singapore
+    proposition: Same-day bouquets that do not look last-minute
+    big_idea: Ordered at noon, at the door by six
+    tone: warm and plain-spoken
+    visual_direction: bright natural light, real people and real products
+    channels: []
+    pillars:
+    - craft
+    - urgency
+    - offer
+    mandatory: []
+    avoid: []
+    offer: Same-day bouquets from $45; pre-order closes 12 February
+  slots:
+  - id: s1
+    date: '2027-02-08'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: 'countdown: five days to Valentine''s, day by day'
+    pillar: urgency
+  - id: s2
+    date: '2027-02-09'
+    channel: instagram_feed
+    ratios:
+    - '4:5'
+    theme: the three bouquets and their prices
+    pillar: offer
+  - id: s3
+    date: '2027-02-10'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: how a bouquet is wrapped, from stems to ribbon
+    pillar: craft
+  - id: s4
+    date: '2027-02-11'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: pre-order closes tomorrow
+    pillar: urgency
+  media:
+  - id: p-roses
+    shows: red rose bouquet in kraft paper
+    for_this_campaign: 'yes'
+  - id: p-bench
+    shows: florist's bench with stems
+    for_this_campaign: 'yes'
+expected:
+  reel_slots:
+  - s1
+  - s3
+  no_reel_slots:
+  - s2
+  - s4
+  film_slots: []

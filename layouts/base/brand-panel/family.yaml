@@ -1,0 +1,13 @@
+name: brand-panel
+version: "2.0"
+label: Photo over a brand panel
+description: The photo takes the top of the frame, untouched; a solid panel in the brand's main colour carries the words, the button and the logo. Strong brand recognition; use it for offers, launches and anything the client should own visibly.
+keep_clear: ""
+plate_hint: "Only the upper part of the frame shows the photo; a solid panel below carries the text."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+slots:
+  headline: { bg: primary, large: true }
+  subline: { bg: primary }
+  cta: { bg: primary }
+  badge: { bg: primary }
+  legal: { bg: primary }

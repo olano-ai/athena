@@ -1,0 +1,113 @@
+# App Platform spec for the dev environment (ADR-0051), in the lean layout of ADR-0052.
+# This file is the source of truth: change it by pull request, not in the console, and apply it with
+# scripts/do_apply_spec.py, which keeps the encrypted values of SECRET variables already set on the app.
+# Never put secret values here.
+#
+# Monthly cost (checked 2026-11-07): backend 1 GiB fixed $10, dev database $7, Spaces $5 (250 GiB),
+# static sites free, migrate job a few cents.
+name: athena-dev
+region: sgp
+ingress:
+  rules:
+    - match: { path: { prefix: /api } }
+      component: { name: backend, preserve_path_prefix: true }
+    - match: { path: { prefix: /prototype } }
+      component: { name: prototype }
+    - match: { path: { prefix: / } }
+      component: { name: web }
+static_sites:
+  # The web app: a static Next.js export (ADR-0049, ADR-0052).
+  - name: web
+    github: { repo: olano-ai/athena, branch: main, deploy_on_push: true }
+    source_dir: /
+    environment_slug: node-js
+    build_command: pnpm --filter @athena/web build
+    output_dir: apps/web/out
+    index_document: index.html
+    error_document: 404.html
+  # The clickable prototype, kept at /prototype for design reviews.
+  - name: prototype
+    github: { repo: olano-ai/athena, branch: main, deploy_on_push: true }
+    source_dir: design/prototype
+    index_document: index.html
+    catchall_document: index.html
+services:
+  # API, step worker and reaper in one container (scripts/start_backend.sh).
+  - name: backend
+    github: { repo: olano-ai/athena, branch: main, deploy_on_push: true }
+    source_dir: /  # the image needs prompts/ too; see services/core/Dockerfile
+    dockerfile_path: services/core/Dockerfile
+    instance_size_slug: apps-s-1vcpu-1gb-fixed
+    instance_count: 1
+    http_port: 8080
+    # Readiness: a new container gets traffic only once this passes, so deploys swap without a gap.
+    health_check:
+      http_path: /api/health
+      initial_delay_seconds: 10
+      period_seconds: 10
+      timeout_seconds: 5
+      failure_threshold: 3
+    # Liveness: a running container that stops answering (a stuck request, no database connections)
+    # is restarted within about 40 seconds instead of staying down.
+    liveness_health_check:
+      http_path: /api/health
+      initial_delay_seconds: 30
+      period_seconds: 10
+      timeout_seconds: 5
+      failure_threshold: 4
+    envs:
+      - { key: ATHENA_DATABASE_URL, scope: RUN_TIME, value: "${db.DATABASE_URL}" }
+      # Secrets: the names are here, the values never are. The owner pastes each value in the
+      # console (backend > Environment Variables, Encrypt); docs/secrets.md says where to get it.
+      # Master key for provider keys entered in the web app (ADR-0053). Generated once by
+      # scripts/do_apply_spec.py --generate backend.ATHENA_SECRETS_KEY; never shown or typed by anyone.
+      - { key: ATHENA_SECRETS_KEY, scope: RUN_TIME, type: SECRET }
+      # Provider keys, used from Phase 1 (ADR-0006, ADR-0010, ADR-0047, ADR-0052).
+      - { key: ATHENA_ANTHROPIC_API_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_GOOGLE_AI_API_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_OPENAI_API_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_FIRECRAWL_API_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_META_RESEARCH_TOKEN, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_PARALLEL_API_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_HIGGSFIELD_API_KEY, scope: RUN_TIME, type: SECRET }
+      # Gate reminder emails (ADR-0016); without it, or without ATHENA_EMAIL_FROM, no emails are sent.
+      - { key: ATHENA_RESEND_API_KEY, scope: RUN_TIME, type: SECRET }
+      # The reminder sender, e.g. "Athena <athena@your-domain>" on the domain verified in Resend.
+      # Set in the console so no real address lives in the repository.
+      - { key: ATHENA_EMAIL_FROM, scope: RUN_TIME, type: SECRET }
+      # Private Spaces bucket for files (ADR-0051); key created through the DigitalOcean API.
+      - { key: ATHENA_SPACES_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_SPACES_SECRET, scope: RUN_TIME, type: SECRET }
+      # Optional Google sign-in for people already on the team (ADR-0080): the owner creates the
+      # OAuth client (docs/secrets.md). Accounts themselves are made in the app, Settings, Team.
+      - { key: ATHENA_GOOGLE_CLIENT_ID, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_GOOGLE_CLIENT_SECRET, scope: RUN_TIME, type: SECRET }
+      # DataForSEO for research and the athena-seo MCP server: search demand and Google Singapore
+      # results (ADR-0010, ADR-0017). Set by the owner on 2026-11-11; read by athena/tools/dataforseo.py.
+      - { key: ATHENA_DATAFORSEO_LOGIN, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_DATAFORSEO_PASSWORD, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_PUBLIC_URL, scope: RUN_TIME, value: "${APP_URL}" }
+      # Traces (ADR-0021) are off until a destination is chosen. To switch them on, add
+      # ATHENA_OTLP_ENDPOINT (the OTLP/HTTP traces URL) and, if it needs auth, ATHENA_OTLP_HEADERS
+      # as a SECRET ("name=value,name2=value2").
+jobs:
+  - name: migrate
+    kind: PRE_DEPLOY
+    github: { repo: olano-ai/athena, branch: main, deploy_on_push: true }
+    source_dir: /  # the image needs prompts/ too; see services/core/Dockerfile
+    dockerfile_path: services/core/Dockerfile
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    run_command: scripts/migrate.sh
+    envs:
+      - { key: ATHENA_DATABASE_URL, scope: RUN_TIME, value: "${db.DATABASE_URL}" }
+      # The migrate job also makes sure the Spaces bucket exists.
+      - { key: ATHENA_SPACES_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: ATHENA_SPACES_SECRET, scope: RUN_TIME, type: SECRET }
+databases:
+  - name: db
+    engine: PG
+    version: "16"
+    production: false
+alerts:
+  - rule: DEPLOYMENT_FAILED
+  - rule: DOMAIN_FAILED

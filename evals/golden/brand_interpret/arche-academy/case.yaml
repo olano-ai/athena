@@ -1,0 +1,10 @@
+id: arche-academy
+inputs:
+  url: https://www.archeacademy.com.sg/
+  client: Arche Academy
+labels:
+  primary: '#bd9e60'
+  secondary: '#0b0b0b'
+  logo: Rectangle-9-2.png
+  heading_font: Roboto
+  body_font: Roboto

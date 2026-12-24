@@ -1,0 +1,20 @@
+<div class="plate" style="background-image:url('$plate')"></div>
+<div class="top" data-logo-on="photo">$logo</div>
+<div class="card stack" data-fit-box>
+  <span data-slot="badge" class="$badge_class">$badge</span>
+  <h1 data-slot="headline" data-fit data-max="72" data-min="36" class="$headline_class">$headline</h1>
+  <p data-slot="subline" data-fit data-max="28" data-min="20" class="$subline_class">$subline</p>
+  <div class="row"><span data-slot="cta" data-fit data-max="24" data-min="20" class="$cta_class">$cta</span></div>
+  <p data-slot="legal" class="$legal_class">$legal</p>
+</div>
+<style>
+.top { position: absolute; top: calc(var(--m) + var(--safe-top)); left: var(--m); }
+.card { position: absolute; left: var(--m); right: var(--m); bottom: calc(var(--m) + var(--safe-bottom));
+  background: color-mix(in srgb, var(--background) 92%, transparent); color: var(--on-background);
+  backdrop-filter: blur(24px) saturate(1.15); -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  border-radius: var(--radius); padding: 48px 52px; max-height: 58%; box-shadow: 0 24px 64px rgba(0,0,0,0.18); }
+[data-slot="headline"] { color: var(--fg-headline); max-height: 240px; }
+[data-slot="subline"] { max-height: 110px; }
+.r-9x16 .card { max-height: 44%; }
+.r-16x9 .card { right: auto; width: 50%; max-height: 72%; }
+</style>

@@ -1,0 +1,23 @@
+<div class="plate" style="background-image:url('$plate')"></div>
+<div class="fade-top"></div>
+<div class="fade-bottom"></div>
+<div class="mast" data-logo-on="scrim">$logo</div>
+<div class="bottom stack" data-fit-box>
+  <span data-slot="badge" class="$badge_class">$badge</span>
+  <h1 data-slot="headline" data-fit data-max="96" data-min="44" class="$headline_class">$headline</h1>
+  <p data-slot="subline" data-fit data-max="30" data-min="22" class="$subline_class">$subline</p>
+  <div class="row"><span data-slot="cta" data-fit data-max="26" data-min="20" class="$cta_class">$cta</span></div>
+  <p data-slot="legal" class="$legal_class">$legal</p>
+</div>
+<style>
+.mast { position: absolute; top: calc(var(--m) + var(--safe-top)); left: 0; right: 0; display: flex; justify-content: center; }
+.mast .logo-chip img { max-height: 76px; max-width: 320px; }
+.bottom { position: absolute; left: var(--m); right: var(--m); bottom: calc(var(--m) + var(--safe-bottom)); max-height: 46%;
+  align-items: center; text-align: center; color: #ffffff; gap: 22px; }
+.bottom .row { justify-content: center; }
+[data-slot="headline"] { max-height: 300px; letter-spacing: -0.03em; }
+[data-slot="subline"] { max-height: 110px; max-width: 24em; }
+[data-slot="legal"] { font-size: 14px; }
+.r-9x16 .bottom { max-height: 36%; }
+.r-16x9 .bottom { left: 18%; right: 18%; max-height: 62%; }
+</style>

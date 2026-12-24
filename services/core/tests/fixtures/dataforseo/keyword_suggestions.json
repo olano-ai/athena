@@ -1,0 +1,72 @@
+{
+ "status_code": 20000,
+ "cost": 0.0126,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0.0126,
+   "result": [
+    {
+     "items": [
+      {
+       "keyword": "pineapple tarts in singapore",
+       "keyword_info": {
+        "search_volume": 4400,
+        "cpc": 0.46,
+        "competition_level": "HIGH"
+       },
+       "search_intent_info": {
+        "main_intent": "informational"
+       }
+      },
+      {
+       "keyword": "pineapple tarts",
+       "keyword_info": {
+        "search_volume": 4400,
+        "cpc": 0.58,
+        "competition_level": "HIGH"
+       },
+       "search_intent_info": {
+        "main_intent": "informational"
+       }
+      },
+      {
+       "keyword": "pineapple tarts sg",
+       "keyword_info": {
+        "search_volume": 4400,
+        "cpc": 0.46,
+        "competition_level": "HIGH"
+       },
+       "search_intent_info": {
+        "main_intent": "informational"
+       }
+      },
+      {
+       "keyword": "pineapple tarts singapore",
+       "keyword_info": {
+        "search_volume": 4400,
+        "cpc": 0.46,
+        "competition_level": "HIGH"
+       },
+       "search_intent_info": {
+        "main_intent": "informational"
+       }
+      },
+      {
+       "keyword": "singapore pineapple tarts",
+       "keyword_info": {
+        "search_volume": 4400,
+        "cpc": 0.46,
+        "competition_level": "HIGH"
+       },
+       "search_intent_info": {
+        "main_intent": "informational"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

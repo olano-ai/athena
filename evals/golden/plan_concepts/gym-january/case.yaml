@@ -1,0 +1,62 @@
+# Made by make_cases.py: a frozen plan.concepts batch for a fictional client.
+id: gym-january
+inputs:
+  client: Body Society
+  strategy:
+    audience: Office workers in the CBD starting strength training
+    proposition: Strength training that fits a lunch hour
+    big_idea: Forty-five minutes, three times a week
+    tone: warm and plain-spoken
+    visual_direction: bright natural light, real people and real products
+    channels: []
+    pillars:
+    - education
+    - community
+    - offer
+    mandatory: []
+    avoid: []
+    offer: First personal training session free
+  slots:
+  - id: s1
+    date: '2027-01-04'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: three moves for a stiff back, one after another
+    pillar: education
+  - id: s2
+    date: '2027-01-06'
+    channel: instagram_feed
+    ratios:
+    - '4:5'
+    theme: 'member story: six months in'
+    pillar: community
+  - id: s3
+    date: '2027-01-08'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: free first session reminder
+    pillar: offer
+  - id: s4
+    date: '2027-01-11'
+    channel: instagram_story
+    ratios:
+    - '9:16'
+    theme: a lunch-hour session from warm-up to cool-down
+    pillar: education
+  media:
+  - id: p-squat
+    shows: trainer coaching a squat
+    for_this_campaign: 'yes'
+  - id: p-gym
+    shows: the gym floor in daylight
+    for_this_campaign: 'yes'
+expected:
+  reel_slots:
+  - s1
+  - s4
+  no_reel_slots:
+  - s2
+  - s3
+  film_slots: []

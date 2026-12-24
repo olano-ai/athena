@@ -1,0 +1,36 @@
+<div class="photo" style="background-image:url('$plate')"></div>
+<div class="side" data-fit-box>
+  <div class="head" data-logo-on="background">$logo</div>
+  <div class="mid stack">
+    <span data-slot="badge" class="$badge_class">$badge</span>
+    <h1 data-slot="headline" data-fit data-max="76" data-min="34" class="$headline_class">$headline</h1>
+    <p data-slot="subline" data-fit data-max="28" data-min="20" class="$subline_class">$subline</p>
+  </div>
+  <div class="foot">
+    <span data-slot="cta" data-fit data-max="24" data-min="20" class="$cta_class">$cta</span>
+    <p data-slot="legal" class="$legal_class">$legal</p>
+  </div>
+</div>
+<style>
+body { display: flex; flex-direction: column; }
+.photo { flex: 1; min-height: 44%; background-size: cover; background-position: center; }
+.side { flex: none; min-height: 28%; max-height: 58%; background: var(--background); color: var(--on-background);
+  padding: 48px var(--m) var(--m); display: flex; flex-direction: column; }
+.side [data-slot="headline"] { color: var(--fg-headline); max-height: 260px; max-width: 94%; }
+.side [data-slot="subline"] { max-height: 100px; }
+.head { margin-bottom: 24px; }
+.mid { padding: 0 0 28px; }
+.foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+/* Stories: the photo fills the frame and the column hugs its text above the app's controls. */
+.r-9x16 .photo { position: absolute; inset: 0; }
+.r-9x16 .side { position: absolute; left: 0; right: 0; bottom: var(--safe-bottom); min-height: 0; max-height: 48%; }
+.r-9x16 .side [data-slot="headline"] { max-height: 340px; }
+/* Landscape: the logo at the top of the column, the words and the button at the bottom. */
+body.r-16x9 { flex-direction: row-reverse; }
+.r-16x9 .photo { min-height: 0; min-width: 58%; }
+.r-16x9 .side { min-height: 0; max-height: none; width: 42%; padding: var(--m) 64px var(--m) var(--m); }
+.r-16x9 .head { margin-bottom: auto; }
+.r-16x9 .mid { padding: 40px 0 32px; }
+.r-16x9 .side [data-slot="headline"] { max-height: 400px; }
+.r-16x9 .foot { margin-top: 0; }
+</style>

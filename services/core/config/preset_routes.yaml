@@ -1,0 +1,34 @@
+# Higgsfield Marketing Studio and Ads Studio as preset and batch ROUTES behind the adapter (ADR-0048).
+# They are never the brand or planning system: Athena passes its own brand values, product photos and
+# copy, and every output goes through compositing, QA and the claims check like any plate.
+#
+# SWITCHED OFF until the owner decides which presets Athena may use (ADR-0048, Phase 2 spike). To
+# switch on: set enabled: true, list the presets the API exposes (GET /api/presets shows them, with
+# the key saved) under `presets`, and check the request and answer field names below against
+# docs.higgsfield.ai (they could not be read when this was built, 2026-11-08: unverified).
+# Prices are never kept here: Athena asks Higgsfield's estimate endpoint for each request (ADR-0064).
+enabled: false
+version: "1"
+checked: "2026-11-08"
+base_url: https://api.higgsfield.ai
+poll_seconds: 5
+timeout_seconds: 540
+families:
+  marketing_studio_image:
+    endpoint: marketing-studio/image
+    presets_endpoint: marketing-studio/image/presets
+    max_references: 2        # ADR-0048: a preset takes one or two images, product first
+    # Request field names (unverified; change here, not in code):
+    fields: { prompt: prompt, preset: preset_id, enhance: enhance_prompt, images: images, ratio: aspect_ratio }
+  ads_studio:
+    endpoint: higgsfield/ads-studio/v1.0
+    max_references: 10
+    max_concepts: 8          # one request returns up to eight candidate images
+    fields: { brief: brief, count: num_concepts, images: images }
+# What a preset may be used for. Never a default: a person asks for one by name.
+uses: [product_shot, lifestyle_variant, template_poster, ugc_style]
+batch_uses: [more_options, variants]
+# presets:
+#   - { id: "<from GET /marketing-studio/image/presets>", label: "Product on marble", uses: [product_shot], ai_persona: false }
+#   - { id: "<id>", label: "UGC-style creator", uses: [ugc_style], ai_persona: true }
+presets: []

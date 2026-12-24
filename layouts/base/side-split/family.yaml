@@ -1,0 +1,13 @@
+name: side-split
+version: "2.0"
+label: Photo with a text column
+description: The photo takes one half of the frame (the top in square and portrait, one side in landscape) and a calm column in the brand's background colour carries the headline in the brand colour, with the logo above. Clear and editorial; use it for services, classes, explainers and anything with more to say.
+keep_clear: ""
+plate_hint: "Only half of the frame shows the photo (the upper half, or the right half in landscape), so the subject should sit in the middle of the picture."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+slots:
+  headline: { bg: background, fg: primary, large: true }
+  subline: { bg: background }
+  cta: { bg: background }
+  badge: { bg: background }
+  legal: { bg: background }

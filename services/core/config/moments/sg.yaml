@@ -1,0 +1,38 @@
+# Singapore moments calendar (ADR-0029): reference data, not AI output. Reviewed yearly.
+# Public holidays: Ministry of Manpower (mom.gov.sg, Public holidays for 2026 and 2027), checked
+# 2026-11-07; "observed" marks the Monday off when a holiday falls on a Sunday. School holidays:
+# Ministry of Education (moe.gov.sg, School terms and holidays for 2027), checked 2026-11-07.
+# Retail and festive moments are widely observed dates, not official holidays.
+market: SG
+moments:
+  - { date: 2026-11-08, name: Deepavali, kind: public_holiday }
+  - { date: 2026-11-09, name: Deepavali (observed), kind: public_holiday }
+  - { date: 2026-11-11, name: "11.11 sales", kind: retail }
+  - { date: 2026-11-27, name: Black Friday, kind: retail }
+  - { date: 2026-12-12, name: "12.12 sales", kind: retail }
+  - { date: 2026-12-24, name: Christmas Eve, kind: festive }
+  - { date: 2026-12-25, name: Christmas Day, kind: public_holiday }
+  - { date: 2026-12-31, name: "New Year's Eve", kind: festive }
+  - { date: 2027-01-01, name: "New Year's Day", kind: public_holiday }
+  - { date: 2027-01-04, name: School term starts, kind: school }
+  - { date: 2027-02-05, name: Chinese New Year's Eve, kind: festive }
+  - { date: 2027-02-06, name: Chinese New Year, kind: public_holiday }
+  - { date: 2027-02-07, name: Chinese New Year (day 2), kind: public_holiday }
+  - { date: 2027-02-08, name: Chinese New Year (observed), kind: public_holiday }
+  - { date: 2027-02-14, name: "Valentine's Day", kind: festive }
+  - { date: 2027-03-10, name: Hari Raya Puasa, kind: public_holiday }
+  - { date: 2027-03-13, name: March school holidays, kind: school }
+  - { date: 2027-03-26, name: Good Friday, kind: public_holiday }
+  - { date: 2027-05-01, name: Labour Day, kind: public_holiday }
+  - { date: 2027-05-09, name: "Mother's Day", kind: festive }
+  - { date: 2027-05-17, name: Hari Raya Haji, kind: public_holiday }
+  - { date: 2027-05-20, name: Vesak Day, kind: public_holiday }
+  - { date: 2027-05-29, name: June school holidays, kind: school }
+  - { date: 2027-06-20, name: "Father's Day", kind: festive }
+  - { date: 2027-08-09, name: National Day, kind: public_holiday }
+  - { date: 2027-09-03, name: "Teachers' Day", kind: school }
+  - { date: 2027-10-08, name: "Children's Day", kind: school }
+  - { date: 2027-10-28, name: Deepavali, kind: public_holiday }
+  - { date: 2027-11-11, name: "11.11 sales", kind: retail }
+  - { date: 2027-11-20, name: Year-end school holidays, kind: school }
+  - { date: 2027-12-25, name: Christmas Day, kind: public_holiday }

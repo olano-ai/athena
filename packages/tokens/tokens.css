@@ -1,0 +1,23 @@
+/* Athena interface tokens, from design/README.md (chosen 2026-11-07). Dark only. */
+:root {
+  --athena-bg: #0a0a0a;
+  --athena-surface: #131313;
+  --athena-raised: #1b1b1b;
+  --athena-sunken: #0f0f0f;
+  --athena-border: rgb(255 255 255 / 0.08);
+  --athena-border-strong: rgb(255 255 255 / 0.14);
+  --athena-fg: #f4f4f5;
+  --athena-muted: #a1a1aa;
+  --athena-faint: #71717a;
+  --athena-accent: #d4ff3f;
+  --athena-accent-from: #e6ff6b;
+  --athena-accent-to: #c2ef2c;
+  --athena-accent-soft: rgb(212 255 63 / 0.1);
+  --athena-accent-line: rgb(212 255 63 / 0.38);
+  --athena-ok: #4ade80;
+  --athena-warn: #fbbf24;
+  --athena-bad: #f87171;
+  --athena-info: #7dd3fc;
+  --athena-radius-card: 18px;
+  --athena-radius-control: 12px;
+}

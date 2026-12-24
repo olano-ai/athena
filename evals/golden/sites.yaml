@@ -1,0 +1,103 @@
+# Golden-set websites (ADR-0011): about 10 real Singapore SME sites across the verticals Athena serves.
+# Public pages only, used internally to measure extraction quality; never shown in marketing.
+# The owner fills this list; each site is crawled once and frozen as a case under evals/golden/.
+version: 1
+sites:
+- name: ButterBread
+  id: butterbread
+  url: https://butterbreadsg.com/
+  vertical: f&b
+  builder: shopify
+  socials:
+    instagram: '@butter.breadsg'
+    facebook: ''
+- name: Oppan Bakery
+  id: oppan-bakery
+  url: https://oppanbakery.com/
+  vertical: f&b
+  builder: custom
+  socials:
+    instagram: ''
+    facebook: ''
+- name: MarHa
+  id: marha
+  url: https://www.marha.sg/
+  vertical: beauty-wellness
+  builder: squarespace
+  socials:
+    instagram: '@marha.sg'
+    facebook: ''
+- name: Body Society
+  id: body-society
+  url: https://bodysociety.sg/
+  vertical: fitness
+  builder: wordpress
+  socials:
+    instagram: '@bodysocietysgp'
+    facebook: ''
+- name: Ksisters
+  id: ksisters
+  url: https://ksisters.co/
+  vertical: retail-ecommerce
+  builder: shopify
+  socials:
+    instagram: '@ksisters.sg'
+    facebook: ksisters.sg
+- name: ANAKE
+  id: anake
+  url: https://www.anake.com.sg/
+  vertical: beauty-wellness
+  builder: wix
+  socials:
+    instagram: '@anakeofficial'
+    facebook: anakebeauty
+- name: 30THIRTYTWO
+  id: 30thirtytwo
+  url: https://30thirtytwo.sg/
+  vertical: property-home
+  builder: custom
+  socials:
+    instagram: '@team30.32'
+    facebook: ''
+- name: Ease Communications
+  id: ease-communications
+  url: https://ease.com.sg/ease.html
+  vertical: b2b-services
+  builder: custom
+  socials:
+    instagram: ''
+    facebook: Ease-Communications/374740366096
+- name: Crossroads Family Clinic
+  id: crossroads-family-clinic
+  url: https://crossroadsfamilyclinic.com.sg/
+  vertical: clinic
+  builder: wordpress
+  socials:
+    instagram: ''
+    facebook: crossroadsfamilyclinic
+- name: Arche Academy
+  id: arche-academy
+  url: https://www.archeacademy.com.sg/
+  vertical: education
+  builder: wordpress
+  socials:
+    instagram: ''
+    facebook: ''
+
+# - name: ""
+#   url: "https://"
+#   vertical: f&b | beauty-wellness | fitness | education | retail-ecommerce | b2b-services | property-home | clinic
+#   builder: wix | shopify | wordpress | squarespace | custom
+#   socials: { instagram: "", facebook: "" }
+#   permission: public-internal-eval | design-partner
+#
+# For each site, add a case for the brand_interpret suite at evals/golden/brand_interpret/<name>/case.yaml:
+#   id: <name>
+#   inputs: { url: "https://…", client: "<business name>" }
+#   labels:
+#     primary: "#rrggbb"       # the brand's main colour, by eye from the site and logo
+#     secondary: "#rrggbb"
+#     logo: "logo.svg"         # a piece of the logo file's URL, or "missing"
+#     heading_font: "Fraunces"
+#     body_font: "Work Sans"
+# Then: cd services/core && uv run python -m athena.evals.run brand_interpret  (real, metered calls)

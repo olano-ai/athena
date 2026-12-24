@@ -1,0 +1,13 @@
+name: marker
+version: "1.0"
+label: Highlighted lines on a full photo
+description: The photo fills the frame and every line of the headline sits in its own strip of the brand colour, like marker over a print; the supporting line and the button sit on strips of the background colour. Bold, graphic and very social; use it for hooks, opinions, tips and short punchy headlines.
+keep_clear: "the lower third of the frame"
+plate_hint: "The photo fills the frame and the text sits over its lower left in solid strips."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+slots:
+  headline: { bg: primary, large: true }
+  subline: { bg: background }
+  cta: { bg: background }
+  badge: { bg: background }
+  legal: { bg: background }

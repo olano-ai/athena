@@ -1,0 +1,30 @@
+# Reading other platforms' public, logged-out pages (ADR-0072). Small volumes, one page at a time with a
+# pause, no login and no CAPTCHA solving (ADR-0061). Vendor facts live here, not in code (CLAUDE.md
+# rule 10). Checked 2026-11-08: YouTube publishes an Atom feed per channel at the address below with
+# each video's title, date, thumbnail, description, views and rating count; TikTok profile pages embed
+# their data in a script tag named __UNIVERSAL_DATA_FOR_REHYDRATION__ when they are served to visitors,
+# and often show a verification page to servers instead; X, LinkedIn and Xiaohongshu show a login
+# wall or an empty page to servers for most profiles. Whatever cannot be read is kept with the team's
+# notes, never guessed.
+checked: "2026-11-08"
+posts: 12            # at most, per profile (SocialProfile holds 12)
+delay_seconds: 2.0   # pause between two pages
+max_links: 12        # public links read in one competitor read
+youtube_feed: "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+platforms:
+  youtube: true
+  tiktok: true
+  x: true
+  linkedin: true
+  xiaohongshu: true
+# Words a login or verification page uses; seen in the first 3,000 characters, the page is unreadable.
+wall_phrases:
+  - "log in to"
+  - "sign in to"
+  - "sign up to"
+  - "join linkedin"
+  - "authwall"
+  - "verify to continue"
+  - "captcha"
+  - "安全验证"
+  - "登录"

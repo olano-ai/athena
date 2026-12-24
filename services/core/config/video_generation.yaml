@@ -1,0 +1,52 @@
+# Video generation through the Higgsfield API (ADR-0008, ADR-0047). Vendor facts: they go stale.
+# Checked 2026-11-08 on docs.higgsfield.ai:
+#   POST https://api.higgsfield.ai/<endpoint>, header "Authorization: Key <id>:<secret>",
+#   optional Idempotency-Key; the answer is {status: queued, request_id, status_url, cancel_url};
+#   poll status_url until status is completed, then video.url.
+#   POST https://api.higgsfield.ai/estimate/<endpoint> with the same body answers {"usd": "..."}:
+#   Higgsfield's price for that exact request (model, duration, sound, resolution tier).
+# Prices are NOT kept here: Athena asks Higgsfield for each request (ADR-0064). Higgsfield charges
+# only requests that finish; failed, moderated and cancelled ones are not charged.
+# Durations are the lengths Athena offers; each model's own range is in its Higgsfield docs page.
+base_url: https://api.higgsfield.ai
+poll_seconds: 10
+timeout_seconds: 900
+models:
+  - ref: higgsfield/kling-2.5-turbo-std
+    label: Kling 2.5 Turbo Standard
+    endpoint: kling-video/v2.5-turbo/standard/image-to-video
+    durations: [5, 10]  # Higgsfield: 5 or 10 s only (1 and 3 s refused, checked 2026-11-08)
+    ratios: ["9:16", "1:1", "16:9"]
+    send_ratio: false  # the output follows the keyframe's shape
+    sound: false  # no sound option: Higgsfield prices it the same with or without (checked 2026-11-08)
+  - ref: higgsfield/kling-3.0-std
+    label: Kling 3.0 Standard
+    endpoint: kling-video/v3.0/std/image-to-video
+    durations: [3, 5, 10, 15]  # Higgsfield: 3 to 15 s
+    ratios: ["9:16", "1:1", "16:9"]
+    send_ratio: false  # the output follows the keyframe's shape
+    sound: true  # takes sound: on|off
+  - ref: higgsfield/kling-3.0-pro
+    label: Kling 3.0 Pro
+    endpoint: kling-video/v3.0/pro/image-to-video
+    durations: [3, 5, 10, 15]
+    ratios: ["9:16", "1:1", "16:9"]
+    send_ratio: false
+    sound: true
+  - ref: higgsfield/kling-3.0-4k
+    label: Kling 3.0 4K
+    endpoint: kling-video/v3.0/4k/image-to-video
+    durations: [3, 5, 10, 15]
+    ratios: ["9:16", "1:1", "16:9"]
+    send_ratio: false
+    sound: true
+  - ref: higgsfield/kling-2.6-pro
+    label: Kling 2.6 Pro
+    endpoint: kling-video/v2.6/pro/image-to-video
+    durations: [5, 10]  # Higgsfield: 5 or 10 s
+    ratios: ["9:16", "1:1", "16:9"]
+    send_ratio: true
+    sound: true
+# The cheapest draft (the owner's choice, 2026-11-08): Higgsfield priced 5 s at US$0.179 before its discount.
+draft: higgsfield/kling-2.5-turbo-std
+final: higgsfield/kling-2.6-pro

@@ -1,0 +1,7 @@
+# A synthetic case that proves the harness runs end to end (no AI call).
+id: case-001
+inputs:
+  text: "Hi team! We want to push the pineapple tart hamper this year, $58, from early January. Mei Ling"
+expected:
+  fields: [offer, start]
+  quotes: ["pineapple tart hamper", "$58"]

@@ -1,0 +1,31 @@
+{
+  "name": "@athena/api-client",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "The only way UI code reaches the Athena API (ADR-0018, ADR-0049): a typed client and TanStack Query hooks.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@athena/schemas-ts": "workspace:*",
+    "openapi-fetch": "0.17.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5",
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "5.107.1",
+    "@types/react": "19.3.0",
+    "react": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.0"
+  }
+}

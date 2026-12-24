@@ -1,0 +1,27 @@
+<div class="head stack" data-fit-box>
+  <div class="row mast"><span data-logo-on="background">$logo</span><span data-slot="badge" class="$badge_class">$badge</span></div>
+  <h1 data-slot="headline" data-fit data-max="88" data-min="40" class="$headline_class">$headline</h1>
+  <p data-slot="subline" data-fit data-max="30" data-min="22" class="$subline_class">$subline</p>
+  <div class="row"><span data-slot="cta" data-fit data-max="26" data-min="20" class="$cta_class">$cta</span></div>
+  <p data-slot="legal" class="$legal_class">$legal</p>
+</div>
+<div class="photo" style="background-image:url('$plate')"></div>
+<style>
+body { display: flex; flex-direction: column; background: var(--background); }
+.head { flex: none; min-height: 30%; max-height: 58%; padding: var(--m) var(--m) 52px; color: var(--on-background); }
+.mast { margin-bottom: 16px; min-height: 60px; }
+.mast:has(.empty):not(:has(.logo-chip)) { display: none; }
+[data-slot="headline"] { color: var(--fg-headline); max-height: 290px; }
+[data-slot="subline"] { max-height: 90px; }
+.photo { flex: 1; min-height: 42%; background-size: cover; background-position: center; }
+/* Stories: the photo fills the frame; the headline block sits below the app's top controls and hugs its text. */
+.r-9x16 .photo { position: absolute; inset: 0; }
+.r-9x16 .head { position: absolute; left: 0; right: 0; top: var(--safe-top); min-height: 0; max-height: 50%; padding-top: 56px; }
+.r-9x16 [data-slot="headline"] { max-height: 360px; }
+/* Landscape: the logo at the top of the column, the words and the button at the bottom. */
+body.r-16x9 { flex-direction: row; }
+.r-16x9 .head { min-height: 0; max-height: none; width: 44%; justify-content: center; }
+.r-16x9 .mast { margin-bottom: 36px; }
+.r-16x9 [data-slot="headline"] { max-height: 420px; }
+.r-16x9 .photo { min-height: 0; min-width: 56%; }
+</style>

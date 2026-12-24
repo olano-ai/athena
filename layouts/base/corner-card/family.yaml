@@ -1,0 +1,13 @@
+name: corner-card
+version: "2.0"
+label: Full photo, frosted card
+description: The photo fills the frame and a frosted card in the brand's background colour holds the words low in the frame, with the photo showing through softly. Calm and modern; use it for services, announcements and busy photos that need a quiet place for the text.
+keep_clear: "the lower third of the frame"
+plate_hint: "The photo fills the frame and a light card holds the text across the lower third."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+slots:
+  headline: { bg: background, alpha: 0.92, fg: primary, large: true }
+  subline: { bg: background, alpha: 0.92 }
+  cta: { bg: background, alpha: 0.92 }
+  badge: { bg: background, alpha: 0.92 }
+  legal: { bg: background, alpha: 0.92 }

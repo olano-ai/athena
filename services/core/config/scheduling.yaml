@@ -1,0 +1,23 @@
+# Scheduling defaults (ADR-0043). Agency choices, not vendor facts: staff change a post's time in the
+# Schedule view. Singapore has no daylight saving, so a fixed offset is exact.
+utc_offset: "+08:00"
+# Local posting time per placement when a post is exported.
+default_times:
+  instagram_feed: "19:30"
+  instagram_story: "08:30"
+  facebook_feed: "12:30"
+  linkedin: "08:30"
+  xiaohongshu: "20:00"
+fallback_time: "12:00"
+# How long image links in scheduler files stay valid (a presigned link can last at most 7 days).
+link_days: 7
+# A post scheduled through Athena (Meta) that the worker could not send within this many minutes of
+# its time is marked failed for a person, never sent late.
+late_minutes: 120
+# Placements that go out with the post's finished video or reel when it has one (ADR-0043, ADR-0038).
+# Feed posts stay pictures; add a placement here to let it carry video too. The ratios say which clip
+# to prefer when a post has more than one.
+video_placements:
+  instagram_reel: ["9:16"]
+  instagram_story: ["9:16"]
+  facebook_story: ["9:16"]

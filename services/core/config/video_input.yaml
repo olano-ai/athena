@@ -1,0 +1,7 @@
+# Competitors' reels sent to a model with their sound (ADR-0061). Vendor facts, checked 2026-11-10:
+# Gemini's video understanding page advises inline video for requests under 20 MB in total
+# (https://ai.google.dev/gemini-api/docs/video-understanding), and the general file input page allows
+# more; base64 adds a third, so the raw video is capped well under the conservative 20 MB.
+max_bytes: 14000000
+timeout_seconds: 90
+mimes: [video/mp4, video/quicktime, video/webm]

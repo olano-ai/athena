@@ -1,0 +1,32 @@
+# Copy lint pack, English (ADR-0015). Deterministic checks on every caption and headline before
+# Gate 1. Phrases are matched case-insensitively as whole words. A failed lint gets one rewrite.
+banned_phrases:
+  - delve
+  - elevate your
+  - unlock
+  - unleash
+  - game-changer
+  - game changer
+  - look no further
+  - in today's fast-paced
+  - indulge in
+  - tantalise
+  - tantalize
+  - taste buds
+  - mouth-watering
+  - culinary journey
+  - experience the magic
+  - whether you're
+  - not just a
+  - more than just
+  - treat yourself
+  - you deserve
+  - level up
+  - embark
+  - seamless
+  - curated
+replace:
+  "—": ", "
+  "–": "-"
+max_exclamations: 1
+max_hashtags: 12

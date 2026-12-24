@@ -1,0 +1,14 @@
+name: bottom-scrim
+version: "2.0"
+label: Full photo, soft fade
+description: The photo fills the frame; the words sit low on the left over a long, soft fade. The most natural look for food, places, people and moments; use it when the photo should do the talking.
+keep_clear: "the lower third of the frame"
+plate_hint: "The photo fills the frame and the text sits over its lower third on a soft dark fade."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+scrim: { colour: "#000000", alpha: 0.70 }
+slots:
+  headline: { bg: scrim, large: true }
+  subline: { bg: scrim }
+  cta: { bg: scrim }
+  badge: { bg: scrim }
+  legal: { bg: scrim }

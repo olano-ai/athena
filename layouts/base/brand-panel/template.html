@@ -1,0 +1,28 @@
+<div class="photo" style="background-image:url('$plate')"></div>
+<div class="panel" data-fit-box>
+  <span data-slot="badge" class="$badge_class">$badge</span>
+  <h1 data-slot="headline" data-fit data-max="84" data-min="40" class="$headline_class">$headline</h1>
+  <p data-slot="subline" data-fit data-max="30" data-min="22" class="$subline_class">$subline</p>
+  <div class="row foot"><span data-slot="cta" data-fit data-max="26" data-min="20" class="$cta_class">$cta</span><span data-logo-on="primary">$logo</span></div>
+  <p data-slot="legal" class="$legal_class">$legal</p>
+</div>
+<style>
+body { display: flex; flex-direction: column; }
+.photo { flex: 1; min-height: 40%; background-size: cover; background-position: center; }
+.panel { flex: none; min-height: 26%; max-height: 60%; background: var(--primary); color: var(--on-primary);
+  padding: 52px var(--m) var(--m); display: flex; flex-direction: column; gap: var(--gap); }
+[data-slot="headline"] { max-height: 250px; max-width: 94%; }
+[data-slot="subline"] { max-height: 90px; }
+[data-slot="legal"] { font-size: 14px; }
+.foot { margin-top: auto; padding-top: 12px; }
+/* Stories: the photo fills the frame and the panel hugs its text above the app's controls. */
+.r-9x16 .photo { position: absolute; inset: 0; }
+.r-9x16 .panel { position: absolute; left: 0; right: 0; bottom: var(--safe-bottom); min-height: 0; max-height: 46%; }
+/* Landscape: a narrow column; the eyebrow at the top, the words and the button at the bottom. */
+body.r-16x9 { flex-direction: row; }
+.r-16x9 .photo { min-height: 0; min-width: 60%; }
+.r-16x9 .panel { min-height: 0; max-height: none; width: 40%; padding-top: var(--m); }
+.r-16x9 [data-slot="badge"] { margin-bottom: auto; }
+.r-16x9 [data-slot="headline"] { max-height: 420px; }
+.r-16x9 .foot { margin-top: 24px; }
+</style>

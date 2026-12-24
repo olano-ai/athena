@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "@athena/tokens/tokens.css";
+
+@theme inline {
+  --color-bg: var(--athena-bg);
+  --color-surface: var(--athena-surface);
+  --color-raised: var(--athena-raised);
+  --color-sunken: var(--athena-sunken);
+  --color-line: var(--athena-border);
+  --color-line-strong: var(--athena-border-strong);
+  --color-fg: var(--athena-fg);
+  --color-muted: var(--athena-muted);
+  --color-faint: var(--athena-faint);
+  --color-accent: var(--athena-accent);
+  --color-accent-soft: var(--athena-accent-soft);
+  --color-accent-line: var(--athena-accent-line);
+  --color-ok: var(--athena-ok);
+  --color-warn: var(--athena-warn);
+  --color-bad: var(--athena-bad);
+  --color-info: var(--athena-info);
+  --radius-card: var(--athena-radius-card);
+  --radius-control: var(--athena-radius-control);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: "Archivo Variable", var(--font-geist-sans), sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--athena-bg);
+  color: var(--athena-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page titles, big numbers and primary buttons: Archivo condensed to 75 %, weight 850, capitals. */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--athena-accent);
+  outline-offset: 2px;
+}
+
+/* The section a link opened (#competitors): marked for two seconds so the eye finds it. */
+.section-target {
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 3px var(--athena-accent);
+  transition: box-shadow 0.4s ease-out;
+}
+
+/* A text box inside a framed composer: the frame shows focus, so the box draws no ring of its own. */
+[data-focus="frame"]:focus-visible {
+  outline: none;
+}
+
+/* iPhone Safari zooms the page into any text box under 16px when it is tapped, which pushed the
+   assistant's Send button off screen. Phones get 16px text boxes; pinch-zoom still works. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Plan progress (campaign page): a sliding bar when a step has no count, and new results fading in. */
+@keyframes athena-indeterminate {
+  from {
+    left: -33%;
+  }
+  to {
+    left: 100%;
+  }
+}
+.athena-indeterminate {
+  animation: athena-indeterminate 1.4s ease-in-out infinite;
+}
+@keyframes athena-appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.athena-appear {
+  animation: athena-appear 0.4s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .athena-indeterminate {
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.4;
+  }
+  .athena-appear {
+    animation: none;
+  }
+}

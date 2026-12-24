@@ -1,0 +1,10 @@
+id: anake
+inputs:
+  url: https://www.anake.com.sg/
+  client: ANAKE
+labels:
+  primary: '#7a5a3a'
+  secondary: '#e9e4de'
+  logo: 1ec8d9_3a484df3729d4d719c0939615f30bb77
+  heading_font: caudex
+  body_font: assistant-v2

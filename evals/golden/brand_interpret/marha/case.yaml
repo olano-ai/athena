@@ -1,0 +1,10 @@
+id: marha
+inputs:
+  url: https://www.marha.sg/
+  client: MarHa
+labels:
+  primary: '#747067'
+  secondary: '#b4be9c'
+  logo: logo+marha.png
+  heading_font: Cinzel
+  body_font: Abel

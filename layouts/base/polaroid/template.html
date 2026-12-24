@@ -1,0 +1,45 @@
+<div class="bg"></div>
+<div class="print" data-fit-box>
+  <div class="paper"><div class="shot" style="background-image:url('$plate')"></div></div>
+  <div class="caption stack" data-fit-box>
+    <span data-slot="badge" class="$badge_class">$badge</span>
+    <h1 data-slot="headline" data-fit data-max="64" data-min="28" class="$headline_class">$headline</h1>
+    <p data-slot="subline" data-fit data-max="24" data-min="18" class="$subline_class">$subline</p>
+    <div class="row"><span data-slot="cta" data-fit data-max="24" data-min="20" class="$cta_class">$cta</span></div>
+  </div>
+</div>
+<div class="foot row"><span data-logo-on="secondary">$logo</span></div>
+<p data-slot="legal" class="$legal_class">$legal</p>
+<style>
+.bg { position: absolute; inset: 0; background: var(--secondary); color: var(--on-secondary); }
+.print { position: absolute; left: 100px; right: 100px; top: 84px; bottom: 212px; background: var(--background); color: var(--on-background);
+  padding: 26px 26px 34px; display: flex; flex-direction: column; gap: 22px; transform: rotate(-2deg);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.10); }
+.paper { flex: 1; min-height: 52%; display: flex; }
+.shot { flex: 1; background-size: cover; background-position: center; }
+.caption { gap: 10px; }
+.caption .row { padding-top: 8px; }
+.caption [data-slot="headline"] { color: var(--fg-headline); max-height: 140px; }
+.caption [data-slot="subline"] { max-height: 66px; }
+.caption [data-slot="badge"] { font-size: 18px; }
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); color: var(--on-secondary); }
+[data-slot="legal"] { position: absolute; left: var(--m); right: var(--m); bottom: 22px; color: var(--on-secondary); font-size: 15px; }
+.r-4x5 .print { bottom: 220px; }
+/* Stories: the logo and the button sit above the print, which runs down to the app's controls. */
+.r-9x16 .foot { top: calc(var(--safe-top) + 40px); bottom: auto; }
+.r-9x16 .print { left: 88px; right: 88px; top: calc(var(--safe-top) + 150px); bottom: var(--safe-bottom); }
+.r-9x16 [data-slot="legal"] { bottom: calc(var(--safe-bottom) - 40px); }
+/* Landscape: the print holds only the photo; the words move beside it in large type, with the logo above
+   and the button below, as one group centred on the right. */
+.r-16x9 .print { inset: 0; padding: 0; background: none; box-shadow: none; transform: none; display: block; }
+.r-16x9 .paper { position: absolute; left: 112px; top: 64px; width: 760px; bottom: 64px; padding: 24px 24px 120px;
+  background: var(--background); transform: rotate(-2deg); box-shadow: 0 30px 70px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.10); }
+.r-16x9 .bg::after { content: ""; position: absolute; left: 940px; right: 0; top: 0; bottom: 0; background: var(--background); }
+.r-16x9 .caption { position: absolute; left: 1024px; right: var(--m); top: 50%; transform: translateY(-50%); gap: 22px;
+  color: var(--on-background); max-height: 64%; }
+.r-16x9 .caption [data-slot="headline"] { max-height: 320px; }
+.r-16x9 .caption [data-slot="subline"] { max-height: 100px; }
+.r-16x9 .caption [data-slot="badge"] { font-size: 22px; }
+.r-16x9 .foot { left: 1024px; right: var(--m); top: var(--m); bottom: auto; color: var(--on-background); }
+.r-16x9 [data-slot="legal"] { right: auto; width: 780px; bottom: 20px; }
+</style>

@@ -1,0 +1,26 @@
+# Made by make_reels.py: a synthetic, silent reel with known scenes and on-screen text.
+id: florist-countdown
+inputs:
+  client: Thirty Two Florals
+  competitor: Petal & Stem
+  offer: Same-day bouquets from $45
+  caption: Valentine's countdown is on 💐
+  counts:
+    likes: 1205
+    comments: 33
+    views: 22100
+  video: reel.mp4
+  cover: cover.jpg
+truth:
+  seconds: 9.5
+  scene_starts:
+  - 0.0
+  - 3.0
+  - 6.0
+  on_screen_text:
+  - 5 days to Valentine's
+  - Pre-order closes Sunday
+  - Same-day delivery islandwide
+  - Order on our site
+  hook_text: 5 days to Valentine's
+  voiceover: false

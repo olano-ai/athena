@@ -1,0 +1,92 @@
+{
+  "flare_final_4x5": {
+    "provider": "openai",
+    "model_id": "gpt-image-2.5-flare",
+    "renderer": "gpt_image@1.0",
+    "prompt": "An editorial food photograph. A tin of golden pineapple tarts, lids open, a few tarts on a wooden board. A sunlit heritage shophouse kitchen in Tiong Bahru, flour on the counter. Three-quarter view from slightly above, subject in the upper two thirds. Keep the lower third of the frame plain, simple and free of detail; a headline will be placed there later. Soft morning window light. Warm and homely. Colour palette, use these and colours that sit well with them: terracotta #b5452b, cream #f6efe2, yellow #f0c419. Warm, close, handmade. Image 1 is the product itself: keep its shape, label, colours and proportions exactly as shown (the CNY tart tin). Do not include: plastic sheen; stacked tins; neon colours; logos, wordmarks, brand names or watermarks; text, letters, numbers or signage with legible words.",
+    "size": "1088x1360",
+    "quality": "high",
+    "params": {
+      "size": "1088x1360",
+      "quality": "high",
+      "output_format": "png",
+      "n": 1
+    },
+    "reference_count": 1,
+    "estimated_output_tokens": 7000
+  },
+  "flare_draft_1x1": {
+    "provider": "openai",
+    "model_id": "gpt-image-2.5-flare",
+    "renderer": "gpt_image@1.0",
+    "prompt": "An editorial food photograph. A tin of golden pineapple tarts, lids open, a few tarts on a wooden board. A sunlit heritage shophouse kitchen in Tiong Bahru, flour on the counter. Three-quarter view from slightly above, subject in the upper two thirds. Keep the lower third of the frame plain, simple and free of detail; a headline will be placed there later. Soft morning window light. Warm and homely. Colour palette, use these and colours that sit well with them: terracotta #b5452b, cream #f6efe2, yellow #f0c419. Warm, close, handmade. Do not include: plastic sheen; stacked tins; neon colours; logos, wordmarks, brand names or watermarks; text, letters, numbers or signage with legible words.",
+    "size": "1024x1024",
+    "quality": "low",
+    "params": {
+      "size": "1024x1024",
+      "quality": "low",
+      "output_format": "png",
+      "n": 1
+    },
+    "reference_count": 0,
+    "estimated_output_tokens": 823
+  },
+  "gpt15_final_9x16": {
+    "provider": "openai",
+    "model_id": "gpt-image-1.5",
+    "renderer": "gpt_image@1.0",
+    "prompt": "An editorial food photograph. A tin of golden pineapple tarts, lids open, a few tarts on a wooden board. A sunlit heritage shophouse kitchen in Tiong Bahru, flour on the counter. Three-quarter view from slightly above, subject in the upper two thirds. Keep the lower third of the frame plain, simple and free of detail; a headline will be placed there later. Soft morning window light. Warm and homely. Colour palette, use these and colours that sit well with them: terracotta #b5452b, cream #f6efe2, yellow #f0c419. Warm, close, handmade. Image 1 is the product itself: keep its shape, label, colours and proportions exactly as shown (the CNY tart tin). Do not include: plastic sheen; stacked tins; neon colours; logos, wordmarks, brand names or watermarks; text, letters, numbers or signage with legible words.",
+    "size": "1024x1536",
+    "quality": "high",
+    "params": {
+      "size": "1024x1536",
+      "quality": "high",
+      "output_format": "png",
+      "n": 1
+    },
+    "reference_count": 1,
+    "estimated_output_tokens": 7000
+  },
+  "nano_final_4x5": {
+    "provider": "google_ai",
+    "model_id": "gemini-3-pro-image",
+    "renderer": "nano_banana@1.0",
+    "prompt": "Create an editorial food photograph of A tin of golden pineapple tarts, lids open, a few tarts on a wooden board. A sunlit heritage shophouse kitchen in Tiong Bahru, flour on the counter. Three-quarter view from slightly above, subject in the upper two thirds. Leave the lower third of the frame plain, simple and free of detail; a headline will be placed there later. Soft morning window light. Warm and homely. Colour palette, use these and colours that sit well with them: terracotta #b5452b, cream #f6efe2, yellow #f0c419. Warm, close, handmade. Image 1 is the product itself: keep its shape, label, colours and proportions exactly as shown (the CNY tart tin). Avoid: plastic sheen; stacked tins; neon colours; logos, wordmarks, brand names or watermarks; text, letters, numbers or signage with legible words.",
+    "size": "4:5 at 2K",
+    "quality": "2K",
+    "params": {
+      "aspectRatio": "4:5",
+      "imageSize": "2K"
+    },
+    "reference_count": 1,
+    "estimated_output_tokens": 1120
+  },
+  "nano_draft_16x9": {
+    "provider": "google_ai",
+    "model_id": "gemini-3-pro-image",
+    "renderer": "nano_banana@1.0",
+    "prompt": "Create an editorial food photograph of A tin of golden pineapple tarts, lids open, a few tarts on a wooden board. A sunlit heritage shophouse kitchen in Tiong Bahru, flour on the counter. Three-quarter view from slightly above, subject in the upper two thirds. Leave the lower third of the frame plain, simple and free of detail; a headline will be placed there later. Soft morning window light. Warm and homely. Colour palette, use these and colours that sit well with them: terracotta #b5452b, cream #f6efe2, yellow #f0c419. Warm, close, handmade. Image 1 is the product itself: keep its shape, label, colours and proportions exactly as shown (the CNY tart tin). Avoid: plastic sheen; stacked tins; neon colours; logos, wordmarks, brand names or watermarks; text, letters, numbers or signage with legible words.",
+    "size": "16:9 at 1K",
+    "quality": "1K",
+    "params": {
+      "aspectRatio": "16:9",
+      "imageSize": "1K"
+    },
+    "reference_count": 1,
+    "estimated_output_tokens": 1120
+  },
+  "nano_in_image_text": {
+    "provider": "google_ai",
+    "model_id": "gemini-3-pro-image",
+    "renderer": "nano_banana@1.0",
+    "prompt": "Create an editorial food photograph of A tin of golden pineapple tarts, lids open, a few tarts on a wooden board. A sunlit heritage shophouse kitchen in Tiong Bahru, flour on the counter. Three-quarter view from slightly above, subject in the upper two thirds. Soft morning window light. Warm and homely. Colour palette, use these and colours that sit well with them: terracotta #b5452b, cream #f6efe2, yellow #f0c419. Warm, close, handmade. Render exactly this text in the scene, spelled exactly: \"Pineapple tarts, rolled by hand\". Avoid: plastic sheen; stacked tins; neon colours; logos, wordmarks, brand names or watermarks.",
+    "size": "4:5 at 2K",
+    "quality": "2K",
+    "params": {
+      "aspectRatio": "4:5",
+      "imageSize": "2K"
+    },
+    "reference_count": 0,
+    "estimated_output_tokens": 1120
+  }
+}
