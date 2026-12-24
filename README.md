@@ -12,8 +12,10 @@ From a client's website and photos to an approved, on-brand content calendar, wi
 [![ci](https://github.com/olano-ai/athena/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/olano-ai/athena/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/olano-ai/athena?color=d4ff3f&labelColor=0a0a0a)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/olano-ai/athena?style=flat&color=d4ff3f&labelColor=0a0a0a&logo=github)](https://github.com/olano-ai/athena/stargazers)
+[![Forks](https://img.shields.io/github/forks/olano-ai/athena?style=flat&color=d4ff3f&labelColor=0a0a0a&logo=github)](https://github.com/olano-ai/athena/forks)
 [![Contributors](https://img.shields.io/github/contributors/olano-ai/athena?color=d4ff3f&labelColor=0a0a0a)](https://github.com/olano-ai/athena/graphs/contributors)
 [![Last commit](https://img.shields.io/github/last-commit/olano-ai/athena?color=d4ff3f&labelColor=0a0a0a)](https://github.com/olano-ai/athena/commits/main)
+[![Open issues](https://img.shields.io/github/issues/olano-ai/athena?color=d4ff3f&labelColor=0a0a0a)](https://github.com/olano-ai/athena/issues)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-d4ff3f?labelColor=0a0a0a)](CONTRIBUTING.md)
 [![Decisions: 80 ADRs](https://img.shields.io/badge/decisions-80%20ADRs-d4ff3f?labelColor=0a0a0a)](docs/adr/README.md)
 
