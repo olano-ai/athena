@@ -51,6 +51,8 @@ flowchart LR
     athena --> platform
 ```
 
+**Diagram summary:** Agency staff and client reviewers use Athena, which calls LLM, generation, and data providers, publishes only when a person presses Publish, and uses email and Grafana as platform services. Per-client connected accounts can fund generation when connected.
+
 ## 2. Containers
 
 ```mermaid
@@ -338,6 +340,8 @@ flowchart TD
     offering -. product refs .-> spec
     libmore -. pinned by run .-> strategy
 ```
+
+**Diagram summary:** The system deploys as one App Platform app in Singapore, with the web app, API, and workers sharing the managed database and object storage.
 
 Not shown: when a library or run artifact gets a new version, downstream work is marked out of date and can be regenerated selectively or all at once (ADR-0031); layout kit, logo, font and copy changes re-layout for free. Budgets (ADR-0044) are not artifacts; they are rows the orchestrator checks before `producing`.
 
