@@ -1,6 +1,6 @@
 # Working on Athena
 
-This guide is for everyone who works in this repository: the maintainers, outside contributors, and Claude Code sessions (which also follow [CLAUDE.md](CLAUDE.md)). It explains how a change goes from an idea to the live app, and the few rules that keep that safe.
+This guide is for everyone who works in this repository: the maintainers, outside contributors, and Claude Code sessions (which also follow [CLAUDE.md](CLAUDE.md)). It explains how a change goes from an idea to `main` and a deployment, and the few rules that keep that safe.
 
 Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Athena is released under the [MIT License](LICENSE); by contributing, you agree that your contribution is licensed under it too.
 
@@ -24,8 +24,8 @@ Good to know before you start:
 
 | What | Where |
 |---|---|
-| **Live development app** | **https://athena-dev-58i5z.ondigitalocean.app** — sign in with your own account; an admin sends you an invite link |
-| Clickable prototype | https://athena-dev-58i5z.ondigitalocean.app/prototype/ — public, fictional sample data only |
+| Development app | None running at the moment: the old `athena-dev` app was deleted. [`infra/do/app.dev.yaml`](infra/do/app.dev.yaml) recreates it (see [Deployment on DigitalOcean](#deployment-on-digitalocean)) |
+| Clickable prototype | [`design/prototype/index.html`](design/prototype/index.html): open it in a browser, no setup needed; fictional sample data only |
 | Code and docs | https://github.com/olano-ai/athena |
 | Decisions (ADRs) | [docs/adr/README.md](docs/adr/README.md) |
 | Architecture diagrams | [docs/architecture/overview.md](docs/architecture/overview.md) |
@@ -55,9 +55,9 @@ The steps below are how the team works inside this repository. Outside contribut
 3. **Push** the branch. Pushes also run the diagram and prototype checks.
 4. **Open a pull request** into `main`. GitHub runs the `ci` check. It runs only the jobs your change can affect, in parallel. A change only to `docs/` or top-level Markdown files (README, CLAUDE.md, CONTRIBUTING.md) runs the quick checks (secrets, file hygiene, docs and ADR checks, diagrams) in about two minutes; prompts in `prompts/` count as code. A full run takes under ten minutes. Anything it does not recognise, and any change to CI, scripts or lockfiles, runs everything. A newer push cancels the run it replaces. Merges into `main` are not re-tested, because the pull request was already tested up to date. To run it by hand, use "Run workflow" on the Actions tab.
 5. **Merge** once `ci` is green and the branch is up to date with `main`. GitHub blocks the merge otherwise; use the "Update branch" button if it asks.
-6. **Deployment is automatic.** App Platform builds `main` and the live app updates within about two minutes. Open the link above to check it.
+6. **Deployment is automatic** while an `athena-dev` app is running: App Platform builds `main` and the app updates within about two minutes.
 
-A pull request on its own deploys nothing. Only a merge into `main` changes the live app.
+A pull request on its own deploys nothing. Only a merge into `main` changes a running deployment.
 
 ## One-time setup on your machine
 
@@ -159,7 +159,7 @@ Write an ADR when you choose between real options that are hard to reverse or th
 ## Deployment on DigitalOcean
 
 - **App:** `athena-dev` on App Platform, Singapore region, in the DigitalOcean project "Athena".
-- **Address:** https://athena-dev-58i5z.ondigitalocean.app
+- **Address:** none at the moment. The previous `athena-dev` app was deleted; creating it again from the spec gives it a new `ondigitalocean.app` address, which belongs here once it exists.
 - **Trigger:** every merge into `main` (`deploy_on_push`). Watch progress in the DigitalOcean console under Apps, athena-dev, Activity.
 - **What it serves:** the lean development layout of [ADR-0052](docs/adr/0052-lean-development-topology.md), about $15 a month (checked 2026-11-07): the web app at `/` (a free static site), the API at `/api` and the step worker in one 1 GiB `backend` container, a `migrate` job that runs the database migrations before each deploy, an App Platform dev database, and the prototype at `/prototype/`.
 - **Accounts:** a fresh deployment shows **Set up Athena** on its first visit; whoever deploys it creates the admin account straight away, then adds people in Settings, Team ([ADR-0080](docs/adr/0080-named-accounts-and-first-run-setup.md)). A locked-out admin gets a reset link from the backend console with `uv run python scripts/account_link.py <email>`.
