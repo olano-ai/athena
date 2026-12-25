@@ -341,7 +341,7 @@ flowchart TD
     libmore -. pinned by run .-> strategy
 ```
 
-**Diagram summary:** The system deploys as one App Platform app in Singapore, with the web app, API, and workers sharing the managed database and object storage.
+**Diagram summary:** Every artifact records where it came from, so a finished post can be traced back through its inputs, steps, and approvals.
 
 Not shown: when a library or run artifact gets a new version, downstream work is marked out of date and can be regenerated selectively or all at once (ADR-0031); layout kit, logo, font and copy changes re-layout for free. Budgets (ADR-0044) are not artifacts; they are rows the orchestrator checks before `producing`.
 
