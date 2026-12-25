@@ -1,15 +1,15 @@
 # CLAUDE.md — conventions for working in the Athena repo
 
-Athena is an AI-driven content production workflow for marketing campaigns and always-on social content: images, carousels, stories and video, from the client's own photos or from generation. For now it is an **internal agency tool**: agency staff produce content for the agency's clients, manage every client from one operations console (ADR-0044), and clients review through signed links after an internal review (ADR-0032, ADR-0042). Launch market Singapore, English-first with Chinese, Malay and Tamil where placements need them (ADR-0041). Hosted on DigitalOcean App Platform in Singapore (ADR-0051), with a lean one-container development layout of about $25 a month (ADR-0052). Every person signs in with their own account; a new deployment creates its first admin on a setup screen (ADR-0080). Read [`docs/architecture/overview.md`](docs/architecture/overview.md) first, then the ADR index at [`docs/adr/README.md`](docs/adr/README.md). The roadmap is in [`docs/roadmap.md`](docs/roadmap.md).
+Athena is an AI-driven content production workflow for marketing campaigns and always-on social content: images, carousels, stories and video, from the client's own photos or from generation. For now it is an **internal agency tool**: agency staff produce content for the agency's clients, manage every client from one operations console (ADR-0044), and clients review through signed links after an internal review (ADR-0032, ADR-0042). Launch market Singapore, English-first with Chinese, Malay and Tamil where placements need them (ADR-0041). It is hosted on DigitalOcean App Platform in Singapore (ADR-0051), with a lean one-container development layout of about $25 a month (ADR-0052); no deployment is running at the moment, because the old `athena-dev` app was deleted, and `infra/do/app.dev.yaml` recreates it. Every person signs in with their own account; a new deployment creates its first admin on a setup screen (ADR-0080). Read [`docs/architecture/overview.md`](docs/architecture/overview.md) first, then the ADR index at [`docs/adr/README.md`](docs/adr/README.md). The roadmap is in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Current phase
 
-Phase 3 (gates, console, pilots), as of 2026-11-08. Code for most of Phases 0–3b is in `main` (backend in `services/core`, web app in `apps/web`), and Phases 4 and 5 have started early. No phase has passed its exit criteria yet: eval runs on the golden set come next, then pilot clients. Everything runs on `athena-dev`; `athena-prod` is postponed until the agency has paying clients (ADR-0051). See "Where we are" in the roadmap and the Implementation column of the ADR index. When work changes an ADR's implementation, update its index cell, the Implementation line in the ADR file and the Progress totals (CI checks they agree), and the roadmap table. Next to build, at the owner's request: Phase 3c, the planning workspace and the alignment step (ADR-0062, ADR-0063), then competitor social analysis (ADR-0061). **Add application code only for the roadmap work the task asks for.** Follow the build order in the roadmap: brand library extraction → supplied-media compositing, then PromptSpec compiler + critic loop (images) → gate UX, console and publishing files → research → video.
+Phase 3 (gates, console, pilots), as of 2026-11-08. Code for most of Phases 0–3b is in `main` (backend in `services/core`, web app in `apps/web`), and Phases 4 and 5 have started early. No phase has passed its exit criteria yet: eval runs on the golden set come next, then pilot clients. The one environment is `athena-dev` (not running at the moment; see above); `athena-prod` is postponed until the agency has paying clients (ADR-0051). See "Where we are" in the roadmap and the Implementation column of the ADR index. When work changes an ADR's implementation, update its index cell, the Implementation line in the ADR file and the Progress totals (CI checks they agree), and the roadmap table. Next to build, at the owner's request: Phase 3c, the planning workspace and the alignment step (ADR-0062, ADR-0063), then competitor social analysis (ADR-0061). **Add application code only for the roadmap work the task asks for.** Follow the build order in the roadmap: brand library extraction → supplied-media compositing, then PromptSpec compiler + critic loop (images) → gate UX, console and publishing files → research → video.
 
 ## Where things live
 
 ```
-README.md                    project summary, live app link, how to propose an ADR
+README.md                    project summary, screenshots and demo, quick start, how to contribute
 CONTRIBUTING.md              how the team works: setup, branches, commits, PRs, checks, ADRs, deployment
 CLAUDE.md                    this file
 docs/adr/NNNN-*.md           one decision per file (MADR-style); template.md; README.md = index + lifecycle
@@ -75,14 +75,14 @@ infra/                       Terraform for the database, Spaces and DNS; docker-
 - Accepted ADRs are immutable in substance; supersede instead of editing.
 - Keep ADRs short enough to read in five minutes; push detail into linked docs.
 
-## How work reaches the live app
+## How work reaches `main` and the app
 
 Humans follow [CONTRIBUTING.md](CONTRIBUTING.md); Claude sessions follow the same flow with these specifics:
 
 - Work only on the branch the session is given. Never push to `main`; GitHub rejects it.
 - Commit through the git hooks (`pre-commit install` once per clone). Never use `--no-verify`. Before pushing, run `pnpm run check` where the tools are available.
 - Open a pull request into `main` and wait for the `ci` check. Merge only when it is green and the branch is up to date. If `ci` fails, fix the branch; never merge red.
-- A merge into `main` deploys `athena-dev` on DigitalOcean App Platform automatically (https://athena-dev-58i5z.ondigitalocean.app). After merging a change that affects the app, confirm the deployment is active and the page serves the change.
+- While an `athena-dev` app is running, a merge into `main` deploys it on DigitalOcean App Platform automatically. None is running at the moment (the old app was deleted), so there is no deployment to check after a merge. Once the app is recreated from `infra/do/app.dev.yaml`, put its address in CONTRIBUTING.md, and after merging a change that affects the app, confirm the deployment is active and the page serves the change.
 - `infra/do/app.dev.yaml` is the app's source of truth. Change it by pull request, never in the DigitalOcean console.
 - The prototype's source of truth is `design/prototype/index.html`. A private claude.ai copy of it does not update on merge.
 
@@ -91,6 +91,6 @@ Humans follow [CONTRIBUTING.md](CONTRIBUTING.md); Claude sessions follow the sam
 - British/Singapore English spelling in user-facing copy and docs ("colour", "humanise").
 - A button that starts AI work uses `variant="ai"` with the Sparkles icon, and shows `<AiProgress>` (one request) or the run's steps (background work) while it runs.
 - Mermaid for diagrams, inline in Markdown.
-- Every change reaches `main` through a pull request with the `ci` check passing; `main` deploys to `athena-dev` automatically (ADR-0051). Run `npm run check` before pushing. Install the local hooks once per clone with `pip install pre-commit==4.3.0 && pre-commit install`: commits are scanned for secrets (gitleaks) and docs problems, pushes also run the diagram and prototype checks. Never commit keys, tokens or passwords; they belong in App Platform secrets or the credential form (ADR-0028, ADR-0051).
+- Every change reaches `main` through a pull request with the `ci` check passing; while an `athena-dev` app is running, `main` deploys to it automatically (ADR-0051). Run `npm run check` before pushing. Install the local hooks once per clone with `pip install pre-commit==4.3.0 && pre-commit install`: commits are scanned for secrets (gitleaks) and docs problems, pushes also run the diagram and prototype checks. Never commit keys, tokens or passwords; they belong in App Platform secrets or the credential form (ADR-0028, ADR-0051).
 - Commit in logical chunks with descriptive messages; no model identifiers in commits, code or docs prose beyond what config needs.
 - Python (when it exists): `uv`, `ruff`, `pyright` (strict for `schemas/`), `pytest`. TypeScript: `pnpm`, `eslint`, `tsc --noEmit`, Vitest, Playwright (desktop and iPhone viewports, axe).
