@@ -186,7 +186,7 @@ export function SystemHealth() {
       <NeedsAttention items={v.attention ?? []} />
       <Breakers items={v.breakers ?? []} />
       {steps.length ? (
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Steps in the last day">
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Steps in the last day">
           <table className="w-full min-w-[480px] text-left text-sm">
             <caption className="sr-only">Steps in the last {v.hours} hours</caption>
             <thead className="text-xs text-muted">

@@ -490,7 +490,7 @@ test("plan a campaign: pick a direction, then see the calendar and posts for Gat
   await expect(page.getByText("Copy checks passed after one rewrite.")).toBeVisible();
   await expect(page.getByText("up to US$0.30").first()).toBeVisible();
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   // The panel's rule (#77): no snapshot chosen and nothing ticked, so the plan uses no social evidence.
   expect(sent[0]).toEqual({ start: null, end: null, cadence: {}, research: true, competitors: { landscape_id: RIVALS.landscape_id, findings: [] } });
@@ -526,7 +526,7 @@ test("Social research panel: a snapshot is reviewed and its findings explicitly 
   await expect(box).not.toBeChecked(); // nothing is used until she ticks it
   await box.check();
   await expectAccessible(page);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await page.getByRole("button", { name: "Plan the campaign", exact: true }).click();
   await expect.poll(() => (sent.at(-1) as { competitors?: unknown } | undefined)?.competitors).toEqual({ landscape_id: RIVALS.landscape_id, findings: ["white_space-1"] });
   // On the plan: her "Social evidence used by this plan", each cited post opening to its evidence.
@@ -576,7 +576,7 @@ test("Social research panel: a fresh manual sample is saved to the campaign and 
   await expect.poll(() => sent.some((b) => "campaignRead" in b)).toBe(true);
   await expect(panel.getByLabel("Research snapshot", { exact: true })).toHaveValue(FRESH, { timeout: 15_000 });
   await expect(panel.getByText("0 unsaved post observations")).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test("a running plan shows the step, its progress, what it has written so far and every step", async ({ page }) => {
@@ -630,7 +630,7 @@ test("a running plan shows the step, its progress, what it has written so far an
   await expect(panel.getByText(/started 2 times \(the worker restarted it\)/)).toBeVisible();
   await expect(panel.getByRole("link", { name: /Look into this run/ }).first()).toHaveAttribute("href", "/settings/?run=r1#run-inspector");
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
@@ -830,7 +830,7 @@ test("each plan step is a button: it opens what the step worked from and made, l
   await detail.getByRole("button", { name: "Regenerate strategy" }).click();
   await expect(page.getByText("“Lead with the queue”")).toBeVisible();
   expect(sent.at(-1)).toEqual({ step: "strategy", instructions: "Lead with the queue", only: false });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
 

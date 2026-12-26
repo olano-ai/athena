@@ -121,6 +121,6 @@ test("conversations: start a new one, go back to an earlier one, rename, delete,
   expect(threads.find((t) => t.id === "t2")?.deleted).toBe(true);
   await panel.getByRole("button", { name: "Back to the conversation" }).click();
   await expect(panel.getByText("Answer to: Draft a Deepavali post")).toBeVisible();
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });

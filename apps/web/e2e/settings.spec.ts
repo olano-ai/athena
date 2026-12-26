@@ -253,7 +253,7 @@ test("keys: add, test with clear feedback, choose which key, and forget", async 
   await expect(openai.getByText("Athena:")).toBeVisible();
   await expect(openai.getByRole("button", { name: "Forget the Athena key" })).toHaveCount(0);
 
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   await expectAccessible(page);
 });
@@ -346,7 +346,7 @@ test("system health shows step failures and stuck steps", async ({ page }) => {
   await stopped.getByRole("button", { name: "Mark handled" }).first().click();
   await expect.poll(() => queue.at(-1)).toBe("/api/ops/attention/handled run:r2");
   await expect(page.getByText(/Open runs: 1 campaign awaiting gate 1/)).toBeVisible();
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(wide).toBe(false);
 });
 
@@ -385,7 +385,7 @@ test("team: an admin adds a person, gets their invite link once, and can switch 
   // The signed-in admin cannot switch themselves off.
   const ada = page.getByRole("listitem").filter({ hasText: "ada@agency.example" });
   await expect(ada.getByRole("button", { name: "Switch account off" })).toHaveCount(0);
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(wide).toBe(false);
 });
 

@@ -19,7 +19,7 @@ import { PinnedSocial, type SocialSelection, SocialResearch } from "./social-res
 import { STEP_LABEL, WORKING } from "./progress";
 import { Regenerate } from "./regenerate";
 import { Versions } from "./versions";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ErrorHelp } from "@/components/error-help";
 
@@ -37,8 +37,6 @@ const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString("en-
 
 /** On a phone every control in the review area is at least 44 px, big enough for a thumb (ADR-0050). */
 const THUMB = "max-sm:[&_button]:min-h-11 max-sm:[&_button]:min-w-11 max-sm:[&_select]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_summary]:py-3";
-/** A long button label takes a second line on a phone instead of running off the screen. */
-const WRAP = "max-sm:h-auto max-sm:whitespace-normal max-sm:py-2";
 
 /** What research found (ADR-0010), every finding linked to its sources. */
 function Research({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
@@ -311,7 +309,7 @@ function Alignment({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
             </Field>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
-            <Button variant="ai" disabled={confirm.isPending || !edited.emotions.length || !edited.think || !edited.do} onClick={() => confirm.mutate(changed ? edited : null)}>
+            <Button variant="ai" className={wrapOnPhone} disabled={confirm.isPending || !edited.emotions.length || !edited.think || !edited.do} onClick={() => confirm.mutate(changed ? edited : null)}>
               <Sparkles aria-hidden />
               {confirm.isPending ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Check aria-hidden className="size-4" />}
               {changed ? "Save my changes and write the directions" : "Confirm and write the directions"}
@@ -604,7 +602,7 @@ function Actions({ campaignId, v, state, placement }: { campaignId: string; v: C
 function Made({ v, editable = false, clientId }: { v: Concept; editable?: boolean; clientId?: string }) {
   if (!v.items?.length) return null;
   return (
-    <ol tabIndex={0} className="flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Made pictures of ${v.concept.hook}`}>
+    <ol tabIndex={0} className="relative flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Made pictures of ${v.concept.hook}`}>
       {v.items.map((i) => (
         <li key={i.id} className={`flex shrink-0 snap-start flex-col gap-1 text-xs ${editable ? "w-56" : "w-40"}`}>
           {i.url ? (
@@ -716,7 +714,7 @@ function CampaignLanguages({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
       <div className="flex flex-wrap gap-2">
         {wanted.map((l) =>
           missing(l) ? (
-            <Button key={l} size="sm" variant="ai" className={WRAP} disabled={all.isPending} onClick={() => all.mutate(l)}>
+            <Button key={l} size="sm" variant="ai" className={wrapOnPhone} disabled={all.isPending} onClick={() => all.mutate(l)}>
               <Sparkles aria-hidden />
               {all.isPending && all.variables === l ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : null}
               Adapt {missing(l)} post{missing(l) === 1 ? "" : "s"} into {LANGS[l]} (up to {usd(missing(l) * (plan.localise_usd ?? 0))})
@@ -928,7 +926,7 @@ function ConceptCard({ v, campaignId, clientId, state, clientReview }: { v: Conc
           ))}
         </ul>
       ) : null}
-      <ol tabIndex={0} className="flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Frames of ${c.hook}`}>
+      <ol tabIndex={0} className="relative flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Frames of ${c.hook}`}>
         {c.frames.map((f, i) => (
           <li key={i} className="flex w-44 shrink-0 snap-start flex-col gap-1 rounded-control border border-line p-2 text-xs">
             {f.photo_id && v.photo_urls?.[f.photo_id] ? (
@@ -1170,7 +1168,7 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
           <Button
             variant="ai"
             size="lg"
-            className={WRAP}
+            className={wrapOnPhone}
             disabled={approve.isPending || !kept.length || (pay === "person_higgsfield" && !confirmPlan)}
             onClick={() => approve.mutate({ funding: pay, confirm_plan_spend: pay === "person_higgsfield" && confirmPlan })}
           >

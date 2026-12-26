@@ -59,7 +59,7 @@ function Post({ item, gate, open, busy, onDecide }: { item: ReviewItem; gate: nu
         )}
       </header>
       {pictures.length ? (
-        <ul className="flex snap-x gap-3 overflow-x-auto pb-1" aria-label="Pictures">
+        <ul className="relative flex snap-x gap-3 overflow-x-auto pb-1" aria-label="Pictures">
           {pictures.map((p) => (
             <li key={`${p.frame_index}-${p.ratio}-${p.language}`} className="w-48 shrink-0 snap-start sm:w-56">
               {/* eslint-disable-next-line @next/next/no-img-element */}

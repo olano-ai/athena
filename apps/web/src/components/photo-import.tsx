@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { ListLoading } from "@/components/loading";
 import { ResultBox } from "@/components/result-box";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 
 const SOURCES: { key: PhotoSuggestion["source"]; label: string }[] = [
   { key: "instagram", label: "Instagram" },
@@ -35,7 +35,7 @@ export function PhotoImport({ clientId }: { clientId: string }) {
   if (!open) {
     return (
       <div>
-        <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
+        <Button variant="secondary" size="sm" className={wrapOnPhone} onClick={() => setOpen(true)}>
           <ImageDown aria-hidden className="size-4" /> Find photos from the website and social accounts
         </Button>
       </div>
