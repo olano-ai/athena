@@ -34,6 +34,10 @@ class CsvFormat(BaseModel):
     video_column: str | None = None
     video_in_text: bool = False
     video_checked: str = ""
+    # Times the tool accepts are multiples of this, one post each (0: any time, no limit).
+    slot_minutes: int = 0
+    # The networks the import can post to (empty: not restricted here).
+    networks: list[str] = []
 
 
 class CsvFormats(BaseModel):
@@ -143,9 +147,69 @@ def metricool_csv(posts: list[ScheduledPost], url: Callable[[str], str]) -> str:
     return _write(fmt.columns, rows)
 
 
+def hootsuite_takes(p: ScheduledPost) -> bool:
+    """Whether a post can go in Hootsuite's file: its rows cannot say "story", so a story would go out
+    as a normal post, and Bulk Composer posts to some networks only."""
+    return p.channel in csv_formats().formats["hootsuite"].networks and not p.placement.endswith("_story")
+
+
+def _hootsuite_times(posts: list[ScheduledPost]) -> list[tuple[ScheduledPost, datetime]]:
+    """Each post Hootsuite takes with its time: moved later to the next free slot when it must be."""
+    step = csv_formats().formats["hootsuite"].slot_minutes
+    taken: set[datetime] = set()
+    out: list[tuple[ScheduledPost, datetime]] = []
+    for p in sorted((p for p in posts if hootsuite_takes(p)), key=lambda p: p.scheduled_at):
+        at = p.scheduled_at.replace(second=0, microsecond=0)
+        if at < p.scheduled_at:
+            at += timedelta(minutes=1)
+        at += timedelta(minutes=-at.minute % step)
+        while at in taken:
+            at += timedelta(minutes=step)
+        taken.add(at)
+        out.append((p, at))
+    return out
+
+
+def hootsuite_csv(posts: list[ScheduledPost], url: Callable[[str], str]) -> str:
+    """One network's posts. The file has no media column; see hootsuite_media()."""
+    fmt = csv_formats().formats["hootsuite"]
+    return _write(
+        fmt.columns,
+        [
+            {"Date": at.strftime(fmt.time_format), "Message": post_text(p), "Link": ""}
+            for p, at in _hootsuite_times(posts)
+        ],
+    )
+
+
+def hootsuite_media(posts: list[ScheduledPost], url: Callable[[str], str]) -> str:
+    """The note that goes with one network's Hootsuite file: the media to add to each row by hand, and
+    the posts that are not in the file."""
+    lines = [
+        "Hootsuite's bulk upload takes text and times only. After uploading the file in Bulk Composer, add\n"
+        "these pictures and videos to each post in the review step, then schedule. If the first row shows\n"
+        'as a post reading "Message", delete it. Times are Singapore time: check that your Hootsuite\n'
+        "account uses the same. A post may be a few minutes later than planned, because Hootsuite takes one\n"
+        "post per five-minute slot.\n"
+    ]
+    for p, at in _hootsuite_times(posts):
+        media = [p.video.blob_sha256] if p.video is not None else _frames(p)
+        lines += [f"{at:%Y-%m-%d %H:%M}, {p.placement}: {p.hook}", *(f"  {url(sha)}" for sha in media)]
+        if p.alt_text:
+            lines.append(f"  Alt text: {p.alt_text}")
+    left_out = [p for p in posts if not hootsuite_takes(p)]
+    if left_out:
+        lines.append(
+            "\nNot in the Hootsuite file (stories cannot be marked as stories there). Post these by hand:"
+        )
+        lines += [f"{p.scheduled_at:%Y-%m-%d %H:%M}, {p.placement}: {p.hook}" for p in left_out]
+    return "\n".join(lines) + "\n"
+
+
 RENDERERS: dict[str, Callable[[list[ScheduledPost], Callable[[str], str]], str]] = {
     "buffer": buffer_csv,
     "metricool": metricool_csv,
+    "hootsuite": hootsuite_csv,
 }
 
 
