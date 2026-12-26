@@ -146,3 +146,34 @@ def font_name(family: str) -> str:
     f = re.sub(r"[-_ ]v\d+$", "", f)
     f = re.sub(r"[-_ ](regular|normal|book|webfont)$", "", f)
     return f.replace("_", " ").strip()
+
+
+# Caption limits per placement: (max characters, max hashtags or None).
+# Platform limits checked 2026-12-25; keep in this one place so they are easy to update.
+CAPTION_LIMITS = {
+    "instagram_feed": (2200, 30),
+    "instagram_reel": (2200, 30),
+    "facebook": (63206, None),
+    "x": (280, None),
+    "linkedin": (3000, None),
+    "tiktok": (2200, None),
+    "youtube_shorts": (5000, None),
+}
+
+
+def caption_length(caption: str, placement: str, *, name: str = "caption_length") -> Grade:
+    """Caption fits the placement's character and hashtag limits."""
+    limits = CAPTION_LIMITS.get(placement)
+    if limits is None:
+        return Grade(name, False, 0.0, f"unknown placement {placement!r}")
+    max_chars, max_hashtags = limits
+    chars = len(caption)
+    hashtags = caption.count("#")
+    problems = []
+    if chars > max_chars:
+        problems.append(f"{chars} chars over {max_chars} limit")
+    if max_hashtags is not None and hashtags > max_hashtags:
+        problems.append(f"{hashtags} hashtags over {max_hashtags} limit")
+    if problems:
+        return Grade(name, False, 0.0, f"{placement}: " + "; ".join(problems))
+    return Grade(name, True, 1.0, f"{placement}: {chars}/{max_chars} chars, {hashtags} hashtags")
