@@ -1,0 +1,39 @@
+<div class="view">
+  <svg class="mark" viewBox="0 0 96 72" aria-hidden="true"><path d="M40 0C16 6 0 24 0 48c0 15 8 24 20 24 11 0 19-8 19-19 0-10-7-18-17-18 1-11 8-20 21-26zM93 0C69 6 53 24 53 48c0 15 8 24 20 24 11 0 19-8 19-19 0-10-7-18-17-18 1-11 8-20 21-26z"/></svg>
+  <div class="photo" style="background-image:url('$plate')"></div>
+</div>
+<div class="words" data-fit-box>
+  <span data-slot="badge" class="$badge_class">$badge</span>
+  <h1 data-slot="headline" data-fit data-max="88" data-min="38" class="$headline_class">$headline</h1>
+  <p data-slot="subline" data-fit data-max="28" data-min="20" class="$subline_class">$subline</p>
+  <div class="row foot"><span data-slot="cta" data-fit data-max="26" data-min="20" class="$cta_class">$cta</span><span data-logo-on="secondary">$logo</span></div>
+  <p data-slot="legal" class="$legal_class">$legal</p>
+</div>
+<style>
+body { display: flex; flex-direction: column; background: var(--secondary); color: var(--on-secondary); }
+/* The photo runs off the top and the right; the margin it leaves on the left holds the quote mark. */
+.view { flex: 1; min-height: 38%; display: flex; align-items: flex-end; gap: 44px; padding-left: var(--m); }
+.photo { flex: 1; align-self: stretch; background-size: cover; background-position: center; }
+/* Drawn, not typed, so it looks the same in every brand font; in the headline's colour, which passes contrast. */
+.mark { flex: none; width: 148px; fill: var(--fg-headline); }
+.words { flex: none; max-height: 62%; padding: 44px var(--m) var(--m); display: flex; flex-direction: column; gap: var(--gap); }
+/* Room under the last line for the descenders of tall serif fonts, so they are not cut and a short quote stays large. */
+[data-slot="headline"] { color: var(--fg-headline); max-height: 290px; padding-bottom: 0.14em; text-wrap: balance; }
+/* Who said it: a short rule leads into the name. */
+[data-slot="subline"] { max-height: 90px; padding-left: 64px; position: relative; }
+[data-slot="subline"]::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 44px; height: 2px; background: currentColor; }
+[data-slot="legal"] { font-size: 14px; }
+.foot { padding-top: 12px; }
+/* Stories: the mark and the words start below the app's top controls; the photo runs down behind the bottom ones. */
+body.r-9x16 { flex-direction: column-reverse; }
+.r-9x16 .mark { position: absolute; left: var(--m); top: calc(var(--safe-top) + 32px); }
+.r-9x16 .words { max-height: 60%; padding-top: calc(var(--safe-top) + 184px); padding-bottom: 56px; }
+.r-9x16 [data-slot="headline"] { max-height: 400px; }
+/* Landscape: the photo stands on the right, off three edges, and the mark sits above the words. */
+body.r-16x9 { flex-direction: row-reverse; }
+.r-16x9 .view { min-height: 0; padding-left: 0; }
+.r-16x9 .mark { position: absolute; left: var(--m); top: var(--m); }
+.r-16x9 .words { width: 56%; max-height: none; padding: 232px 80px var(--m) var(--m); }
+.r-16x9 [data-slot="headline"] { max-height: 380px; }
+.r-16x9 .foot { margin-top: auto; }
+</style>
