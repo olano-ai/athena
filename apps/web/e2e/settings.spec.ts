@@ -203,6 +203,9 @@ const webSearch = {
 };
 
 async function expectAccessible(page: Page) {
+  // From the top: where the last click left the page, a fixed bar can cover part of a control, and axe
+  // then reports the visible sliver as too small a target. Controls below the fold are still checked.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }

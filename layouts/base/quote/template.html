@@ -17,8 +17,7 @@ body { display: flex; flex-direction: column; background: var(--secondary); colo
 /* Drawn, not typed, so it looks the same in every brand font; in the headline's colour, which passes contrast. */
 .mark { flex: none; width: 148px; fill: var(--fg-headline); }
 .words { flex: none; max-height: 62%; padding: 44px var(--m) var(--m); display: flex; flex-direction: column; gap: var(--gap); }
-/* Room under the last line for the descenders of tall serif fonts, so they are not cut and a short quote stays large. */
-[data-slot="headline"] { color: var(--fg-headline); max-height: 290px; padding-bottom: 0.14em; text-wrap: balance; }
+[data-slot="headline"] { color: var(--fg-headline); max-height: 280px; margin-bottom: -0.06em; text-wrap: balance; }
 /* Who said it: a short rule leads into the name. */
 [data-slot="subline"] { max-height: 90px; padding-left: 64px; position: relative; }
 [data-slot="subline"]::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 44px; height: 2px; background: currentColor; }
