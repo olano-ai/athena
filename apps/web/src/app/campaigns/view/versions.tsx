@@ -34,7 +34,7 @@ function Compare({ a, b }: { a: StepVersion; b: StepVersion }) {
   if (!keys.length) return <p className="text-sm text-muted">These two versions are the same.</p>;
   return (
     // A focusable, labelled region: on a phone the comparison scrolls sideways, and keyboards must reach it.
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`Version ${a.version} compared with version ${b.version}`}>
+    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={`Version ${a.version} compared with version ${b.version}`}>
       <table className="w-full min-w-[28rem] text-left text-sm">
         <caption className="sr-only">Differences between version {a.version} and version {b.version}</caption>
         <thead>

@@ -4,7 +4,7 @@ import { useContinueOnAgency, useFiles, useRetryItem } from "@athena/api-client"
 import { Image as ImageIcon, Sparkles, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { ErrorHelp } from "@/components/error-help";
 
 export const FAILED = new Set(["needs_attention", "blocked"]);
@@ -40,7 +40,7 @@ export function FailedFrame({ itemId, clientId, canRetry, onPlan = false, agency
       {onPlan ? (
         <div className="flex flex-col gap-1">
           <p className="text-xs text-muted">This picture was set to use your own Higgsfield plan. Athena does not move it to the agency&apos;s account by itself.</p>
-          <Button size="sm" variant="secondary" disabled={agency.isPending} onClick={() => agency.mutate()}>
+          <Button size="sm" variant="secondary" className={wrapOnPhone} disabled={agency.isPending} onClick={() => agency.mutate()}>
             {agency.isPending ? "Starting…" : `Continue with the agency's account${agencyUsd ? ` (about US$${agencyUsd.toFixed(2)})` : ""}`}
           </Button>
           {agency.error ? <ErrorHelp title="Could not do that" message={agency.error.message} /> : null}

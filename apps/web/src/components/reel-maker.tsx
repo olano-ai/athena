@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ErrorHelp } from "@/components/error-help";
 import { ResultBox } from "@/components/result-box";
 import { RunSteps, type StepDef } from "@/components/run-steps";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 
 /** A reel is cut from frames of one size and one language. */
 const groupKey = (i: ReelFrame) => `${i.ratio}|${i.language || "en"}`;
@@ -52,7 +52,7 @@ function ShotAgain({ scope, reelId, shot }: { scope: ReelScope; reelId: string; 
             : "Asking Higgsfield for the price…"}
       </p>
       <div>
-        <Button size="sm" variant="ai" disabled={again.isPending || !price.data} onClick={() => again.mutate()}>
+        <Button size="sm" variant="ai" className={wrapOnPhone} disabled={again.isPending || !price.data} onClick={() => again.mutate()}>
           <Sparkles aria-hidden className="size-3.5" /> {again.isPending ? "Starting…" : `Try this shot again${price.data ? ` (US$${price.data.usd.toFixed(2)})` : ""}`}
         </Button>
       </div>

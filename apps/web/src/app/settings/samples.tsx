@@ -6,7 +6,7 @@ import { Check, CircleAlert, LoaderCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 /**
@@ -154,7 +154,7 @@ export function SampleClients() {
         </p>
       </div>
       <div>
-        <Button variant="primary" onClick={run} disabled={running}>
+        <Button variant="primary" className={wrapOnPhone} onClick={run} disabled={running}>
           <Sparkles aria-hidden /> {running ? "Creating samples…" : "Create the sample clients and campaigns"}
         </Button>
       </div>

@@ -437,7 +437,7 @@ test("on a phone the message box is 16px (so Safari does not zoom), keeps Send o
   expect(look.font).toBe(phone ? "16px" : "14px");
   const send = await drawer.getByRole("button", { name: "Send", exact: true }).boundingBox();
   expect(send && send.x + send.width).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
 

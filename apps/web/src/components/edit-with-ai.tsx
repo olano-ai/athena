@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { AiProgress } from "@/components/ai-progress";
 import { ResultBox } from "@/components/result-box";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 
 const usd = (n: number) => "US" + String.fromCharCode(36) + n.toFixed(2);
 
@@ -95,7 +95,7 @@ export function EditWithAI({
         <div className="flex flex-col gap-2 rounded-control border border-accent-line bg-sunken p-3 text-sm" role="group" aria-label="Regenerate the picture">
           <p>Make a fresh picture from the post&apos;s idea? The text and template stay, and this version stays one click away. About {usd(regenerateUsd)} on the agency&apos;s account.</p>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="ai" disabled={regenerate.isPending} onClick={() => regenerate.mutate(undefined, { onSuccess: () => setAgain(false) })}>
+            <Button size="sm" variant="ai" className={wrapOnPhone} disabled={regenerate.isPending} onClick={() => regenerate.mutate(undefined, { onSuccess: () => setAgain(false) })}>
               <Sparkles aria-hidden />
               {regenerate.isPending ? "Starting…" : `Regenerate (about ${usd(regenerateUsd)})`}
             </Button>

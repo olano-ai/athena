@@ -10,7 +10,7 @@ import { AppShell } from "@/components/app-shell";
 import { PageLoading } from "@/components/loading";
 import { ResultBox } from "@/components/result-box";
 import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -440,7 +440,7 @@ function NewPost() {
           </Card>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" variant="ai" size="lg" disabled={create.isPending || !ready}>
+          <Button type="submit" variant="ai" size="lg" className={wrapOnPhone} disabled={create.isPending || !ready}>
             <Sparkles aria-hidden />
             {create.isPending ? "Starting…" : carousel ? `Make the carousel (${frames.length} frames × ${count})` : `Make ${count} post${count === 1 ? "" : "s"}`}
           </Button>

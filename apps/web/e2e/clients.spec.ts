@@ -339,7 +339,7 @@ test("add a client, edit its details, and upload a brief", async ({ page }) => {
   await page.getByLabel("Revision rounds included per campaign").fill("3");
   await page.getByLabel("Beyond that, by default").selectOption("include");
   await page.getByLabel("What the client reviews").selectOption("gate_1_and_2");
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(wide).toBeLessThanOrEqual(0); // a wide control here once rescaled the phone view
   await page.getByRole("group", { name: /Also posts in/ }).getByLabel("Chinese").check(); // ADR-0041
   // ADR-0072: other links on any platform.
@@ -378,7 +378,7 @@ test("add a client, edit its details, and upload a brief", async ({ page }) => {
   await expect(row).toContainText("pineapple tart hamper");
   await expectAccessible(page);
 
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 
   await row.getByRole("button", { name: "Delete Fwd CNY plans.eml" }).click();
@@ -403,7 +403,7 @@ test("photos from Instagram and the website are imported after the rights confir
   await expect(go).toBeDisabled(); // ADR-0069: not before a person confirms the rights
   await finder.getByRole("checkbox", { name: /owns or licensed the selected photos/ }).check();
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   await go.click();
   await expect(finder.getByRole("status").filter({ hasText: "2 imported." })).toBeVisible();
@@ -483,7 +483,7 @@ test("pictures left out of date by a brand change: keep one, regenerate the rest
   await page.getByRole("button", { name: "Confirm, up to US$0.13" }).click();
   await expect(page.getByText(/1 picture is being made again/)).toBeVisible();
   expect(sent.at(-1)).toEqual({ work_item_ids: null, confirm_total_usd: 0.13 });
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(wide).toBe(false);
 });
 
@@ -536,7 +536,7 @@ test("a client's layout kit: leave out a template, set a default and a signature
   await expect(page.getByRole("img", { name: /with this CSS/ })).toBeVisible();
   await page.getByRole("button", { name: "Save the kit" }).click();
   await expect.poll(() => (sent.at(-1) as { overrides?: Record<string, string> } | undefined)?.overrides).toEqual({ "bottom-scrim": "[data-slot=headline] { text-transform: uppercase; }" });
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(wide).toBe(false);
 });
 
@@ -659,6 +659,6 @@ test("competitors: add a handle, save the list and read their recent posts", asy
   await expect(land.getByRole("link", { name: "Tiong Bahru Bakery's post" }).first()).toHaveAttribute("href", "https://www.instagram.com/p/1");
   await expect(land.getByText(/1 posts studied; 1 point\(s\) left out because they cited no post/)).toBeVisible();
   await expectAccessible(page);
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(wide).toBe(false);
 });
