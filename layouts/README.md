@@ -28,6 +28,10 @@ The newest family, `quote`, at 4:5, 9:16 and 1:1 with a short and a long headlin
 
 ![The quote family at three ratios, with a short and a long headline](../docs/images/layout-quote.jpg)
 
+Every family at 4:5, 9:16, 1:1 and 16:9, for a fictional client:
+
+![Every template family at four ratios](../docs/images/layouts-families.jpg)
+
 The planner reads each family's `description` to choose one per concept, so the description says what it looks like and when it suits.
 
 ## Design rules
@@ -35,7 +39,7 @@ The planner reads each family's `description` to choose one per concept, so the 
 These are what make the output look designed rather than generated. Keep to them in every family and in client kits.
 
 - **One system.** `_shared.css` defines the parts: the outer margin (`--m`, 72 px at 1080 wide, 88 px for 16:9), the type (headline tight and heavy, subline quiet, a measured line length), the eyebrow (a small spaced label with an accent dot, never a coloured box), the button (an outlined pill in the text colour of its surface, with an arrow, never a loud block) and the logo rules. Families only place these parts.
-- **Type does the work.** Hierarchy comes from size, weight and space, not from frames, borders or drop shadows on text. Headlines never break a word: a long word overflows and the fit loop shrinks the type instead.
+- **Type does the work.** Hierarchy comes from size, weight and space, not from frames, borders or drop shadows on text. Headlines never break a word: a long word overflows and the fit loop shrinks the type instead. The headline carries `0.2em` of room under its last line, taken back by its margin, because tall serif fonts reach below a tight line and would otherwise be cut and shrunk; keep both when you restyle it ([before and after](../docs/images/layouts-tall-fonts.jpg)).
 - **The photo is the hero.** Full bleed where it can be; panels and columns hug their text (within a minimum and a maximum) and give the photo the rest. No borders around photos. Fades are long and eased, never a hard band.
 - **Brand colour as colour, not as paint.** Headlines take the brand colour on light surfaces where it passes contrast (`fg: primary` in the slot; the compositor falls back to the surface's text colour where it does not). Only `brand-panel` and `marker` use the brand colour as a surface.
 - **The logo sits bare.** It gets a backing only where it would otherwise disappear: a dark logo over the photo or a fade, or a logo the same tone as the panel under it. The compositor measures the logo and the brand surfaces and sets the body classes `logo-dark` / `logo-light` and `primary-dark` / `secondary-dark` / `background-dark` (and `-light`); a family says what the logo sits on with `data-logo-on="photo|scrim|primary|secondary|background"`.
