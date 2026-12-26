@@ -1,5 +1,5 @@
 # Import files for third-party schedulers (ADR-0043 scheduler_csv). Vendor facts: they go stale.
-# Checked 2026-11-07 against each vendor's help centre.
+# Checked against each vendor's help centre on the date in each entry's `checked`.
 #
 # Meta Business Suite has no CSV bulk upload (it schedules one post at a time), so it has no format
 # here: use the per-post folders in the export ZIP, or meta_graph once Meta approves the app.
@@ -55,3 +55,24 @@ formats:
     # UNCONFIRMED: check against Metricool's CSV import docs and the downloaded template.
     video_column: "Picture Url 1"
     video_checked: "2026-11-09"
+  hootsuite:
+    label: Hootsuite
+    checked: "2026-12-26"
+    source: help.hootsuite.com, "Bulk schedule your posts" (article 1260804249930, updated 2026-11-24)
+    # Bulk Composer reads the columns by position: A date and time, B post text, C an optional link.
+    # The help page names no headers and does not say whether the first row is one. We write a header:
+    # if Hootsuite reads it as a post, its review step flags that row and a person deletes it; without
+    # one, a tool that skips the first row would drop a real post unnoticed.
+    # UNCONFIRMED: compare with the file behind "Download example" in Bulk Composer.
+    columns: [Date, Message, Link]
+    # One of the four accepted orders (year/month/day hour:minute, 24-hour), the same in every row.
+    time_format: "%Y/%m/%d %H:%M"
+    # Times must end in 0 or 5, with only one post per time slot.
+    slot_minutes: 5
+    # No media column: a person adds pictures and videos in Bulk Composer's review step. Link stays
+    # empty, because a link there would be published with the post.
+    max_images: 0
+    # Accounts are picked at upload, so one file per network. Facebook means Pages, and Instagram
+    # means Business profiles. At most 350 scheduled posts, counting those already in Hootsuite.
+    networks: [instagram, facebook, linkedin, tiktok, x]
+    video_checked: "2026-12-26"

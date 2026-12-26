@@ -12,7 +12,14 @@ from fastapi.testclient import TestClient
 from athena.artifacts import NewArtifact, write_artifact
 from athena.db.engine import get_sessionmaker
 from athena.db.tables import Campaign
-from athena.publishers.scheduler_csv import buffer_csv, csv_formats, metricool_csv, videos_left_out
+from athena.publishers.scheduler_csv import (
+    buffer_csv,
+    csv_formats,
+    hootsuite_csv,
+    hootsuite_media,
+    metricool_csv,
+    videos_left_out,
+)
 from athena.scheduling import can_move, default_time, now_local, scheduling_config
 from athena.schemas.publishing import ScheduledImage, ScheduledPost, ScheduledVideo
 from tests.test_clients import _new, client  # noqa: F401  (fixture)
@@ -74,6 +81,32 @@ def test_metricool_file_matches_its_field_list() -> None:
     assert (
         fb["Facebook"] == "TRUE" and fb["Facebook Post Type"] == "STORY" and fb["Instagram Post Type"] == ""
     )
+
+
+def test_hootsuite_file_matches_its_documented_columns() -> None:
+    fmt = csv_formats().formats["hootsuite"]
+    rows = list(csv.reader(io.StringIO(hootsuite_csv([_post()], _url))))
+    assert rows[0] == fmt.columns == ["Date", "Message", "Link"] and fmt.checked == "2026-12-26"
+    when, text, link = rows[1]
+    assert when == "2026/12/01 19:30" and len(rows) == 2
+    assert text.endswith("While stocks last.\n\n#tiongbahru #croissant")
+    assert link == ""  # a picture link there would be published with the post
+
+
+def test_hootsuite_times_are_five_minute_slots_with_one_post_each() -> None:
+    at = default_time("instagram_feed", "2026-12-01")
+    posts = [_post(scheduled_at=at + timedelta(minutes=m)) for m in (0, 0, 2, 58)]
+    rows = list(csv.reader(io.StringIO(hootsuite_csv(posts, _url))))[1:]
+    assert [r[0][-5:] for r in rows] == ["19:30", "19:35", "19:40", "20:30"]
+
+
+def test_hootsuite_leaves_stories_out_and_the_note_lists_media_and_what_is_missing() -> None:
+    story = _post(placement="instagram_story", format="story_sequence", hook="Story hook")
+    posts = [_post(), story, _video_post(scheduled_at=default_time("instagram_feed", "2026-12-02"))]
+    assert len(list(csv.reader(io.StringIO(hootsuite_csv(posts, _url))))) == 3  # header, feed, reel
+    in_file, left_out = hootsuite_media(posts, _url).split("Not in the Hootsuite file")
+    assert in_file.index("aaaa.png") < in_file.index("bbbb.png") < in_file.index("cccc.png")
+    assert "Story hook" in left_out and "Story hook" not in in_file
 
 
 def test_state_moves() -> None:
@@ -159,6 +192,8 @@ def test_the_schedule_moves_posts_by_hand_and_offers_fresh_import_files(client: 
     assert client.get(f"/api/campaigns/{camp}/schedule.csv", params={"format": "buffer"}).status_code == 422
     b = client.get(f"/api/campaigns/{camp}/schedule.csv", params={"format": "buffer", "channel": "facebook"})
     assert b.status_code == 200 and len(list(csv.reader(io.StringIO(b.text)))) == 2
+    h = client.get(f"/api/campaigns/{camp}/schedule.csv", params={"format": "hootsuite"})
+    assert h.status_code == 422 and "Hootsuite" in h.json()["detail"]
     assert client.get(f"/api/campaigns/{uuid.uuid4()}/schedule.csv").status_code == 404
     assert isinstance(datetime.fromisoformat(view["posts"][1]["scheduled_at"]), datetime)
 

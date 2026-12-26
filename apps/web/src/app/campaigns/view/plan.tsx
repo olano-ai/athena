@@ -1224,7 +1224,19 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
                   </a>
                 </Button>
               ))}
+              {plan.hootsuite_channels?.map((ch) => (
+                <Button key={ch} asChild variant="secondary" size="sm">
+                  <a href={`/api/campaigns/${c.id}/schedule.csv?format=hootsuite&channel=${ch}`}>
+                    <Download aria-hidden /> Hootsuite, {ch}
+                  </a>
+                </Button>
+              ))}
             </div>
+            {plan.hootsuite_channels?.length ? (
+              <p className="text-sm text-muted">
+                Hootsuite&apos;s file carries text and times only, and leaves stories out. Add the pictures and videos from the ZIP in Hootsuite before you schedule.
+              </p>
+            ) : null}
           </div>
         ) : null}
       </div>
