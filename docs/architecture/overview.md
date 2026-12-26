@@ -100,6 +100,8 @@ flowchart TB
     providers -.->|video webhooks| api
 ```
 
+**Diagram summary:** A browser or phone reaches the App Platform router over HTTPS, which routes to the web app, the API, or the prototype site, and the web app uses the API through a generated TypeScript client. The API and the default, browser, and media workers use managed PostgreSQL and Spaces, crawling leaves through the egress proxy, provider and MCP calls run from the default worker, and GitHub deploys the app with secrets held outside the repository.
+
 Key rules visible in the diagram:
 
 - Only `api` and the workers touch Postgres; `web` is a client of the API (ADR-0018) and reaches it only through the shared `packages/api-client`, which a future iPhone app reuses (ADR-0049, ADR-0050).
@@ -154,6 +156,8 @@ stateDiagram-v2
     completed --> [*]
 ```
 
+**Diagram summary:** A run starts by ingesting a brief and extracting the brand, then moves through research, competitor analysis, alignment, direction, strategy, calendaring, planning, humanising, and writing posts to Gate 1. Approved concepts go to producing and assembling, Gate 2 can send work back for edits or on to exporting and completion, early failures end as failed, and idle gate waits can be archived and resumed.
+
 `brandkit_check` and `awaiting_alignment` are soft gates (ADR-0016, ADR-0062). Staff can regenerate a planning step while the plan waits at a gate or after it failed: a new run starts at that step on a `rerun_<step>` event from `created`, with the earlier steps' outputs copied in, and runs forward to the next stop (ADR-0063). `awaiting_strategy_pick` is the strategy pick (ADR-0029). `writing_posts` writes captions per placement and locale (ADR-0039, ADR-0041). Each gate has an `internal` stage and, if the workspace asks for it, a `client` stage (ADR-0042). Any state can move to `cancelled` (omitted for clarity). Every transition into `producing` passes a budget check (ADR-0044).
 
 **Planning from a brief (built 2026-11-07).** Until research arrives (Phase 4), a briefed campaign enters this machine from `created` on `plan` into `aligning` (`strategy.align`, then the `awaiting_alignment` soft gate, ADR-0062) and then `directing`, using the client's confirmed brand library; the brief version is pinned in a `PlanRequest` artifact. Directions are one T1 call per creative lens plus one pick call; the calendar's slots come from code (dates, channels, cadence and the Singapore moments in `config/moments/sg.yaml`) with one T2 call for themes; captions are linted against `config/lint/en.yaml` with at most one rewrite.
@@ -183,6 +187,8 @@ stateDiagram-v2
     blocked --> [*]
 ```
 
+**Diagram summary:** An asset work item compiles its prompt and constraints, then either prepares a supplied plate or generates one before QA. A QA pass moves it to ready, a failure on a generated plate can go through fixing and regeneration while attempts remain, and repeated failure or a supplied plate failure moves it to needs attention, while a safety failure blocks it and ready assets can derive aspect ratio variants through QA again.
+
 A multi-frame concept (carousel, story sequence, reel) has one work item per frame; its `AssetSet` is complete when every frame is terminal, and `qa.continuity` checks the frames together (ADR-0038). Generated frames after the first wait in `waiting` until frame 1 settles, then take its plate as a `continuity` reference and its style, light and mood. `qa` runs the deterministic checks first and the vision critic (a V-tier model from another family than the generator) only when they pass. Posts made outside a campaign use the `post_set` run: `producing` → `assembling` (`set.assemble` writes one `AssetSet` per ratio with the set checks) → `review` → `approved`. An unsupported claim is a copy defect and is fixed through the copy path, not by failing the asset (ADR-0014).
 
 ### Video work item (image-first, ADR-0008)
@@ -201,6 +207,8 @@ stateDiagram-v2
     ready --> [*]
 ```
 
+**Diagram summary:** A video work item starts from an approved image asset as a keyframe, submits a draft model job, and moves through draft QA to awaiting Gate 2 approval. After approval it submits the final job, passes final QA, adds overlays and concatenation, and reaches ready, while a final QA failure moves it to needs attention.
+
 ### Scheduled post (ADR-0043)
 
 ```mermaid
@@ -216,6 +224,8 @@ stateDiagram-v2
     scheduled --> cancelled
     published --> [*]
 ```
+
+**Diagram summary:** A scheduled post starts as planned when a calendar slot exists, becomes ready after Gate 2 approval with its copy pinned, and is scheduled when a person presses Schedule or Publish. It then moves to published when the adapter confirms, or to failed on an adapter error or expired token, from where it can be retried, while changes after scheduling move it to needs republish and a scheduled post can be cancelled.
 
 ### Brand library build (ADR-0009, ADR-0030)
 
@@ -236,6 +246,8 @@ stateDiagram-v2
     awaiting_review --> cancelled: a new build replaces it
     confirmed --> [*]
 ```
+
+**Diagram summary:** A brand library build moves from crawling to measuring, analysing social profiles, interpreting the results, and awaiting review before staff confirm it. Any of the crawling, measuring, analysing, or interpreting steps can fail, an awaiting review build can be cancelled when a new build replaces it, and confirmed is the end state.
 
 ## 4. Artifact lineage
 
