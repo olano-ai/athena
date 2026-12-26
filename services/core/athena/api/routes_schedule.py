@@ -19,7 +19,7 @@ from athena.api.deps import DbSession, SignedIn, actor_label
 from athena.api.routes_clients import find_client, tenant_uuid
 from athena.artifacts import NewArtifact, write_artifact
 from athena.db.tables import Artifact, AuditEvent, Campaign, Workspace
-from athena.publishers.scheduler_csv import csv_formats, render
+from athena.publishers.scheduler_csv import csv_formats, hootsuite_takes, render
 from athena.schemas.api import PostStateIn, ScheduledPostView, ScheduleView
 from athena.schemas.publishing import ScheduledPost
 from athena.storage import get_store
@@ -187,7 +187,7 @@ def schedule_csv(
     campaign_id: str,
     db: DbSession,
     _: SignedIn,
-    format: Literal["buffer", "metricool"] = Query(default="metricool"),  # noqa: A002
+    format: Literal["buffer", "metricool", "hootsuite"] = Query(default="metricool"),  # noqa: A002
     channel: str | None = None,
 ) -> Response:
     try:
@@ -203,17 +203,24 @@ def schedule_csv(
         if a.body.get("campaign_id") == campaign_id
     ]
     posts = [p for p in posts if p.state in ("ready", "needs_republish")]
-    if format == "buffer":
+    if format in ("buffer", "hootsuite"):
         channels = sorted({p.channel for p in posts})
         if channel is None and len(channels) > 1:
+            label = csv_formats().formats[format].label
             raise HTTPException(
-                status.HTTP_422_UNPROCESSABLE_CONTENT, "Buffer takes one file per network: choose one."
+                status.HTTP_422_UNPROCESSABLE_CONTENT, f"{label} takes one file per network: choose one."
             )
         if channel is not None:
             posts = [p for p in posts if p.channel == channel]
     if not posts:
         raise HTTPException(
             status.HTTP_409_CONFLICT, "Nothing left to schedule: export the approved posts first."
+        )
+    if format == "hootsuite" and not any(hootsuite_takes(p) for p in posts):
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "Hootsuite's bulk upload cannot take these posts (stories, or a network it does not post to): "
+            "use the Metricool file, or post them by hand from the export ZIP.",
         )
     posts.sort(key=lambda p: (p.scheduled_at, p.concept_id, p.placement))
     text = render(format, posts, lambda sha: scheduling.image_url(ws.tenant_id, sha))

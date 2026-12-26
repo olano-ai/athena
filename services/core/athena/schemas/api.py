@@ -564,6 +564,7 @@ class PlanView(BaseModel):
     export_url: str | None = None
     export_files: int = 0
     schedule_channels: list[str] = Field(default_factory=list[str])  # networks with posts to schedule
+    hootsuite_channels: list[str] = Field(default_factory=list[str])  # those Hootsuite's import can take
     regulated: str | None = None  # ADR-0024: the client's regulated category, for the compliance reminder
     research: ResearchBrief | None = None  # ADR-0010
     alignment: StrategyAlignment | None = None  # ADR-0062: the latest version
