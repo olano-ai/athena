@@ -242,6 +242,11 @@ test("keys: add, test with clear feedback, choose which key, and forget", async 
   await expect(anthropic.getByRole("radio", { name: "The key set here in Athena" })).toBeChecked();
   await anthropic.getByRole("radio", { name: "The DigitalOcean key" }).check();
   await expect(anthropic.getByRole("radio", { name: "The DigitalOcean key" })).toBeChecked();
+  if (page.viewportSize()!.width < 640) {
+    // Rows a thumb can hit (ADR-0050). Closer together, axe also failed whenever the page
+    // happened to stop scrolling with one row partly under the sticky header.
+    for (const row of await anthropic.locator("fieldset label").all()) expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
 
   await openai.getByRole("button", { name: "Forget the Athena key" }).click();
   await openai.getByRole("button", { name: "Yes, forget it" }).click();
