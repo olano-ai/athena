@@ -35,6 +35,11 @@ const CHANNEL: Record<string, string> = {
 const usd = (n: number) => `US$${n.toFixed(2)}`;
 const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short" });
 
+/** On a phone every control in the review area is at least 44 px, big enough for a thumb (ADR-0050). */
+const THUMB = "max-sm:[&_button]:min-h-11 max-sm:[&_button]:min-w-11 max-sm:[&_select]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_summary]:py-3";
+/** A long button label takes a second line on a phone instead of running off the screen. */
+const WRAP = "max-sm:h-auto max-sm:whitespace-normal max-sm:py-2";
+
 /** What research found (ADR-0010), every finding linked to its sources. */
 function Research({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
   const rb = plan.research;
@@ -704,14 +709,14 @@ function CampaignLanguages({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
   const withCopy = (plan.concepts ?? []).filter((v) => v.copy);
   const missing = (l: Lang) => withCopy.filter((v) => !(v.translations ?? []).some((t) => t.language === l)).length;
   return (
-    <div className="flex flex-col gap-2 rounded-control border border-line p-3 text-sm" aria-label="Other languages">
+    <div role="group" className={`flex flex-col gap-2 rounded-control border border-line p-3 text-sm ${THUMB}`} aria-label="Other languages">
       <p>
         This campaign also goes out in {wanted.map((l) => LANGS[l]).join(" and ")}. Each post is adapted from the English, not translated word for word, and read back to check nothing was added or lost.
       </p>
       <div className="flex flex-wrap gap-2">
         {wanted.map((l) =>
           missing(l) ? (
-            <Button key={l} size="sm" variant="ai" disabled={all.isPending} onClick={() => all.mutate(l)}>
+            <Button key={l} size="sm" variant="ai" className={WRAP} disabled={all.isPending} onClick={() => all.mutate(l)}>
               <Sparkles aria-hidden />
               {all.isPending && all.variables === l ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : null}
               Adapt {missing(l)} post{missing(l) === 1 ? "" : "s"} into {LANGS[l]} (up to {usd(missing(l) * (plan.localise_usd ?? 0))})
@@ -866,7 +871,7 @@ function ConceptCard({ v, campaignId, clientId, state, clientReview }: { v: Conc
   const deciding = state === "awaiting_gate_1" || (state === "awaiting_gate_2" && v.gate1 !== "reject");
   return (
     <li
-      className="flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-4 focus-visible:outline-2 focus-visible:outline-accent"
+      className="flex min-w-0 flex-col gap-3 break-words rounded-card border border-line bg-surface p-4 focus-visible:outline-2 focus-visible:outline-accent"
       data-card
       tabIndex={deciding ? 0 : undefined}
       aria-label={deciding ? `${c.hook}. Keys: A approve, X reject, E edit, C ask for changes, J or K next or previous post` : undefined}
@@ -879,7 +884,7 @@ function ConceptCard({ v, campaignId, clientId, state, clientReview }: { v: Conc
         <span className="font-mono">{v.estimate_usd ? `up to ${usd(v.estimate_usd)}` : "no generation cost"}</span>
       </div>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="display text-lg leading-tight text-accent">{c.hook}</h3>
+        <h3 className="display min-w-0 text-lg leading-tight text-accent">{c.hook}</h3>
         <Decision v={v} />
       </div>
       <p className="text-sm text-muted">{c.angle}</p>
@@ -1139,7 +1144,7 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-fg">Who pays for the generated pictures</legend>
             {funding.data.options.map((o) => (
-              <label key={o.source} className={`flex items-start gap-2 text-sm ${o.available ? "" : "opacity-60"}`}>
+              <label key={o.source} className={`flex min-h-11 items-start gap-2 text-sm ${o.available ? "" : "opacity-60"}`}>
                 <input type="radio" name="gate1-funding" className="mt-1 accent-[var(--athena-accent)]" disabled={!o.available} checked={pay === o.source} onChange={() => setPay(o.source)} />
                 <span>
                   <span className="font-medium">{o.label}</span>
@@ -1154,7 +1159,7 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
               </label>
             ))}
             {pay === "person_higgsfield" ? (
-              <label className="flex items-start gap-2 text-sm">
+              <label className="flex min-h-11 items-start gap-2 text-sm">
                 <input type="checkbox" className="mt-1 accent-[var(--athena-accent)]" checked={confirmPlan} onChange={(e) => setConfirmPlan(e.target.checked)} />
                 <span>These pictures spend my own Higgsfield credits. If my plan fails, Athena stops and asks me; it never switches to the agency&apos;s account by itself.</span>
               </label>
@@ -1165,6 +1170,7 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
           <Button
             variant="ai"
             size="lg"
+            className={WRAP}
             disabled={approve.isPending || !kept.length || (pay === "person_higgsfield" && !confirmPlan)}
             onClick={() => approve.mutate({ funding: pay, confirm_plan_spend: pay === "person_higgsfield" && confirmPlan })}
           >
@@ -1329,7 +1335,7 @@ export function Plan({ c }: { c: CampaignDetail }) {
         />
       ) : null}
       <CampaignLanguages c={c} plan={plan} />
-      <div id="step-gate" className="scroll-mt-4">
+      <div id="step-gate" className={`scroll-mt-4 ${THUMB}`}>
         <GateBar c={c} plan={plan} />
       </div>
       {needsClient(plan.client_review, plan.state) ? <ReviewLinksPanel campaignId={c.id} /> : null}
@@ -1342,13 +1348,15 @@ export function Plan({ c }: { c: CampaignDetail }) {
           title={plan.state === "awaiting_gate_1" || WORKING.has(plan.state) && !plan.concepts?.some((x) => x.items?.length) ? "Posts for Gate 1" : "Posts"}
           description={`${concepts.length} posts with their captions. Producing the generated pictures may cost up to ${usd(plan.estimate_usd)}; the client's own photos cost nothing.`}
         >
-          <ul className="grid gap-4 lg:grid-cols-2" aria-label="Concepts">
+          <ul className={`grid gap-4 lg:grid-cols-2 ${THUMB}`} aria-label="Concepts">
             {concepts.map((v) => (
               <ConceptCard key={v.concept.id} v={v} campaignId={c.id} clientId={c.client_id} state={plan.state} clientReview={plan.client_review} />
             ))}
           </ul>
-          <Regenerate c={c} plan={plan} step="posts" />
-          <Regenerate c={c} plan={plan} step="captions" />
+          <div className={`flex flex-col gap-5 ${THUMB}`}>
+            <Regenerate c={c} plan={plan} step="posts" />
+            <Regenerate c={c} plan={plan} step="captions" />
+          </div>
         </Section>
       ) : null}
       {plan.state === "failed" || plan.state === "awaiting_gate_1" || plan.state === "completed" ? <StartPlan c={c} again /> : null}
