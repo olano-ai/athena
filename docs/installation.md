@@ -145,6 +145,21 @@ pnpm run check
 
 runs the docs, diagram, prototype and web checks. The backend's lint, type and test commands are in [services/core/README.md](../services/core/README.md#checks). Tests never call a paid provider: they run against fakes and recorded responses ([CONTRIBUTING.md](../CONTRIBUTING.md#tests-never-spend-money)).
 
+## Glossary
+
+Short definitions for the core terms you will meet in the code and ADRs:
+
+| Term | Meaning |
+|---|---|
+| **Artifact** | A typed, versioned, immutable record produced or read by pipeline steps (such as a `Brief`, `BrandKit`, `Concept`, `Asset` or `ExportPackage`), stored with provenance ([ADR-0001](adr/0001-artifact-centric-pipeline-architecture.md)). |
+| **State machine** | Athena's PostgreSQL-backed orchestrator (`pipeline_run`, `work_item` and `step_run`) that transitions runs between stages and enqueues stateless jobs on Procrastinate ([ADR-0002](adr/0002-orchestration-postgres-state-machine.md)). |
+| **Gate** | A durable human approval pause in the run (concepts at Gate 1, finished assets at Gate 2). Each gate has an `internal` stage and an optional `client` stage after it, recorded per item ([ADR-0042](adr/0042-internal-review-stage.md)). |
+| **Brand library** | Long-lived, versioned brand knowledge held per client workspace (`BrandKit`, `CompanyProfile`, `OfferingKit`s, audiences, competitors, claims and references), pinned by each run so campaigns stay reproducible ([ADR-0030](adr/0030-brand-library-and-offering-kits.md)). |
+| **Layout kit** | A versioned set of HTML/CSS template families bound to brand tokens that the compositor renders onto plates. A base library lives in `layouts/base/` and each client pins or overrides its own kit ([ADR-0040](adr/0040-layout-kits.md)). |
+| **Supplied media** | Client-provided photos or clips stored with rights attestations and used directly as first-class plates (`Asset.plate_source`) through the compositor instead of image generation ([ADR-0037](adr/0037-supplied-media-plates.md)). |
+| **Funding source** | Who pays for a provider call: either the agency's own managed provider account or a client's connected account (API key or OAuth allowance), shown in estimates so no call is charged twice ([ADR-0028](adr/0028-connected-provider-accounts-and-hybrid-billing.md)). |
+| **Spend and budget** | Internal USD cost metered from every provider call into `usage_event` using versioned price tables, checked against per-client-month and per-campaign `Budget` rows (replacing prepaid credits) to stop overspend ([ADR-0020](adr/0020-cost-control-metering-credits.md), [ADR-0044](adr/0044-operations-console-budgets-and-cost-tracking.md)). |
+
 ## Troubleshooting
 
 | What you see | What to do |
