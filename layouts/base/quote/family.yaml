@@ -1,0 +1,13 @@
+name: quote
+version: "1.0"
+label: Customer quote with a photo
+description: A large opening quote mark and the customer's own words in the brand colour, on the brand's second colour, with a photo set off to one side that runs off the edges. The headline is the quote, written without quotation marks, and the subline says who said it. Warm and credible; use it for reviews, testimonials, press lines and a word from the founder or the team, and only with a real quote the client has supplied, never an invented one.
+keep_clear: ""
+plate_hint: "The photo shows in a wide window that covers about half of the frame (a tall one in landscape), so the subject should sit in the middle of the picture."
+ratios: ["1:1", "4:5", "9:16", "16:9"]
+slots:
+  headline: { bg: secondary, fg: primary, large: true }
+  subline: { bg: secondary }
+  cta: { bg: secondary }
+  badge: { bg: secondary }
+  legal: { bg: secondary }

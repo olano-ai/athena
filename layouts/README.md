@@ -22,6 +22,11 @@ layouts/base/<family>/template.html  one responsive file; the body carries the r
 | `polaroid` | An instant print, tilted a touch, with the caption in its border (beside it in landscape) | community, behind the scenes, thank-yous |
 | `marker` | Every headline line in its own strip of the brand colour over the photo | hooks, opinions, tips, short punchy lines |
 | `cover` | Masthead logo at the top, centred headline at the bottom, like a magazine cover | hero moments, campaign openers, brands with a strong wordmark |
+| `quote` | A large quote mark and the customer's words on the second brand colour, the photo set off to one side and running off the edges | reviews, testimonials, press lines, a word from the founder; real quotes only |
+
+The newest family, `quote`, at 4:5, 9:16 and 1:1 with a short and a long headline (a fictional client; landscape is in [layout-quote-landscape.jpg](../docs/images/layout-quote-landscape.jpg)):
+
+![The quote family at three ratios, with a short and a long headline](../docs/images/layout-quote.jpg)
 
 The planner reads each family's `description` to choose one per concept, so the description says what it looks like and when it suits.
 
