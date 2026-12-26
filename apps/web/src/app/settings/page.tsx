@@ -103,7 +103,7 @@ function ProviderCard({ p }: { p: ProviderStatus }) {
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-sm text-muted">Which key Athena uses</legend>
           {(["env", "console"] as const).map((src) => (
-            <label key={src} className="flex items-center gap-2 text-sm">
+            <label key={src} className="flex items-center gap-2 text-sm max-sm:min-h-11">
               <input
                 type="radio"
                 name={`${p.provider}-use`}
