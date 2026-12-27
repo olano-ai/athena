@@ -309,3 +309,14 @@ def test_once_a_provider_pushes_back_later_cases_start_a_minute_apart(tmp_path: 
     finally:
         del runner.SUITES["paced"]
     assert slept == []
+
+
+def test_caption_length_grader() -> None:
+    from athena.evals.graders import caption_length
+
+    assert caption_length("short #one", "instagram_feed").passed
+    assert caption_length("x" * 2200, "instagram_feed").passed
+    assert not caption_length("x" * 2201, "instagram_feed").passed
+    assert caption_length("#tag " * 30, "instagram_reel").passed
+    assert not caption_length("#tag " * 31, "instagram_reel").passed
+    assert not caption_length("hi", "myspace").passed
