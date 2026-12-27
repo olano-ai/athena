@@ -13,7 +13,7 @@ Thanks for using Athena. This guide explains how to get help and what details ma
 Open a GitHub issue and include:
 
 - The app, package, or service involved and the steps needed to reproduce the problem.
-- Your operating system, Node.js and pnpm versions, and how you installed or ran Athena.
+- Your operating system, your Node.js, pnpm, Python and uv versions, and how you installed or ran Athena. For reference, the repo expects Node.js 22 and pnpm 10.28.0, and `services/core` runs on Python 3.12 or newer with uv 0.11.32, which is the version pinned in CI, so it helps to say if yours differ.
 - The behaviour you expected and what happened instead.
 - Relevant logs, screenshots, or error messages, with passwords, tokens, API keys, and other secrets removed.
 
