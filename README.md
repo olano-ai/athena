@@ -374,3 +374,9 @@ Read the [contributing guide](CONTRIBUTING.md) and the short list of [rules in C
 Athena is open source under the [MIT License](LICENSE). The AI and data services it calls have their own terms; you bring your own accounts and keys, and Athena never ships with any.
 
 <p align="right"><a href="#readme-top">back to top ↑</a></p>
+
+## Where to start
+
+- New to Athena? Follow the [Quick start](#quick-start) section first.
+- Want the product overview? Read [Features](#features) and [How it works](#how-it-works).
+- Planning a contribution? Start with [CONTRIBUTING.md](CONTRIBUTING.md), then check the [architecture decisions](docs/adr/README.md) before changing a settled design.
