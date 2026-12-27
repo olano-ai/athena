@@ -151,6 +151,18 @@ const RULES: Rule[] = [
     }),
   },
   {
+    // ADR-0009: the brand library build could not read the client's website, or has no address to read.
+    match: /no website address|add the client's website|website (could not be fetched|answered \d+)|could not read any page of the site/i,
+    fix: (c) => ({
+      steps: [
+        "Open the client page and check the Website field under Details: it needs the full address of the client's own site, such as https://example.com.",
+        "Open that address in a private browser window. If it does not load, or asks you to sign in, ask the client for the right address or wait until the site is back.",
+        "Correct the address and press Save details, then go back to the brand library and start the build again.",
+      ],
+      action: { label: "Check the website address", href: clientPage(c, "#p-web") },
+    }),
+  },
+  {
     match: /reconnect the client's page|refused the connection|lacks a permission|connect this client's facebook page/i,
     fix: (c) => ({
       steps: [

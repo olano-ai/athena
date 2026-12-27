@@ -930,6 +930,9 @@ def test_gates_production_and_export(client: TestClient, planner: ByPrompt) -> N
     # ADR-0043: scheduler import files, and one ScheduledPost per approved post and placement.
     buffer = archive.read("scheduler/buffer-instagram.csv").decode()
     assert buffer.splitlines()[0] == "Text,Image URL,Tags,Posting Time" and "While stocks last" in buffer
+    hootsuite = archive.read("scheduler/hootsuite-instagram.csv").decode()
+    assert hootsuite.splitlines()[0] == "Date,Message,Link" and "While stocks last" in hootsuite
+    assert "Alt text:" in archive.read("scheduler/hootsuite-media-instagram.txt").decode()
     assert "metricool.csv" in " ".join(names) and "picture links" in archive.read("README.txt").decode()
     # ADR-0024: every exported file is in the provenance sheet, and the README carries the reminder.
     prov = list(csv.DictReader(io.StringIO(archive.read("provenance.csv").decode())))

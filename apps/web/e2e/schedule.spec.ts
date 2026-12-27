@@ -96,7 +96,7 @@ test("the schedule: overdue posts first, then marking a post published with its 
   await expect(page.getByRole("heading", { name: /Past their time/ })).toBeHidden();
   await expect(page.getByRole("link", { name: "the post" })).toHaveAttribute("href", "https://www.instagram.com/p/abc/");
   expect(sent.at(-1)).toEqual({ id: "p1", state: "published", external_ref: "https://www.instagram.com/p/abc/", note: "" });
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(wide).toBe(false);
 });
 

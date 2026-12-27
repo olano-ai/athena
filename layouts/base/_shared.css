@@ -38,7 +38,11 @@ body { font-family: var(--font-body), system-ui, sans-serif; color: var(--text);
 [data-slot="headline"] { font-family: var(--font-heading), var(--font-body), system-ui, sans-serif; font-weight: 700;
   line-height: 1.02; letter-spacing: -0.022em; overflow: hidden; text-wrap: pretty; max-width: 100%;
   /* A word is never broken: a long word overflows, so the fit loop shrinks the type until it fits. */
-  overflow-wrap: normal; word-break: normal; }
+  overflow-wrap: normal; word-break: normal;
+  /* Tall fonts, mostly serifs, reach below this tight line. The room keeps their descenders from being cut and from
+     reading as overflow, which would shrink a short headline to its minimum. The margin takes the room back, so
+     nothing moves, and max-height still limits the text alone. */
+  box-sizing: content-box; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 [data-slot="subline"] { font-weight: 400; line-height: 1.32; letter-spacing: -0.004em; overflow: hidden;
   overflow-wrap: break-word; text-wrap: pretty; max-width: 34em; opacity: 0.92; }
 [data-slot="legal"] { font-size: 16px; line-height: 1.35; opacity: 0.72; overflow: hidden; max-width: 40em; }

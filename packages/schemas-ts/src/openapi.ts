@@ -7278,6 +7278,8 @@ export interface components {
             export_files: number;
             /** Export Url */
             export_url?: string | null;
+            /** Hootsuite Channels */
+            hootsuite_channels?: string[];
             /** Languages Wanted */
             languages_wanted?: string[];
             /**
@@ -12095,7 +12097,7 @@ export interface operations {
     schedule_csv_api_campaigns__campaign_id__schedule_csv_get: {
         parameters: {
             query?: {
-                format?: "buffer" | "metricool";
+                format?: "buffer" | "metricool" | "hootsuite";
                 channel?: string | null;
             };
             header?: never;

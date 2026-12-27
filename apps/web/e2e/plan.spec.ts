@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 const ME = { username: "ada@agency.example", display_name: "Ada Admin", role: "admin", working_as: "Ada" };
 const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==";
@@ -490,7 +490,7 @@ test("plan a campaign: pick a direction, then see the calendar and posts for Gat
   await expect(page.getByText("Copy checks passed after one rewrite.")).toBeVisible();
   await expect(page.getByText("up to US$0.30").first()).toBeVisible();
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   // The panel's rule (#77): no snapshot chosen and nothing ticked, so the plan uses no social evidence.
   expect(sent[0]).toEqual({ start: null, end: null, cadence: {}, research: true, competitors: { landscape_id: RIVALS.landscape_id, findings: [] } });
@@ -526,7 +526,7 @@ test("Social research panel: a snapshot is reviewed and its findings explicitly 
   await expect(box).not.toBeChecked(); // nothing is used until she ticks it
   await box.check();
   await expectAccessible(page);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await page.getByRole("button", { name: "Plan the campaign", exact: true }).click();
   await expect.poll(() => (sent.at(-1) as { competitors?: unknown } | undefined)?.competitors).toEqual({ landscape_id: RIVALS.landscape_id, findings: ["white_space-1"] });
   // On the plan: her "Social evidence used by this plan", each cited post opening to its evidence.
@@ -576,7 +576,7 @@ test("Social research panel: a fresh manual sample is saved to the campaign and 
   await expect.poll(() => sent.some((b) => "campaignRead" in b)).toBe(true);
   await expect(panel.getByLabel("Research snapshot", { exact: true })).toHaveValue(FRESH, { timeout: 15_000 });
   await expect(panel.getByText("0 unsaved post observations")).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test("a running plan shows the step, its progress, what it has written so far and every step", async ({ page }) => {
@@ -630,7 +630,7 @@ test("a running plan shows the step, its progress, what it has written so far an
   await expect(panel.getByText(/started 2 times \(the worker restarted it\)/)).toBeVisible();
   await expect(panel.getByRole("link", { name: /Look into this run/ }).first()).toHaveAttribute("href", "/settings/?run=r1#run-inspector");
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
@@ -830,7 +830,7 @@ test("each plan step is a button: it opens what the step worked from and made, l
   await detail.getByRole("button", { name: "Regenerate strategy" }).click();
   await expect(page.getByText("“Lead with the queue”")).toBeVisible();
   expect(sent.at(-1)).toEqual({ step: "strategy", instructions: "Lead with the queue", only: false });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
@@ -1053,4 +1053,86 @@ test("at Gate 2 the planner's reason replaces the generic one (ADR-0038)", async
   await page.goto("/campaigns/view/?id=k1");
   await expect(page.getByTestId("reel-suggested")).toContainText(`Suggested for this post: ${WHY}`);
   await expectAccessible(page);
+});
+
+/** Every control a thumb must hit in `scope` that is smaller than 44 px (ADR-0050). */
+async function smallTargets(scope: Locator): Promise<string[]> {
+  return scope.evaluate((root) =>
+    [...root.querySelectorAll<HTMLElement>("button, select, textarea, summary, a[href], input")]
+      .filter((el) => el.checkVisibility())
+      .map((el) => {
+        // A checkbox or radio is pressed through its label; a link inside a sentence is exempt (WCAG 2.5.8).
+        const target = (el.matches("input[type=checkbox], input[type=radio]") && el.closest("label")) || el;
+        const { width, height } = target.getBoundingClientRect();
+        const inline = el.matches("a") && getComputedStyle(el).display === "inline";
+        return inline || (width >= 44 && height >= 44) ? "" : `${el.tagName.toLowerCase()} "${(target.textContent || el.id).trim().slice(0, 40)}" ${Math.round(width)}x${Math.round(height)}`;
+      })
+      .filter(Boolean),
+  );
+}
+
+/** Buttons in `scope` that run past the edge of the screen, where the page clips them without a scrollbar. */
+async function cutOff(scope: Locator): Promise<string[]> {
+  return scope.evaluate((root) =>
+    [...root.querySelectorAll("button")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().right > document.documentElement.clientWidth).map((b) => b.textContent ?? ""),
+  );
+}
+
+test("the concepts review screen works with a thumb at iPhone width (ADR-0050)", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "touch targets and sideways scroll at 390 px");
+  const first = GATE1.concepts[0]!;
+  const long = {
+    ...first,
+    gate1: "approve",
+    reel_suggested: true,
+    changes_requested: 1,
+    concept: { ...first.concept, hook: "Tiong-Bahru-neighbourhood-mornings: 27 layers, three Crombolonis and one Kouign Amann on the house" },
+    copy: {
+      ...first.copy,
+      placements: ["instagram_feed", "instagram_story", "facebook_feed", "linkedin", "xiaohongshu"].map((placement) => ({
+        ...first.copy.placements[0]!,
+        placement,
+        caption: "Order at https://www.tiongbahrubakery.example/crombolonis/december/buy-three-get-one-free?utm_source=instagram",
+        hashtags: ["#tiongbahrubakerychristmascrombolonifestival2026singapore"],
+      })),
+    },
+  };
+  await mockApi(page, { ...BASE, plan: plan("awaiting_gate_1", { ...GATE1, concepts: [long], rerun: RERUN, languages_wanted: ["ms"], client_review: "gate_1_and_2", localise_usd: 0.06 }) });
+  await page.route("**/api/campaigns/k1/funding**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        options: [
+          { source: "agency", label: "The agency's account", available: true, note: "Metered in US dollars.", calls: 1, estimate_usd: 0.3, unit: "US$" },
+          { source: "person_higgsfield", label: "My Higgsfield account", available: true, note: "", calls: 1, estimate_usd: null, unit: "Higgsfield credits" },
+        ],
+      }),
+    }),
+  );
+  await page.goto("/campaigns/view/?id=k1");
+  const posts = page.locator("#step-posts");
+  const card = page.getByRole("listitem", { name: /Keys: A approve, X reject/ });
+  await expect(card).toBeVisible();
+  await page.getByRole("radio", { name: /My Higgsfield account/ }).check();
+
+  const check = async () => {
+    for (const area of [page.getByRole("group", { name: "Other languages" }), page.locator("#step-gate"), posts]) {
+      expect(await smallTargets(area)).toEqual([]);
+      expect(await cutOff(area)).toEqual([]);
+    }
+    // Nothing is cut off: the card holds its content, and only the strip of frames scrolls sideways.
+    expect(await card.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    // A phone widens window.innerWidth to fit content that is too wide, so measure against the layout width.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    await expectAccessible(page);
+  };
+  await check();
+  // The forms the card opens are part of the screen too.
+  await card.getByRole("button", { name: "Rewrite the captions" }).click();
+  await card.getByText("Other languages").click();
+  for (const name of ["Edit", "Reject", "Ask for changes (1/3)"]) {
+    await card.getByRole("button", { name, exact: true }).click();
+    await check();
+  }
 });

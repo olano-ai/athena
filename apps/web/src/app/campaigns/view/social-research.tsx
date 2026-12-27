@@ -24,7 +24,7 @@ import { AREA, FIELD, Field, Section } from "@/components/brief-parts";
 import { SectionTitle } from "@/components/section-title";
 import { ResultBox } from "@/components/result-box";
 import { RunSteps, type StepDef } from "@/components/run-steps";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const metricNames = ["likes", "comments", "shares", "saves", "views", "followers"] as const;
@@ -239,7 +239,7 @@ export function SocialResearch({ clientId, campaignId, onSelect }: { clientId: s
         <Evidence posts={evidence.posts} />
       </Sub>
       <Sub title="Patterns and hypotheses">
-        <Button variant="ai" disabled={busy || !evidence.posts.length} onClick={() => save(true)}><Sparkles aria-hidden />Analyse patterns and hypotheses with AI</Button>
+        <Button variant="ai" className={wrapOnPhone} disabled={busy || !evidence.posts.length} onClick={() => save(true)}><Sparkles aria-hidden />Analyse patterns and hypotheses with AI</Button>
         <p className="text-xs text-muted">Uses the agency model and budget. Captions, pictures and staff annotations; no video or audio inference.</p>
         {run && waiting === "analysis" ? <RunSteps label="Analysing patterns and hypotheses" defs={ANALYSIS_STEPS} steps={run.steps ?? []} failed={run.state === "failed"} compact={!READING.has(run.state ?? "")} /> : null}
       </Sub>

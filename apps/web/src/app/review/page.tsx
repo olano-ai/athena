@@ -44,7 +44,7 @@ function Post({ item, gate, open, busy, onDecide }: { item: ReviewItem; gate: nu
   const copy = item.copy ?? [];
   const id = `post-${item.id}`;
   return (
-    <article aria-labelledby={`${id}-title`} className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 sm:p-5">
+    <article aria-labelledby={`${id}-title`} className="flex min-w-0 flex-col gap-4 break-words rounded-card border border-line bg-surface p-4 sm:p-5">
       <header className="flex flex-col gap-1">
         <p className="text-xs text-muted">
           {day(item.date)} · {item.channel.replace(/_/g, " ")}
@@ -59,7 +59,7 @@ function Post({ item, gate, open, busy, onDecide }: { item: ReviewItem; gate: nu
         )}
       </header>
       {pictures.length ? (
-        <ul className="flex snap-x gap-3 overflow-x-auto pb-1" aria-label="Pictures">
+        <ul className="relative flex snap-x gap-3 overflow-x-auto pb-1" aria-label="Pictures">
           {pictures.map((p) => (
             <li key={`${p.frame_index}-${p.ratio}-${p.language}`} className="w-48 shrink-0 snap-start sm:w-56">
               {/* eslint-disable-next-line @next/next/no-img-element */}

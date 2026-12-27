@@ -223,7 +223,7 @@ test("make posts from a client photo, see the checks, and approve", async ({ pag
   await expect(made.getByText("Cropped to 4:5 and placed the headline")).toBeVisible();
   await expect(made.getByText("4 s")).toBeVisible();
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 
   // Edit with AI on the ready picture: the change and its cost first, then a new version.
@@ -290,6 +290,7 @@ test("a carousel: frames with their own pictures and text, then shown as a swipe
   await expect(page.getByRole("heading", { name: "Carousel, 4:5" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Frames, 4:5" }).locator(":scope > li")).toHaveCount(2);
   await expect(page.getByText("No frame has a button")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await expectAccessible(page);
   expect(sent()).toMatchObject({
     ratios: ["4:5"],

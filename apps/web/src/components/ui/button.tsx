@@ -27,6 +27,9 @@ const buttonVariants = cva(
   },
 );
 
+// For a label too long for one line on a phone: it wraps there instead of pushing the page sideways (ADR-0050).
+export const wrapOnPhone = "max-sm:h-auto max-sm:whitespace-normal max-sm:py-2";
+
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {

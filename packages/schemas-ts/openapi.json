@@ -10310,6 +10310,13 @@
             ],
             "title": "Export Url"
           },
+          "hootsuite_channels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hootsuite Channels",
+            "type": "array"
+          },
           "languages_wanted": {
             "items": {
               "type": "string"
@@ -20697,7 +20704,8 @@
               "default": "metricool",
               "enum": [
                 "buffer",
-                "metricool"
+                "metricool",
+                "hootsuite"
               ],
               "title": "Format",
               "type": "string"

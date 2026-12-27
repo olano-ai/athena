@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { ResultBox } from "@/components/result-box";
 import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 type Kit = LayoutKitView["kit"];
@@ -34,7 +34,7 @@ function Editor({ v, save }: { v: LayoutKitView; save: ReturnType<typeof useLayo
     <div className="flex flex-col gap-3">
       {!previews ? (
         <div>
-          <Button size="sm" variant="ghost" onClick={() => setPreviews(true)}>
+          <Button size="sm" variant="ghost" className={wrapOnPhone} onClick={() => setPreviews(true)}>
             Show each template with this client&apos;s brand
           </Button>
         </div>

@@ -27,7 +27,11 @@ The core API and the pipeline run engine. See [CONTRIBUTING.md](../../CONTRIBUTI
 
 The quickest way is Docker: `docker compose -f infra/docker-compose.yml up --build` starts PostgreSQL, runs the migrations and starts the backend on port 8080, with files kept in a local volume. Without Docker:
 
-You need [uv](https://docs.astral.sh/uv/) and PostgreSQL 16.
+You need [uv](https://docs.astral.sh/uv/) and PostgreSQL 16, with a database user and an empty database both called `athena`. On Linux (on macOS with Homebrew, use `psql postgres` in place of `sudo -u postgres psql`):
+
+```bash
+sudo -u postgres psql -c "CREATE ROLE athena LOGIN PASSWORD 'athena-local-only'" -c "CREATE DATABASE athena OWNER athena"
+```
 
 ```bash
 cd services/core
@@ -38,7 +42,7 @@ uv sync
 ```
 
 ```bash
-export ATHENA_DATABASE_URL=postgresql://postgres@127.0.0.1:5432/athena
+export ATHENA_DATABASE_URL=postgresql://athena:athena-local-only@127.0.0.1:5432/athena
 ```
 
 ```bash
@@ -74,8 +78,14 @@ uv run procrastinate --app=athena.orchestration.queue.app worker
 uv run ruff check . && uv run ruff format --check . && uv run pyright
 ```
 
+The tests need a database of their own. Create it once, with the `athena` user from [Run it on your machine](#run-it-on-your-machine):
+
 ```bash
-ATHENA_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5432/athena_test uv run pytest
+sudo -u postgres psql -c "CREATE DATABASE athena_test OWNER athena"
+```
+
+```bash
+ATHENA_TEST_DATABASE_URL=postgresql://athena:athena-local-only@127.0.0.1:5432/athena_test uv run pytest
 ```
 
 The tests drop and recreate the `public` schema of the test database, so never point them at a database you care about.

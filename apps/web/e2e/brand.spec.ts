@@ -181,7 +181,7 @@ test("build the brand library, check it and confirm it", async ({ page }) => {
   await page.getByRole("button", { name: "Add #2b2b2b" }).click();
   await page.getByRole("button", { name: "Remove Baking classes" }).click();
   await page.getByLabel("Tone of voice").fill("warm, proud of craft, cheeky");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 
   await page.getByRole("button", { name: "Confirm the brand library" }).click();

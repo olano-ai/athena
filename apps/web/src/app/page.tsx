@@ -60,7 +60,7 @@ function Console({ me }: { me: Me }) {
             </Button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full border-collapse text-[13.5px]">
               <thead>
                 <tr className="text-left text-[11.5px] uppercase tracking-[0.04em] text-muted">

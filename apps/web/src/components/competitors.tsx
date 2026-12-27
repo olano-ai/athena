@@ -8,7 +8,7 @@ import { Loading } from "@/components/loading";
 import { RunSteps, type StepDef } from "@/components/run-steps";
 import { ResultBox } from "@/components/result-box";
 import { SectionTitle } from "@/components/section-title";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { UrlInput } from "@/components/url-input";
@@ -369,6 +369,7 @@ export function CompetitorsCard({ clientId, campaignId }: { clientId: string; ca
         <Button
           variant="ai"
           size="sm"
+          className={wrapOnPhone}
           disabled={busy || Boolean(rows) || (!saved.length && !(forCampaign && campaign.view.data?.client_competitors?.length))}
           onClick={doCollect}
         >

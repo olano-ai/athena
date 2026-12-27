@@ -1,6 +1,7 @@
 """Posts from supplied photos (ADR-0037, ADR-0013, ADR-0040): crop, composite, QA, through the API."""
 
 import io
+import re
 import uuid
 from collections.abc import Iterable, Iterator
 
@@ -229,6 +230,35 @@ def test_every_family_fits_short_and_long_copy_with_a_logo(family: str, copy: Te
         assert r.overflow == [], (family, ratio, r.sizes)
         for p in r.contrast_pairs:
             assert p["ratio"] >= (3.0 if p["large"] else 4.5), (family, ratio, p)
+
+
+# A serif as tall as DM Serif Display or Playfair Display, made from a system font so no download is needed.
+TALL_FONT = (
+    '@font-face { font-family: "Tall"; src: local("Liberation Sans"), local("DejaVu Sans"), local("Arial"); '
+    "ascent-override: 104%; descent-override: 34%; line-gap-override: 0%; }"
+)
+
+
+@pytest.mark.parametrize("family", sorted(families()))
+def test_a_short_headline_stays_large_in_a_tall_font(family: str) -> None:
+    fam = families()[family]
+    largest = re.search(r'data-slot="headline" data-fit data-max="(\d+)"', fam.template)
+    assert largest
+    brand = BRAND.model_copy(update={"heading_font": "Tall"})
+    alone = TextLayers(headline="Open late on Fridays")
+    for ratio in fam.ratios:
+        for copy in (SHORT, alone):
+            r = render(fam, ratio, copy, brand, (_photo(), "image/jpeg"), extra_css=TALL_FONT)
+            assert r.overflow == [], (family, ratio, r.sizes)
+            assert r.sizes["headline"] == int(largest[1]), (family, ratio, r.sizes)
+
+
+def test_a_price_sticker_stays_large_in_a_tall_font() -> None:
+    fam = families()["offer-sticker"]
+    brand = BRAND.model_copy(update={"heading_font": "Tall"})
+    for ratio in fam.ratios:
+        r = render(fam, ratio, TEXT, brand, (_photo(), "image/jpeg"), extra_css=TALL_FONT)
+        assert r.overflow == [] and r.sizes["badge"] == 64, (ratio, r.sizes)
 
 
 def test_the_page_knows_the_logo_tone_and_the_brand_surfaces() -> None:

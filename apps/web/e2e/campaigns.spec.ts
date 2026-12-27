@@ -173,7 +173,7 @@ test("a campaign starts from the client's brief, with sources and open questions
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("1. Should posts also go on Facebook?");
   await page.getByLabel("Campaign name").fill("CNY hampers 2027");
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 
   await page.getByRole("button", { name: "Confirm the brief" }).click();
@@ -208,7 +208,7 @@ test("AI suggests answers, marked for checking, and a campaign can be deleted", 
   await q.getByRole("button", { name: "Dismiss the suggestion" }).click();
   await expect(page.getByLabel("Should posts also go on Facebook?", { exact: true })).toHaveValue("");
   await expectAccessible(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 
   await page.getByRole("button", { name: "Delete" }).click();

@@ -1,5 +1,5 @@
 name: side-split
-version: "2.0"
+version: "2.1"
 label: Photo with a text column
 description: The photo takes one half of the frame (the top in square and portrait, one side in landscape) and a calm column in the brand's background colour carries the headline in the brand colour, with the logo above. Clear and editorial; use it for services, classes, explainers and anything with more to say.
 keep_clear: ""

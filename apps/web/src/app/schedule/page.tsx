@@ -201,7 +201,7 @@ function Schedule() {
     <>
       <h1 className="display text-4xl sm:text-5xl">Schedule</h1>
       <p className="max-w-2xl text-muted">
-        Every exported post with its time in Singapore. Schedule them in Metricool or Buffer with the files on each campaign page, then mark what happened here. Athena does not
+        Every exported post with its time in Singapore. Schedule them in Metricool, Buffer or Hootsuite with the files on each campaign page, then mark what happened here. Athena does not
         publish by itself.
       </p>
       {q.isError ? <ResultBox ok={false} title="Could not do that" note={q.error.message} /> : null}

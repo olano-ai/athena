@@ -21,7 +21,14 @@ from athena.artifacts import NewArtifact
 from athena.competitors import close_matches, close_pictures, latest_posts
 from athena.db.tables import Artifact, Campaign, Provenance, StepRun, WorkItem, Workspace
 from athena.orchestration.steps import StepContext, StepOutput, step
-from athena.publishers.scheduler_csv import buffer_csv, metricool_csv, videos_left_out
+from athena.publishers.scheduler_csv import (
+    buffer_csv,
+    hootsuite_csv,
+    hootsuite_media,
+    hootsuite_takes,
+    metricool_csv,
+    videos_left_out,
+)
 from athena.scheduling import channel_of, content_changed, default_time, image_url, scheduling_config
 from athena.schemas.planning import Concept, ExportPackage, GateDecision, LocalisedCopy, PostCopy
 from athena.schemas.production import Asset, PostRequest, VideoAsset, current_requests
@@ -357,7 +364,8 @@ def export_step(ctx: StepContext) -> StepOutput:
             "Each folder is one post: its images per format and frame, and a caption file per placement.\n"
             "A post the client films has shot-list.txt instead of pictures for those frames.\n"
             "calendar.csv and calendar.ics list the posting dates. Nothing has been published.\n"
-            "scheduler/ holds import files for Buffer (one per network) and Metricool. Their picture links\n"
+            "scheduler/ holds import files for Buffer and Hootsuite (one per network) and Metricool.\n"
+            "Hootsuite's take no pictures: the hootsuite-media notes list what to add. The picture links\n"
             f"stop working after {scheduling_config().link_days} days; download fresh files from the "
             "campaign page after that.\n\n" + DISCLOSURE,
         )
@@ -372,12 +380,21 @@ def export_step(ctx: StepContext) -> StepOutput:
 
 
 def _scheduler_files(z: zipfile.ZipFile, posts: list[ScheduledPost], url: Callable[[str], str]) -> list[str]:
-    """ADR-0043 scheduler_csv: Buffer wants one file per network; Metricool takes them all."""
+    """ADR-0043 scheduler_csv: Buffer and Hootsuite want one file per network; Metricool takes them
+    all."""
     names: list[str] = []
     for channel in sorted({p.channel for p in posts}):
         name = f"scheduler/buffer-{channel}.csv"
         z.writestr(name, buffer_csv([p for p in posts if p.channel == channel], url))
         names.append(name)
+    for channel in sorted({p.channel for p in posts if hootsuite_takes(p)}):
+        own = [p for p in posts if p.channel == channel]
+        for name, text in (
+            (f"scheduler/hootsuite-{channel}.csv", hootsuite_csv(own, url)),
+            (f"scheduler/hootsuite-media-{channel}.txt", hootsuite_media(own, url)),
+        ):
+            z.writestr(name, text)
+            names.append(name)
     note = videos_left_out(posts, url)
     if note:
         z.writestr("scheduler/video-posts-not-in-buffer.txt", note)

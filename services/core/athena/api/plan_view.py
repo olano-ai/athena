@@ -23,6 +23,7 @@ from athena.db.tables import (
     Workspace,
 )
 from athena.generation import generation_config
+from athena.publishers.scheduler_csv import hootsuite_takes
 from athena.reels import reel_suggested
 from athena.replan import BY_KEY, STEP_ORDER
 from athena.replan import options as rerun_options
@@ -51,6 +52,7 @@ from athena.schemas.planning import (
     StrategyPick,
 )
 from athena.schemas.production import AssetSet, PostRequest, QACheck, current_requests
+from athena.schemas.publishing import ScheduledPost
 from athena.steps.export import latest_decisions, review_depth
 from athena.steps.planning import PLACEMENTS, PlanRequest, latest_concepts, planning_config
 from athena.storage import get_store
@@ -450,6 +452,12 @@ def plan_view(db: Session, c: Campaign, ws: Workspace) -> PlanView | None:
     evidence = _latest(db, run.id, "CompetitorEvidence")
     stale, edited = _stale_after_edits(db, run.id)
     pkg = ExportPackage.model_validate(export.body) if export else None
+    scheduled = [
+        ScheduledPost.model_validate(a.body)
+        for a in db.scalars(
+            select(Artifact).where(Artifact.run_id == run.id, Artifact.kind == "ScheduledPost")
+        )
+    ]
     return PlanView(
         run_id=str(run.id),
         state=run.state,
@@ -474,14 +482,8 @@ def plan_view(db: Session, c: Campaign, ws: Workspace) -> PlanView | None:
         research=ResearchBrief.model_validate(research.body) if research else None,
         alignment=StrategyAlignment.model_validate(alignment.body) if alignment else None,
         competitors=CompetitorEvidence.model_validate(evidence.body) if evidence else None,
-        schedule_channels=sorted(
-            {
-                str(a.body.get("channel"))
-                for a in db.scalars(
-                    select(Artifact).where(Artifact.run_id == run.id, Artifact.kind == "ScheduledPost")
-                )
-            }
-        ),
+        schedule_channels=sorted({p.channel for p in scheduled}),
+        hootsuite_channels=sorted({p.channel for p in scheduled if hootsuite_takes(p)}),
         client_review=review_depth(c, ws),
         steps=step_views(db, run.id),
         rerun=rerun_options(db, run),

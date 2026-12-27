@@ -189,7 +189,8 @@ function PostView() {
           {(p.sets ?? []).map((s) => (
             <section key={s.ratio} className="flex flex-col gap-3" aria-label={`Carousel, ${s.ratio}`}>
               <SectionTitle icon={GalleryHorizontal}>{`Carousel, ${s.ratio}`}</SectionTitle>
-              <ol className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2" aria-label={`Frames, ${s.ratio}`}>
+              {/* relative: keeps the hidden screen-reader words inside the strip, or they widen the page on a phone */}
+              <ol className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2" aria-label={`Frames, ${s.ratio}`}>
                 {s.item_ids.map((id) => {
                   const item = p.items.find((i) => i.id === id);
                   return item ? (

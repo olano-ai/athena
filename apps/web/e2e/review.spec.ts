@@ -33,8 +33,8 @@ const post = (id: string, hook: string, toFilm?: string): Item => ({
 });
 
 /** A fake of /api/review/*: only the posts the "team" cleared, the client's decisions, plain refusals. */
-async function mockApi(page: Page, opts: { gate?: 1 | 2; refuse?: { status: number; detail: string }; open?: boolean } = {}) {
-  let items: Item[] = [post("c1", "Pineapple tarts, rolled by hand"), post("c4", "Kaya toast for Lunar New Year", "Your hands spreading kaya on warm toast, close up, about 5 seconds")];
+async function mockApi(page: Page, opts: { items?: Item[]; gate?: 1 | 2; refuse?: { status: number; detail: string }; open?: boolean } = {}) {
+  let items: Item[] = opts.items ?? [post("c1", "Pineapple tarts, rolled by hand"), post("c4", "Kaya toast for Lunar New Year", "Your hands spreading kaya on warm toast, close up, about 5 seconds")];
   const seen: { headers: Record<string, string>; method: string; path: string; body?: unknown }[] = [];
   const json = (status: number, body: unknown) => ({ status, contentType: "application/json", body: JSON.stringify(body) });
   const view = () => ({
@@ -72,7 +72,7 @@ async function expectAccessible(page: Page) {
 }
 
 async function expectNoSidewaysScroll(page: Page) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
@@ -134,6 +134,17 @@ test("Gate 1 shows the words of each picture instead of pictures", async ({ page
   await expect(page.getByText("For you to film:")).toHaveCount(1);
   await expect(page.getByText("Your hands spreading kaya on warm toast")).toBeVisible();
   await expectAccessible(page);
+  await expectNoSidewaysScroll(page);
+});
+
+test("a long link in a caption wraps inside its post (ADR-0050)", async ({ page }) => {
+  const long = post("c1", "Pineapple tarts, rolled by hand");
+  long.copy[0]!.caption = "Order at https://www.kampongcrumb.example/order?utm_campaign=lunar_new_year_2027_pineapple_tarts_rolled_by_hand_early_orders";
+  await mockApi(page, { gate: 1, items: [long] });
+  await page.goto(`/review/#t=${TOKEN}`);
+  const article = page.getByRole("article", { name: long.hook });
+  await expect(article).toBeVisible();
+  expect(await article.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
   await expectNoSidewaysScroll(page);
 });
 

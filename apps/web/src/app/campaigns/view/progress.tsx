@@ -229,7 +229,7 @@ function StageList({ list, plan, now, selected, onSelect }: { list: Row[]; plan:
   return (
     <ol
       ref={strip}
-      className="-mx-4 flex min-w-0 snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 xl:grid-cols-6"
+      className="relative -mx-4 flex min-w-0 snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 xl:grid-cols-6"
       aria-label="Plan steps"
     >
       {list.map(({ stage, status, step }) => {

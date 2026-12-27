@@ -19,7 +19,7 @@ import { PinnedSocial, type SocialSelection, SocialResearch } from "./social-res
 import { STEP_LABEL, WORKING } from "./progress";
 import { Regenerate } from "./regenerate";
 import { Versions } from "./versions";
-import { Button } from "@/components/ui/button";
+import { Button, wrapOnPhone } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ErrorHelp } from "@/components/error-help";
 
@@ -34,6 +34,9 @@ const CHANNEL: Record<string, string> = {
 };
 const usd = (n: number) => `US$${n.toFixed(2)}`;
 const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short" });
+
+/** On a phone every control in the review area is at least 44 px, big enough for a thumb (ADR-0050). */
+const THUMB = "max-sm:[&_button]:min-h-11 max-sm:[&_button]:min-w-11 max-sm:[&_select]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_summary]:py-3";
 
 /** What research found (ADR-0010), every finding linked to its sources. */
 function Research({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
@@ -306,7 +309,7 @@ function Alignment({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
             </Field>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
-            <Button variant="ai" disabled={confirm.isPending || !edited.emotions.length || !edited.think || !edited.do} onClick={() => confirm.mutate(changed ? edited : null)}>
+            <Button variant="ai" className={wrapOnPhone} disabled={confirm.isPending || !edited.emotions.length || !edited.think || !edited.do} onClick={() => confirm.mutate(changed ? edited : null)}>
               <Sparkles aria-hidden />
               {confirm.isPending ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Check aria-hidden className="size-4" />}
               {changed ? "Save my changes and write the directions" : "Confirm and write the directions"}
@@ -599,7 +602,7 @@ function Actions({ campaignId, v, state, placement }: { campaignId: string; v: C
 function Made({ v, editable = false, clientId }: { v: Concept; editable?: boolean; clientId?: string }) {
   if (!v.items?.length) return null;
   return (
-    <ol tabIndex={0} className="flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Made pictures of ${v.concept.hook}`}>
+    <ol tabIndex={0} className="relative flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Made pictures of ${v.concept.hook}`}>
       {v.items.map((i) => (
         <li key={i.id} className={`flex shrink-0 snap-start flex-col gap-1 text-xs ${editable ? "w-56" : "w-40"}`}>
           {i.url ? (
@@ -704,14 +707,14 @@ function CampaignLanguages({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
   const withCopy = (plan.concepts ?? []).filter((v) => v.copy);
   const missing = (l: Lang) => withCopy.filter((v) => !(v.translations ?? []).some((t) => t.language === l)).length;
   return (
-    <div className="flex flex-col gap-2 rounded-control border border-line p-3 text-sm" aria-label="Other languages">
+    <div role="group" className={`flex flex-col gap-2 rounded-control border border-line p-3 text-sm ${THUMB}`} aria-label="Other languages">
       <p>
         This campaign also goes out in {wanted.map((l) => LANGS[l]).join(" and ")}. Each post is adapted from the English, not translated word for word, and read back to check nothing was added or lost.
       </p>
       <div className="flex flex-wrap gap-2">
         {wanted.map((l) =>
           missing(l) ? (
-            <Button key={l} size="sm" variant="ai" disabled={all.isPending} onClick={() => all.mutate(l)}>
+            <Button key={l} size="sm" variant="ai" className={wrapOnPhone} disabled={all.isPending} onClick={() => all.mutate(l)}>
               <Sparkles aria-hidden />
               {all.isPending && all.variables === l ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : null}
               Adapt {missing(l)} post{missing(l) === 1 ? "" : "s"} into {LANGS[l]} (up to {usd(missing(l) * (plan.localise_usd ?? 0))})
@@ -866,7 +869,7 @@ function ConceptCard({ v, campaignId, clientId, state, clientReview }: { v: Conc
   const deciding = state === "awaiting_gate_1" || (state === "awaiting_gate_2" && v.gate1 !== "reject");
   return (
     <li
-      className="flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-4 focus-visible:outline-2 focus-visible:outline-accent"
+      className="flex min-w-0 flex-col gap-3 break-words rounded-card border border-line bg-surface p-4 focus-visible:outline-2 focus-visible:outline-accent"
       data-card
       tabIndex={deciding ? 0 : undefined}
       aria-label={deciding ? `${c.hook}. Keys: A approve, X reject, E edit, C ask for changes, J or K next or previous post` : undefined}
@@ -879,7 +882,7 @@ function ConceptCard({ v, campaignId, clientId, state, clientReview }: { v: Conc
         <span className="font-mono">{v.estimate_usd ? `up to ${usd(v.estimate_usd)}` : "no generation cost"}</span>
       </div>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="display text-lg leading-tight text-accent">{c.hook}</h3>
+        <h3 className="display min-w-0 text-lg leading-tight text-accent">{c.hook}</h3>
         <Decision v={v} />
       </div>
       <p className="text-sm text-muted">{c.angle}</p>
@@ -923,7 +926,7 @@ function ConceptCard({ v, campaignId, clientId, state, clientReview }: { v: Conc
           ))}
         </ul>
       ) : null}
-      <ol tabIndex={0} className="flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Frames of ${c.hook}`}>
+      <ol tabIndex={0} className="relative flex snap-x gap-2 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-accent" aria-label={`Frames of ${c.hook}`}>
         {c.frames.map((f, i) => (
           <li key={i} className="flex w-44 shrink-0 snap-start flex-col gap-1 rounded-control border border-line p-2 text-xs">
             {f.photo_id && v.photo_urls?.[f.photo_id] ? (
@@ -1139,7 +1142,7 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-fg">Who pays for the generated pictures</legend>
             {funding.data.options.map((o) => (
-              <label key={o.source} className={`flex items-start gap-2 text-sm ${o.available ? "" : "opacity-60"}`}>
+              <label key={o.source} className={`flex min-h-11 items-start gap-2 text-sm ${o.available ? "" : "opacity-60"}`}>
                 <input type="radio" name="gate1-funding" className="mt-1 accent-[var(--athena-accent)]" disabled={!o.available} checked={pay === o.source} onChange={() => setPay(o.source)} />
                 <span>
                   <span className="font-medium">{o.label}</span>
@@ -1154,7 +1157,7 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
               </label>
             ))}
             {pay === "person_higgsfield" ? (
-              <label className="flex items-start gap-2 text-sm">
+              <label className="flex min-h-11 items-start gap-2 text-sm">
                 <input type="checkbox" className="mt-1 accent-[var(--athena-accent)]" checked={confirmPlan} onChange={(e) => setConfirmPlan(e.target.checked)} />
                 <span>These pictures spend my own Higgsfield credits. If my plan fails, Athena stops and asks me; it never switches to the agency&apos;s account by itself.</span>
               </label>
@@ -1165,6 +1168,7 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
           <Button
             variant="ai"
             size="lg"
+            className={wrapOnPhone}
             disabled={approve.isPending || !kept.length || (pay === "person_higgsfield" && !confirmPlan)}
             onClick={() => approve.mutate({ funding: pay, confirm_plan_spend: pay === "person_higgsfield" && confirmPlan })}
           >
@@ -1224,7 +1228,19 @@ function GateBar({ c, plan }: { c: CampaignDetail; plan: PlanView }) {
                   </a>
                 </Button>
               ))}
+              {plan.hootsuite_channels?.map((ch) => (
+                <Button key={ch} asChild variant="secondary" size="sm">
+                  <a href={`/api/campaigns/${c.id}/schedule.csv?format=hootsuite&channel=${ch}`}>
+                    <Download aria-hidden /> Hootsuite, {ch}
+                  </a>
+                </Button>
+              ))}
             </div>
+            {plan.hootsuite_channels?.length ? (
+              <p className="text-sm text-muted">
+                Hootsuite&apos;s file carries text and times only, and leaves stories out. Add the pictures and videos from the ZIP in Hootsuite before you schedule.
+              </p>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -1329,7 +1345,7 @@ export function Plan({ c }: { c: CampaignDetail }) {
         />
       ) : null}
       <CampaignLanguages c={c} plan={plan} />
-      <div id="step-gate" className="scroll-mt-4">
+      <div id="step-gate" className={`scroll-mt-4 ${THUMB}`}>
         <GateBar c={c} plan={plan} />
       </div>
       {needsClient(plan.client_review, plan.state) ? <ReviewLinksPanel campaignId={c.id} /> : null}
@@ -1342,13 +1358,15 @@ export function Plan({ c }: { c: CampaignDetail }) {
           title={plan.state === "awaiting_gate_1" || WORKING.has(plan.state) && !plan.concepts?.some((x) => x.items?.length) ? "Posts for Gate 1" : "Posts"}
           description={`${concepts.length} posts with their captions. Producing the generated pictures may cost up to ${usd(plan.estimate_usd)}; the client's own photos cost nothing.`}
         >
-          <ul className="grid gap-4 lg:grid-cols-2" aria-label="Concepts">
+          <ul className={`grid gap-4 lg:grid-cols-2 ${THUMB}`} aria-label="Concepts">
             {concepts.map((v) => (
               <ConceptCard key={v.concept.id} v={v} campaignId={c.id} clientId={c.client_id} state={plan.state} clientReview={plan.client_review} />
             ))}
           </ul>
-          <Regenerate c={c} plan={plan} step="posts" />
-          <Regenerate c={c} plan={plan} step="captions" />
+          <div className={`flex flex-col gap-5 ${THUMB}`}>
+            <Regenerate c={c} plan={plan} step="posts" />
+            <Regenerate c={c} plan={plan} step="captions" />
+          </div>
         </Section>
       ) : null}
       {plan.state === "failed" || plan.state === "awaiting_gate_1" || plan.state === "completed" ? <StartPlan c={c} again /> : null}
