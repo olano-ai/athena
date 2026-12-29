@@ -9,6 +9,7 @@
 [![ci](https://github.com/olano-ai/athena/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/olano-ai/athena/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/olano-ai/athena?color=d4ff3f&labelColor=0a0a0a)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/olano-ai/athena?style=flat&color=d4ff3f&labelColor=0a0a0a&logo=github)](https://github.com/olano-ai/athena/stargazers)
+[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Folano-ai%2Folano%2Fstats%2Fathena%2Fbadges%2Fclones.json&color=d4ff3f&labelColor=0a0a0a)](#-clones)
 [![Forks](https://img.shields.io/github/forks/olano-ai/athena?style=flat&color=d4ff3f&labelColor=0a0a0a&logo=github)](https://github.com/olano-ai/athena/forks)
 [![Contributors](https://img.shields.io/github/contributors/olano-ai/athena?color=d4ff3f&labelColor=0a0a0a)](https://github.com/olano-ai/athena/graphs/contributors)
 [![Last commit](https://img.shields.io/github/last-commit/olano-ai/athena?color=d4ff3f&labelColor=0a0a0a)](https://github.com/olano-ai/athena/commits/main)
@@ -239,13 +240,13 @@ Open http://localhost:3000 and create the admin account on the **Set up Athena**
 
 ![Python](https://img.shields.io/badge/Python_3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![Pydantic](https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-2b6cb0?logo=pydantic&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?logo=postgresql&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white)
-![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?logo=reactquery&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/TanStack_Query-2b6cb0?logo=reactquery&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![DigitalOcean](https://img.shields.io/badge/DigitalOcean-0080FF?logo=digitalocean&logoColor=white)
@@ -341,13 +342,15 @@ Read the [contributing guide](CONTRIBUTING.md) and the short list of [rules in C
   <img src="https://contrib.rocks/image?repo=olano-ai/athena" alt="Contributors">
 </a>
 
-<details>
-<summary><b>Star history</b></summary>
-<br>
+### ⭐ Star history
+
 <a href="https://star-history.com/#olano-ai/athena&Date">
-  <img src="https://api.star-history.com/svg?repos=olano-ai/athena&type=Date" alt="Star history chart" width="600">
+  <img src="https://api.star-history.com/svg?repos=olano-ai/athena&type=Date" alt="Star history chart">
 </a>
-</details>
+
+### 📈 Clones
+
+<img src="https://raw.githubusercontent.com/olano-ai/olano/stats/athena/charts/traffic.svg" alt="Cumulative clones for olano-ai/athena since the first recorded day">
 
 <p align="right"><a href="#readme-top">back to top ↑</a></p>
 
